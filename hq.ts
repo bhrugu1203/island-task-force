@@ -1,3 +1,4 @@
+import {lab,openSite} from './lab'
 import {log} from './field'
 import team from './team.json'
 import places from './locations.json'
@@ -47,9 +48,10 @@ export function hub(panel:string,s:State){
  const active=team[s.agent]
  let inside=''
  if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>`
- if(panel==='locker')inside=`<small>PROPERTY LOG / ${s.clues.length} ITEMS</small><h3>Evidence locker</h3>${s.clues.length?log(s):'<p>No evidence logged yet. Check the island map for the first search site.</p>'}<button data-id="map">Island map →</button>`
+ if(panel==='lab')inside=lab(s)
+ if(panel==='locker')inside=`<small>PROPERTY LOG / ${s.clues.length} ITEMS</small><h3>Evidence locker</h3><button class="accent" data-id="lab">Forensics lab →</button>${s.clues.length?log(s):'<p>No evidence logged yet. Check the island map for the first search site.</p>'}<button data-id="map">Island map →</button>`
  if(panel==='team')inside=`<small>SELECT FIELD LEAD</small><div class="roster">${team.map((a,i)=>`<button data-id="agent${i}" aria-pressed="${s.agent===i}">${portrait(i)}<em>${a.name}</em>${a.role}</button>`).join('')}</div><strong>${active.skill}</strong><p>${active.bio} <q>${active.line}</q></p>`
- if(panel==='map')inside=`<div class="map"><svg viewBox="0 0 350 270"><path fill="#176668" stroke="#76ecdb" stroke-width="2" d="M12 66L88 61L163 14L207 55L204 83L247 120L229 144L273 139L301 191L335 214L325 237L287 226L248 239L208 216L176 211L162 183L152 208L112 222L78 150Z"/><path stroke="#b8ebcc" fill="none" stroke-dasharray="4" d="M213 217L185 171L146 149L109 54"/>${places.map((p,i)=>`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${i?'coral':'white'}"/><text x="${p.x+11}" y="${p.y-8}" fill="white">${p.name}</text>`).join('')}</svg><div><small>ISLAND 01</small><h3>Oʻahu</h3>${places.map(p=>`<p><b>${p.name}</b><br>${p.detail}</p>`).join('')}<button class="go" data-id="field">Search beach →</button></div></div>`
+ if(panel==='map')inside=`<div class="map"><svg viewBox="0 0 350 270"><path fill="#176668" stroke="#76ecdb" stroke-width="2" d="M12 66L88 61L163 14L207 55L204 83L247 120L229 144L273 139L301 191L335 214L325 237L287 226L248 239L208 216L176 211L162 183L152 208L112 222L78 150Z"/><path stroke="#b8ebcc" fill="none" stroke-dasharray="4" d="M213 217L185 171L146 149L109 54"/>${places.map((p,i)=>!openSite(s,i)?'':`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${i?'coral':'white'}"/><text x="${p.x+11}" y="${p.y-8}" fill="white">${p.name}</text>`).join('')}</svg><div><small>ISLAND 01</small><h3>Oʻahu</h3>${places.map((p,i)=>!openSite(s,i)?'':`<p><b>${p.name}</b><br>${p.detail}</p>`).join('')}<button class="go" data-id="field">Search beach →</button></div></div>`
  return `<div class="windows" style="background-color:${time<360||time>=1140?'#051537bd':time<960?'#22b8ff29':'transparent'}"></div>
  <header><i>★</i> HONOLULU HQ <time>${clock(time)} HST</time><button data-id="exit">Save & exit</button></header>
  ${inside?`<article><button class="close" data-id="hq">← HQ</button>${inside}</article>`:`<aside><small>ACTIVE CASE &nbsp; / &nbsp; 0${c.episode}</small><h3>${c.title}</h3><strong>◷ ${clock(c.deadline-s.elapsed)} LEFT</strong></aside>

@@ -1,0 +1,7 @@
+[
+{"id":"print","source":"case","method":"Fingerprint match","duration":45,"result":"The clasp print belongs to Nora Pike, a notary at Pacific Title. She filed a transfer for 7B yesterday.","place":2},
+{"id":"dna","source":"bottle","method":"DNA comparison","duration":60,"result":"No match to Adrian. Marine growth predates his arrival. Exclude the bottle from the timeline.","place":-1},
+{"id":"dump","source":"phone","method":"Phone dump","duration":30,"result":"A cloud backup contains a frame exported from the hotel’s lobby CCTV. Queue image enhancement to read the lettering.","place":-1},
+{"id":"frame","source":"phone","method":"CCTV enhance","requires":"dump","duration":20,"result":"05:02 • A woman in white leaves with Adrian. The lobby sign identifies the hotel. A blue folder under her arm reads PACIFIC TITLE.","place":3},
+{"id":"ink","source":"paper","method":"Document scan","duration":30,"result":"The embossed register number belongs to Pacific Title. The missing parcel is still being sold as beachfront property.","place":2}
+]

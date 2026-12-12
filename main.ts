@@ -1,3 +1,4 @@
+import {processLab} from './lab'
 import {inspect,field} from './field'
 import {hub} from './hq'
 import Phaser from 'phaser'
@@ -41,7 +42,7 @@ class Backdrop extends Phaser.Scene{
  function show(screen='home'){
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map'].includes(screen)
+ const inHQ=['hq','case','locker','team','map','lab'].includes(screen)
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state);ui.scrollTop=0;return}
  let body=''
@@ -67,6 +68,9 @@ class Backdrop extends Phaser.Scene{
  if(/^s\d$/.test(id)){
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
  state=s??fresh();save(slot,state);id=state.scene
+ }
+ if(/^(add-|del-|run)/.test(id)){
+ const next=structuredClone(state);processLab(next,id);save(slot,next);state=next;show('lab');return
  }
  if(/^(field|kit|hit|swap)/.test(id)){
  const next=structuredClone(state)

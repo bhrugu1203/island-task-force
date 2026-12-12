@@ -11,3 +11,7 @@ hq.ts and hq.css add the smart table, map, locker, case panel and animated SVG r
 
 ## M3
 Island map → Search beach. field.ts uses seeded SVG with a clipped magnifier, selectable tools and agent cycle. shore.json holds 7 items (2 decoys). New finds persist immediately and cost 15 min, resume at HQ. Browser tested all seven, incorrect agent/tool, duplicates, reload at 46:15 remaining, independent second slot, magnifier fix. Screenshot NorthShore.jpg. One searchable scene, fixed lighting and lens, no separate night flashlight yet. Next M4 lab.
+
+## M4
+Lab under Evidence locker. lab.ts runs the first queued job per Run next, charges minutes, grants report and location access. lab.json is data driven. Version 1 queue and reports arrays default empty. Tested in slot 1 with all seven items. Phone and print queue survived reload, Emi reduced 75 min to 45. Completed all five tests by 21:06 and confirmed Kalihi and Waikīkī on map. Lab.jpg. No ballistic exhibit for this case. Locations are leads only. Slot 2 at HQ with no finds, slot 3 unused in test browser.
+Next M5: interview Nora Pike at Kalihi, challenge claim with clasp print. Keep future saves backward compatible. No live spend meter.

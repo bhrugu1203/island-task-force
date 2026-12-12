@@ -2,3 +2,5 @@
 cases.json contains a nonempty array. state.ts validates it at startup with Zod. Unknown keys fail. Each case requires a unique lowercase ASCII slug id (letters, digits or hyphens), unique positive integer episode, nonempty plain text title, location, brief and objective, integer start (minutes after midnight HST, 0–1439) and positive integer deadline (duration in minutes). Use the bundled Black Sand record as a template. Keep IDs stable across saves. Only bundle trusted text as it is rendered in HTML.
 
 The first episode uses shore.json, an array of id, name, kind, x/y (1120×600), tool (0 lens, 1 UV, 2 print kit, 3 phone), agent (-1 any, otherwise team index), note and optional decoy. Provide an SVG prop keyed to each id in field.ts. Team and scene assets are bundled separately and currently rely on TypeScript inference.
+
+lab.json entries require a stable id, source (shore item id), method, duration in minutes, result and place (locations.json index or -1). Optional requires is a prior report id. Preserve source, job and location references when editing.
