@@ -1,3 +1,4 @@
+import {pursuit} from './run'
 import {wire,link} from './board'
 import {play} from './show'
 import {travel} from './fleet'
@@ -100,6 +101,7 @@ class Backdrop extends Phaser.Scene{
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(id.startsWith('run-')){pursuit(ui,state,+id.slice(4),()=>save(slot,state));return}
  if(id==='wall')state.notice=''
  if(id.startsWith('wall-')){link(state,id.slice(5));save(slot,state);id='wall'}
  if(id==='replay'){play('cold',ui,()=>show('hq'));return}

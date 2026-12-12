@@ -16,3 +16,6 @@
 @keyframes roll{from{transform:translateX(-90%)}to{transform:translateX(7%)}}
 @keyframes door{to{background-size:200% 100%;background-position:center}}
 @keyframes push{from{opacity:.45;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+.shoreShot,.shoreShot svg{position:absolute;inset:0;width:100%;height:100%;background:#092337}
+.shoreShot svg{transform:scale(1.25)}
+.shot.team{background:linear-gradient(#ff68444d,#ef95339c 44%,#093448 75%)}

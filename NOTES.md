@@ -28,3 +28,6 @@ State → eight main islands in island.ts and fleet.ts, generated coast paths in
 
 ## M6
 Case files and evidence locker open the corkboard. Three questions in deductions.json. board.ts supports pointer drag, taps and keyboard. Browser played all three in slot 1 and verified incorrect chain −5 credibility and +30m, persisted deductions, replayed cold open. Board.jpg contains the first answer. Next M7 action scenes. Opening surf view needs a distinct beach background instead of the city overlay.
+
+## M7 first pass (superseded by new direction)
+Tested three timed scenes on slot 2, all wins persisted. Harbor.jpg is historical only. Player feedback requests replacing timed play with command turns, then realism audit and M6 revision. Scene replay now uses shore instead of the city for beach cuts. node checks.mjs verifies a full filing and island access with simulated pursuit flags.

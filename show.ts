@@ -1,3 +1,6 @@
+import {shore} from './field'
+import {light} from './sky'
+import {fresh} from './state'
 import script from './show.json'
 import team from './team.json'
 import {portrait} from './hq'
@@ -32,6 +35,7 @@ export function play(kind:keyof typeof script,ui:HTMLElement,done:()=>void){
  if(opening&&i===5)theme()
  const card=Number(scene)
  ui.innerHTML=`<div class="shot ${scene==='title'?'titlecard':scene}" style="--length:${opening&&i<=4?6:3}s">
+ ${scene==='surf'||scene==='sand'?'<div class="shoreShot">'+shore(light({...fresh(),elapsed:780}))+'</div>':''}
  ${Number.isInteger(card)?portrait(card):''}
  ${scene==='team'?'<div class="cast">'+team.map((_,j)=>portrait(j)).join('')+'</div>':''}
  ${scene==='suv'?'<svg class="cars" viewBox="0 0 700 150">'+[0,330].map(x=>`<g transform="translate(${x} 0)"><path fill="#061220" stroke="#648796" stroke-width="2" d="M12 110V47L35 16H193L239 61L297 72L312 116H12Z"/><path fill="#30526a" d="M33 55L46 23H148V56ZM155 23H191L226 55H155Z"/><path stroke="#ffddb1" stroke-width="8" d="M286 84H302"/><circle cx="68" cy="112" r="29"/><circle cx="242" cy="112" r="29"/><rect x="107" y="9" width="55" height="6" fill="#39ddff"/></g>`).join('')+'</svg>':''}

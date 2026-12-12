@@ -1,3 +1,4 @@
+import {leads,stage} from './run'
 import islands from './islands.json'
 import {chainTabs,dispatch} from './fleet'
 import {roster} from './interview'
@@ -35,11 +36,11 @@ export function island(s:State,level=0,index=0){
  <use href="#land" class="reef" fill="none" stroke="#b3ffff" stroke-dasharray="6 3 2 4" transform="translate(-7 -6) scale(1.045)"/>
  <rect x="-8" y="-4" width="364" height="264" fill="${l.tint}"/>
  <g class="swell">${Array.from({length:210},()=>{let x=rand()*360,y=rand()*260;return y>x*.85+64||x>y*.85+195?`<path stroke="#9deaff66" stroke-width=".7" d="M${x} ${y}q3 -1 7 0"/>`:''}).join('')}</g>
- ${index?`<text x="12" y="19" font-size="12" fill="white">${v.name}</text>${v.sites.map(p=>`<g transform="translate(${p.x} ${p.y})"><circle class="pulse" r="4" fill="none" stroke="#fff"/><circle r="3" fill="coral" stroke="white"/><text x="${p.x>190?-6:6}" text-anchor="${p.x>190?'end':'start'}" stroke="#001d32" stroke-width="2.5" paint-order="stroke" fill="#fff" y="3">${p.name}</text></g>`).join('')}`:` ${roads}<path id="road" d="${s.route?'M224 218L190 184L250 161L226 109L206 55L180 19L129 50':'M224 218L185 184L166 178L148 108L111 74L129 50'}" stroke="#ffc475" fill="none" stroke-width="1.8" stroke-dasharray="4 2"/>
+ ${index?`<text x="12" y="19" font-size="12" fill="white">${v.name}</text>${v.sites.map(p=>`<g transform="translate(${p.x} ${p.y})"><circle class="pulse" r="4" fill="none" stroke="#fff"/><circle r="3" fill="coral" stroke="white"/><text x="${p.x>190?-6:6}" text-anchor="${p.x>190?'end':'start'}" stroke="#001d32" stroke-width="2.5" paint-order="stroke" fill="#fff" y="3">${p.name}</text></g>`).join('')}`:` ${roads}${s.clues.length&&stage(s)>=0?`<circle class="heat" cx="${[212,222,216][stage(s)]}" cy="${[163,215,222][stage(s)]}" r="18" fill="#ff332c66" stroke="#ff7166"/>`:''}<path id="road" d="${s.route?'M224 218L190 184L250 161L226 109L206 55L180 19L129 50':'M224 218L185 184L166 178L148 108L111 74L129 50'}" stroke="#ffc475" fill="none" stroke-width="1.8" stroke-dasharray="4 2"/>
  <circle r="3" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
  <g fill="#c5f5f5" font-size="8" letter-spacing="2"><text x="20" y="218">PACIFIC</text><text x="25" y="230">OCEAN</text><text x="298" y="27">N</text><path d="M301 31l-5 16 5-4 5 4Z"/></g>
  ${places.map((p,i)=>{const on=openSite(s,i);return `<g transform="translate(${p.x} ${p.y})">${on?`<circle class="pulse" r="6" fill="none" stroke="#fff7cf"/><circle r="4" stroke="white" fill="${i?'coral':'cyan'}"/>`:'<circle r="14" fill="#acc3ce" style="filter:blur(5px)"/><text x="-3" y="4" fill="#022535">?</text>'}<text x="${i===0?-8:i===2?-16:7}" y="${[22,-6,-10,10][i]}" text-anchor="${i===0||i===2?'end':'start'}" stroke="#022435" stroke-width="3" paint-order="stroke" fill="white">${on?p.name:'Locked'}</text></g>`}).join('')}
 `}
- </svg>${dispatch(s,index)}${index||s.base?'' :`<div>Honolulu HQ → North Shore <b>${drive(s)} min</b></div><button data-id="route">${s.route?"H-3 / Kamehameha Hwy":"H-1 / H-2"} · Switch route</button><button data-id="field">Search beach →</button>${roster(s)}
+ </svg>${dispatch(s,index)}${index||s.base?'' :`<div>Honolulu HQ → North Shore <b>${drive(s)} min</b></div><button data-id="route">${s.route?"H-3 / Kamehameha Hwy":"H-1 / H-2"} · Switch route</button><button data-id="field">Search beach →</button>${s.clues.length?leads(s):""}${roster(s)}
  ${places.slice(2).map((p,j)=>openSite(s,j+2)?`<p>${p.name} · ${p.detail}</p>`:'').join('')}`}</div>`
 }

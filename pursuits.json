@@ -1,0 +1,5 @@
+[
+ {"name":"H-3 freeway","target":"Blue van","source":"CCTV • airport exit","line":"Ellis: “Blue van just crossed the ridge. Keep it in sight.”","result":"The van stops near River Street. A courier heads toward the market."},
+ {"name":"Chinatown","target":"Courier","source":"Lani • Market street","line":"Koa: “Lani caught the red jacket on her way to lunch.”","result":"The courier drops a boarding pass. A harbor launch pulls away."},
+ {"name":"Honolulu Harbor","target":"Launch","source":"Harbor camera • Pier 17","line":"Mara: “That’s our last link to the missing shipment.”","result":"Launch intercepted. Its cargo inventory links the shipments to Vale’s Maui warehouse."}
+]

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
-const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
+const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky';export * from './board';export * from './lab';export * from './fleet';export * from './field'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
 const {fresh,cross,notebook,act,light}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
 for(const mode of ['warn','skip','counsel']){
  const s=fresh();s.reports=['ink','print'];s.clues=['witness','paper','case'];s.orders=['bank'];s.seals={witness:'sealed',paper:'sealed',case:'sealed'}
@@ -17,3 +17,25 @@ for(const mode of ['warn','skip','counsel']){
 }
 assert.deepEqual([0,120,840,1110].map(elapsed=>light({...fresh(),elapsed}).i),[2,3,0,1])
 console.log('Interview, admissibility, filing, custody and lighting checks passed')
+const {dispatch,travel,link,inspect,processLab}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
+const run=fresh()
+const action=(name,params={})=>{const fd=new FormData();for(const [k,v] of Object.entries(params))fd.set(k,v);act(run,name,fd)}
+inspect('field',run)
+for(const name of ['hit4','hit5','kit1','hit6','kit2','hit2','hit1','kit1','hit3','kit3','swap','swap','hit0','kit0','swap','swap','swap'])inspect(name,run)
+assert.equal(run.clues.length,7)
+for(const key of run.clues)action('seal-'+key)
+processLab(run,'add-dump');processLab(run,'add-dna');assert.equal(run.queue.length,0)
+action('reference');action('submit',{order:'phone',a:'paper',b:'wallet'})
+for(const j of ['dump','print','ink','frame','dna']){processLab(run,'add-'+j);processLab(run,'run')}
+assert.equal(run.reports.length,5)
+for(const order of ['bank','transit'])action('submit',{order,a:'print',b:'ink'})
+action('submit',{order:'home',a:'wbank',b:'ink'})
+for(const id of 'receipt dean exit deduce paper ink wbank deduce frame ink wtransit deduce'.split(' '))link(run,id)
+assert.equal(run.solved,3)
+action('charge',{who:'nora',motive:'wbank',means:'whome',opportunity:'witness',support1:'print',support2:'ink'})
+assert.match(run.filing,/accepts/)
+travel(run,5,0);assert.doesNotMatch(dispatch(run,5),/Investigate cargo/)
+run.runs=[true,true,true];assert.match(dispatch(run,5),/Investigate cargo/)
+run.operation=1;travel(run,7,2);assert.match(dispatch(run,7),/Confront Vale/)
+assert.ok(run.elapsed<2880)
+console.log('Black Sand integration passed, using simulated pursuit flags. Minutes:',run.elapsed)

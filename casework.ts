@@ -15,6 +15,7 @@ const facts=(s:State):Record<string,string>=>Object.fromEntries([
  ...items.filter(a=>s.clues.includes(a.id)).map(a=>[a.id,a.name+' • '+a.note]),
  ...tests.filter(t=>s.reports.includes(t.id)).map(t=>[t.id,t.method+' • '+t.result]),
  ...records.warrants.filter(w=>s.orders.includes(w.id)).map(w=>['w'+w.id,w.fact]),
+ ...s.runs[2]?[['inventory','Harbor inventory • Vale’s warehouse received the missing shipment. Signed receipt and source logged by the arrest team.']]:[],
  ['exit','06:04 • Dean signed the vehicle log at the North Shore rental stand.'],
  ['receipt','05:17 • Hotel café receipt, card issued to Dean Orr. No signature.'],
  ['me','Medical examiner • Death likely 05:20–06:40. Findings consistent with drowning. Reference sample available.'],
@@ -48,7 +49,7 @@ export function act(s:State,id:string,data:FormData){
  const w=records.warrants.find(a=>a.id===value('order'))!
  if(permit(s,w.id))return
  const basis=[...new Set([value('a'),value('b')])]
- const ok=basis.length===2&&basis.every(k=>w.basis.includes(k==='wbank'?'bank':k==='whome'?'home':k)&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
+ const ok=basis.length===2&&basis.every(k=>(k==='inventory'&&w.id==='transit'&&s.runs[2]||w.basis.includes(k==='wbank'?'bank':k==='whome'?'home':k))&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
  s.elapsed+=30
  if(ok){s.orders.push(w.id);s.elapsed+=60}
  note='Judge I. Chen • '+w.name+' ['+basis.join(', ')+'] • '+(ok?'Granted. Return logged and sealed.':'Denied. Insufficient connection to requested evidence.')

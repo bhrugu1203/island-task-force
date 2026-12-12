@@ -18,7 +18,7 @@ export function dispatch(s:State,to:number){
  if([2,6].includes(to))return '<p>Remote survey only · no dispatch</p>'
  if(s.base===to){
  let next=''
- if(to===5&&s.orders.includes('transit')&&!s.operation)next='<button data-id="maui">Kahului · Investigate cargo →</button>'
+ if(to===5&&s.orders.includes('transit')&&!s.operation)next=s.runs[2]&&s.solved===3?'<button data-id="maui">Kahului · Investigate cargo →</button>':'<p>Pending evidence clearance · Harbor inventory and three deductions required.</p>'
  if(to===7&&s.operation===1)next=s.filing.includes('accepts')?'<button data-id="finale">Hilo · Confront Vale →</button>':'<p>Awaiting an accepted fraud filing.</p>'
  return '<p>● Team on location · '+name+'</p>'+next
  }

@@ -13,7 +13,7 @@ phone:'<g transform="rotate(34)"><rect x="-25" y="-42" width="50" height="84" rx
 wallet:'<g transform="rotate(18)"><rect x="-63" y="-34" width="126" height="69" rx="7" fill="#572f2b" stroke="#b37450" stroke-width="4"/><path stroke="#bb7552" d="M0 -34V33"/><rect x="-56" y="-17" width="50" height="33" fill="#eed7af"/><path stroke="#615054" stroke-width="4" d="M-50 -11V9M-39 -8H-13M-39 0H-21"/></g>',
 paper:'<g transform="rotate(-13)"><path fill="#ffe3af" d="M-44 -35H32L47 29L-31 39Z"/><path stroke="#a5684c" stroke-width="3" d="M-32 -24H9M-29 -12H24M-26 -4H25M-23 4H5"/><circle cx="19" cy="15" r="10" fill="#b04b35"/></g>',
 case:'<g transform="rotate(8)"><rect x="-87" y="-35" width="174" height="76" rx="6" fill="#2b2730" stroke="#986048" stroke-width="4"/><path stroke="#ba7b50" stroke-width="3" d="M-86 0H86"/><rect x="-15" y="-9" width="30" height="19" fill="#ebaf56"/></g>'}
-function shore(l:ReturnType<typeof light>){
+export function shore(l:ReturnType<typeof light>){
  let seed=9
  const r=()=> (seed=seed*16807%2147483647)/2147483647
  const scatter=(n:number,f:()=>string)=>Array.from({length:n},f).join('')
