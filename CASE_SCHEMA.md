@@ -4,3 +4,5 @@ cases.json contains a nonempty array. state.ts validates it at startup with Zod.
 The first episode uses shore.json, an array of id, name, kind, x/y (1120×600), tool (0 lens, 1 UV, 2 print kit, 3 phone), agent (-1 any, otherwise team index), note and optional decoy. Provide an SVG prop keyed to each id in field.ts. Team and scene assets are bundled separately and currently rely on TypeScript inference.
 
 lab.json entries require a stable id, source (shore item id), method, duration in minutes, result and place (locations.json index or -1). Optional requires is a prior report id. Preserve source, job and location references when editing.
+
+records.json holds alibi strings, times in minutes, and simulated warrant types with allowed supporting fact IDs. Lab and notebook share stable clue IDs. coast.json is projected geometry from https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json feature 15003. Map labels and roads are schematic. All durations are game minutes.

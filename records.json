@@ -1,0 +1,9 @@
+{
+ "nora":{"name":"Nora Pike","claim":"I was at Pacific Title from 05:00 until 07:00.","minute":300},
+ "dean":{"name":"Dean Orr","claim":"I stayed at the hotel until 06:30.","minute":390},
+ "warrants":[
+ {"id":"phone","name":"Adrian’s phone records","basis":["paper","wallet","witness","case"],"fact":"05:41 • Adrian’s phone connected near Haleʻiwa. A device location cannot identify who held it."},
+ {"id":"bank","name":"Pacific Title bank records","basis":["ink","print","frame"],"fact":"04:46 • Nora authorized a $92,000 transfer to her personal account contingent on filing parcel 7B."},
+ {"id":"home","name":"Nora’s home office","basis":["bank","print","ink","frame"],"fact":"Search return • Parcel 7B’s original seal and a carbon copy of the forged conveyance were recovered from Nora’s locked desk."}
+ ]
+}

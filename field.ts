@@ -1,3 +1,5 @@
+import {record} from './casework'
+import {light} from './sky'
 import items from './shore.json'
 import team from './team.json'
 import type {State} from './state'
@@ -11,16 +13,16 @@ phone:'<g transform="rotate(34)"><rect x="-25" y="-42" width="50" height="84" rx
 wallet:'<g transform="rotate(18)"><rect x="-63" y="-34" width="126" height="69" rx="7" fill="#572f2b" stroke="#b37450" stroke-width="4"/><path stroke="#bb7552" d="M0 -34V33"/><rect x="-56" y="-17" width="50" height="33" fill="#eed7af"/><path stroke="#615054" stroke-width="4" d="M-50 -11V9M-39 -8H-13M-39 0H-21"/></g>',
 paper:'<g transform="rotate(-13)"><path fill="#ffe3af" d="M-44 -35H32L47 29L-31 39Z"/><path stroke="#a5684c" stroke-width="3" d="M-32 -24H9M-29 -12H24M-26 -4H25M-23 4H5"/><circle cx="19" cy="15" r="10" fill="#b04b35"/></g>',
 case:'<g transform="rotate(8)"><rect x="-87" y="-35" width="174" height="76" rx="6" fill="#2b2730" stroke="#986048" stroke-width="4"/><path stroke="#ba7b50" stroke-width="3" d="M-86 0H86"/><rect x="-15" y="-9" width="30" height="19" fill="#ebaf56"/></g>'}
-function shore(){
+function shore(l:ReturnType<typeof light>){
  let seed=9
  const r=()=> (seed=seed*16807%2147483647)/2147483647
  const scatter=(n:number,f:()=>string)=>Array.from({length:n},f).join('')
  return `<svg viewBox="0 0 1120 600" aria-hidden="true"><defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#397795"/><stop offset=".6" stop-color="#ff8e66"/><stop offset="1" stop-color="#ffda80"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${l.sky[0]}"/><stop offset=".6" stop-color="${l.sky[2]}"/><stop offset="1" stop-color="${l.sky.at(-1)}"/></linearGradient>
  <linearGradient id="sand" x2=".4" y2="1"><stop stop-color="#ffbc79"/><stop offset=".6" stop-color="#ae6251"/><stop offset="1" stop-color="#503545"/></linearGradient>
  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#154862"/><stop offset=".58" stop-color="#2d919b"/><stop offset="1" stop-color="#bae8c9"/></linearGradient></defs>
  <rect width="1120" height="600" fill="url(#sand)"/><rect width="1120" height="160" fill="url(#sky)"/>
- <circle cx="490" cy="130" r="67" fill="#fff3b1"/>
+ <circle cx="490" cy="${l.y*.31}" r="${l.night?24:67}" fill="#fff3b1"/>
  ${scatter(24,()=>`<ellipse fill="#ffbf9255" cx="${r()*1120}" cy="${r()*125}" rx="${r()*150}" ry="${r()*7}"/>`)}
  <path fill="#434059" d="M650 170L750 109L818 121L950 49L1000 63L1120 12V190Z"/>
  <path fill="#1c364a" d="M748 175L863 130L944 123L1030 74L1120 80V210Z"/>
@@ -31,11 +33,13 @@ function shore(){
  <path fill="#e55736" d="M864 83H1007V117H864ZM836 53L904 20H977L1035 53Z"/>
  <path fill="#ffbd70" d="M868 56H1005V60H868ZM922 88H950V94H922Z"/>
  ${scatter(950,()=>{let x=r()*1120,y=250+r()*350;return y<420-x*.4?'':`<ellipse fill="${r()>.4?'#54263744':'#ffd19666'}" cx="${x}" cy="${y}" rx="${r()*5}" ry="${r()*2}"/>`})}
- ${scatter(12,()=>`<ellipse fill="#41274055" cx="${885+r()*50}" cy="${242+r()*320}" rx="9" ry="19"/>`)}
- ${items.map(a=>`<g transform="translate(${a.x} ${a.y})"><ellipse cx="23" cy="32" rx="58" ry="12" fill="#24192f66"/>${art[a.id]}</g>`).join('')}
+ <path fill="#251932a1" d="M851 222L1014 222L1110 373L902 344Z"/>
+ <g class="tracks">${Array.from({length:9},(_,i)=>`<ellipse fill="#37192899" cx="${600+i*44}" cy="${482-i*21+i%2*20}" rx="8" ry="16" transform="rotate(55 ${600+i*44} ${482-i*21+i%2*20})"/>`).join('')}</g>
+ ${items.map((a,i)=>`<g transform="translate(${a.x} ${a.y}) scale(${[1,1,.32,.45,.42,.53,.47][i]})" opacity="${i===6?.42:1}"><g style="clip-path:inset(0 0 ${[0,0,55,54,48,38,0][i]}% 0) fill-box">${art[a.id]}</g>${i>1?'<path fill="#fff6c8" d="M0 -36L3 -24L14 -22L3 -20L0 -10L-2 -20L-14 -22L-2 -24Z"/>':''}</g>`).join('')}
+ <rect width="1120" height="600" fill="${l.tint}"/>
  </svg>`
 }
-const painting=shore()
+const cache=new Map<number,string>()
 export function log(s:State){return s.clues.map(id=>items.find(a=>a.id===id)).map(a=>a?`<details><summary>${a.kind} / ${a.name}</summary>${a.note}</details>`:'').join('')}
 let tool=0, selected=-1, message=''
 export function inspect(id:string,s:State){
@@ -48,13 +52,14 @@ export function inspect(id:string,s:State){
  if(s.clues.includes(a.id))message=a.note
  else if(tool!==a.tool)message='Requires '+tools[a.tool]+'.'
  else if(a.agent>=0&&a.agent!==s.agent)message='Switch field lead to '+team[a.agent].name+'.'
- else{s.clues.push(a.id);s.elapsed+=15;message=a.note}
+ else{s.clues.push(a.id);s.elapsed+=15;record(s,"Collected #"+s.clues.length+" "+a.name);message=a.note}
 }
 export function field(s:State){
+ const l=light(s),painting=cache.get(l.i)??shore(l);cache.set(l.i,painting)
  const a=items[selected]
- return `<div class="search"><header><button data-id="hq">← HQ</button> NORTH SHORE <span>${s.clues.length} / ${items.length}</span><button data-id="swap">↻ ${team[s.agent].name}</button></header>
+ return `<div class="search"><header><button data-id="hq">← HQ</button> NORTH SHORE · ${l.clock} <span>${s.clues.length} / ${items.length}</span><button data-id="swap">↻ ${team[s.agent].name}</button></header>
  <div class="view kit${tool}">${painting}<div class="lens">${painting}</div>
  ${items.map((a,i)=>`<button aria-label="Inspect ${a.name}" data-id="hit${i}" style="left:${a.x/11.2}%;top:${a.y/6}%">${s.clues.includes(a.id)?'✓':''}</button>`).join('')}</div>
  <div class="kit">${tools.map((t,i)=>`<button data-id="kit${i}" aria-pressed="${i===tool}">${t}</button>`).join('')}</div>
- <div class="finding"><strong>${a?a.kind+' / '+a.name:'Scene search'}</strong>${message}${s.clues.length===items.length?' • Search complete. Review the locker at HQ.':''}</div></div>`
+ <div class="finding"><strong>${a?a.kind+' / '+a.name:'Scene search'}</strong>${message}${s.clues.length===items.length?' • Search complete.':''}</div><button data-id="book-custody">Custody log →</button></div>`
 }

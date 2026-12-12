@@ -27,3 +27,8 @@ main.field{background:#031823f5;padding:1vh 2vw;display:block}
 .view:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 50%,#130e29a3)}
 .view button{z-index:2}
 .kit0:has(+.kit) .lens svg{filter:brightness(1.22) saturate(1.15)}
+.tracks{display:none}
+.kit0 .lens .tracks{display:block}
+.kit0,.kit0 button{cursor:zoom-in}
+.kit0 .near:empty:before{content:"";width:11px;height:11px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 12px #fe9;animation:glint 1s alternate infinite}
+@keyframes glint{to{transform:scale(1.8);opacity:.16}}

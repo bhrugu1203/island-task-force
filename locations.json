@@ -1,26 +1,26 @@
 [
   {
     "name": "Honolulu HQ",
-    "x": 213,
-    "y": 217,
+    "x": 224,
+    "y": 218,
     "detail": "Operations center overlooking the south shore."
   },
   {
     "name": "North Shore",
-    "x": 109,
-    "y": 54,
+    "x": 129,
+    "y": 50,
     "detail": "First response • Shoreline search"
   },
   {
     "name": "Kalihi",
-    "x": 181,
-    "y": 184,
+    "x": 214,
+    "y": 202,
     "detail": "Pacific Title • Notary office"
   },
   {
     "name": "Waikīkī",
-    "x": 246,
-    "y": 231,
+    "x": 238,
+    "y": 234,
     "detail": "Hotel row • Lobby camera"
   }
 ]

@@ -1,3 +1,4 @@
+import {record} from './casework'
 import type {State} from './state'
 import tests from './lab.json'
 import items from './shore.json'
@@ -6,15 +7,23 @@ import './lab.css'
 const job=(id:string)=>tests.find(t=>t.id===id)!
 const minutes=(s:State,id:string)=>Math.ceil(job(id).duration*(s.agent===2?.6:1))
 export function openSite(s:State,i:number){return i<2||tests.some(t=>t.place===i&&s.reports.includes(t.id))}
+function gate(s:State,id:string){
+ const t=job(id)
+ if(!t)return 'Invalid test'
+ if(!s.seals[t.source])return 'Log custody first'
+ if(t.source==='phone'&&!s.orders.includes('phone'))return 'Phone order needed'
+ if(id==='dna'&&!s.ref)return 'ME reference required'
+ return ''
+}
 function available(s:State){return tests.filter(t=>s.clues.includes(t.source)&&(!t.requires||s.reports.includes(t.requires))&&!s.reports.includes(t.id)&&!s.queue.includes(t.id))}
 export function processLab(s:State,action:string){
  const id=action.slice(4)
- if(action.startsWith('add-')&&available(s).some(t=>t.id===id))s.queue.push(id)
+ if(action.startsWith('add-')&&!gate(s,id)&&available(s).some(t=>t.id===id))s.queue.push(id)
  if(action.startsWith('del-'))s.queue=s.queue.filter(x=>x!==id)
- if(action==='run'&&s.queue.length){
+ if(action==='run'&&s.queue.length&&!gate(s,s.queue[0])){
  const current=s.queue.shift()!
  s.elapsed+=minutes(s,current)
- s.reports.unshift(current)
+ record(s,'Lab receipt and return • '+job(current).source+' / '+job(current).method);s.reports.unshift(current)
  }
 }
 function footage(clear:boolean){
@@ -29,11 +38,11 @@ function footage(clear:boolean){
 export function lab(s:State){
  const opts=available(s)
  return `<small>FORENSICS / ${s.agent===2?'EMI • 40% LESS TIME':'STANDARD'}</small>
- <div class="lab"><div><h4>Available tests</h4>
- ${opts.map(t=>`<button data-id="add-${t.id}"><span>${t.method}<sub>${items.find(i=>i.id===t.source)?.name}</sub></span> +${minutes(s,t.id)}m</button>`).join('')||'<p>No additional tests available for current samples.</p>'}
+ <button data-id="book-custody">Custody & orders</button><div class="lab"><div><h4>Available tests</h4>
+ ${opts.map(t=>`<button data-id="add-${t.id}" ${gate(s,t.id)?"disabled":""}><span>${t.method}<sub>${items.find(i=>i.id===t.source)?.name}</sub></span> ${gate(s,t.id)||'+'+minutes(s,t.id)+'m'}</button>`).join('')||'<p>No additional tests available for current samples.</p>'}
  <h4>Queue · ${s.queue.reduce((n,id)=>n+minutes(s,id),0)} min</h4>
  ${s.queue.map(id=>`<button data-id="del-${id}">${job(id).method} <span>Remove ×</span></button>`).join('')}
- ${s.queue.length?`<button class="accent" data-id="run">Run next · ${minutes(s,s.queue[0])} min →</button>`:'Select a test to queue it.'}</div>
+ ${s.queue.length?`<button class="accent" data-id="run">${gate(s,s.queue[0])||"Run next · "+minutes(s,s.queue[0])+" min →"}</button>`:'Select a test to queue it.'}</div>
  <div><h4>Results / ${s.reports.length}</h4>
  ${s.reports.includes('dump')?footage(s.reports.includes('frame')):''}
  ${s.reports.map(id=>{const t=job(id);return `<details open><summary>${t.method}</summary>${t.result}${t.place>=0?`<button data-id="map">View ${places[t.place].name} →</button>`:''}</details>`}).join('')||'<div class="scan"></div>Completed reports appear here.'}</div></div>`

@@ -1,3 +1,6 @@
+import {act,record} from './casework'
+import {light} from './sky'
+import {drive} from './island'
 import {processLab} from './lab'
 import {inspect,field} from './field'
 import {hub} from './hq'
@@ -32,7 +35,7 @@ let slot=1,state:State=fresh()
 class Backdrop extends Phaser.Scene{
  create(){
  const tex=this.textures.createCanvas('shore',1600,900)!
- coast(tex.context);tex.refresh()
+ let last=-1
  this.add.image(0,0,'shore').setOrigin(0)
  const cam=this.cameras.main
  this.game.renderer instanceof Phaser.Renderer.WebGL.WebGLRenderer && this.game.renderer.pipelines.addPostPipeline('film',Film)
@@ -40,9 +43,11 @@ class Backdrop extends Phaser.Scene{
  this.tweens.add({targets:cam,zoom:1.035,duration:18000,yoyo:true,repeat:-1,ease:'Sine.inOut'})
  const btn=(label:string,id:string,accent=false)=>`<button class="${accent?'accent':''}" data-id="${id}">${label}<b>›</b></button>`
  function show(screen='home'){
+ const l=light(state)
+ if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map','lab'].includes(screen)
+ const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state);ui.scrollTop=0;return}
  let body=''
@@ -54,17 +59,43 @@ class Backdrop extends Phaser.Scene{
  if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+cases.map(x=>btn('0'+x.episode+' &nbsp; '+x.title,'preview')).join('')
  if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Enter HQ','hq',true)+btn('Save & exit','exit')}`
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
- ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; 17:30 HST</span></footer>`
+ ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; ${l.clock} HST</span></footer>`
  }
  ui.onpointermove=e=>{
  const view=(e.target as Element).closest<HTMLElement>('.view')
- if(view){const b=view.getBoundingClientRect();ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
+ if(view){const b=view.getBoundingClientRect();view.querySelectorAll('button').forEach(btn=>{
+ const box=btn.getBoundingClientRect()
+ btn.classList.toggle('near',Math.hypot(box.left+box.width/2-e.clientX,box.top+box.height/2-e.clientY)<b.width*.105)
+ })
+ ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
  }
+ let book='facts'
+ function placeClaim(key:string,m:number){
+ state.focus=key;state.claims[key]=m;save(slot,state);show('book-timeline')
+ }
+ ui.ondragstart=e=>{const key=(e.target as HTMLElement).dataset.claim;if(key)e.dataTransfer?.setData('text/plain',key)}
+ ui.ondragover=e=>{if((e.target as HTMLElement).dataset.minute)e.preventDefault()}
+ ui.ondrop=e=>{const key=e.dataTransfer?.getData('text/plain'),m=(e.target as HTMLElement).dataset.minute;if(m&&key&&['dean','nora'].includes(key)){e.preventDefault();placeClaim(key,+m)}}
  ui.onclick=e=>{
  let id=(e.target as Element).closest('button')?.dataset.id
+ const plan=(e.target as Element).closest<SVGSVGElement>('.plan')
+ if(plan){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(plan.getScreenCTM()!.inverse());state.marks.push({x:pt.x,y:pt.y,kind:state.pen});save(slot,state);show('site');return}
+ const el=e.target as HTMLElement
+ if(el.dataset.claim){state.focus=el.dataset.claim;show('book-timeline');return}
+ if(el.dataset.minute){placeClaim(state.focus,+el.dataset.minute);return}
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(id.startsWith('book-')){
+ const action=id.slice(5)
+ if(['facts','custody','warrants','timeline','filing'].includes(action)){book=action;state.notice=''}
+ else{
+ const form=el.closest('form')!,data=new FormData(form),set=el.closest('fieldset')
+ if(set)set.querySelectorAll('input,select').forEach(x=>{const ctrl=x as HTMLInputElement;data.set(ctrl.name,ctrl.value)})
+ act(state,action,data);save(slot,state)
+ }
+ show('book-'+book);return
+ }
  if(/^s\d$/.test(id)){
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
  state=s??fresh();save(slot,state);id=state.scene
@@ -74,9 +105,13 @@ class Backdrop extends Phaser.Scene{
  }
  if(/^(field|kit|hit|swap)/.test(id)){
  const next=structuredClone(state)
+ if(id==='field'){next.elapsed+=drive(state);record(next,'Arrived at North Shore')}
  inspect(id,next);save(slot,next);state=next;show('field');return
  }
  if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}
+ if(id==='route'){state.route=!state.route;id='map'}
+ if(id==='pen'){state.pen=(state.pen+1)%4;id='site'}
+ if(id==='undo'){state.marks.pop();save(slot,state);id='site'}
  if(id==='hq'){state.scene='hq';save(slot,state)}
  if(id==='exit'){save(slot,state);id='home'}
  }catch{alert('Save unavailable. Try another slot or allow local storage.');return}
