@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
-const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky';export * from './board';export * from './lab';export * from './fleet';export * from './field';export * from './command';export * from './season'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
+const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky';export * from './board';export * from './lab';export * from './fleet';export * from './field';export * from './command';export * from './flow'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
 const {fresh,cross,notebook,act,light}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
 for(const mode of ['warn','skip','counsel']){
  const s=fresh();s.reports=['ink','print'];s.clues=['witness','paper','case'];s.orders=['bank'];s.seals={witness:'sealed',paper:'sealed',case:'sealed'}
@@ -35,8 +35,8 @@ assert.equal(run.solved,3)
 action('charge',{who:'nora',motive:'wbank',means:'whome',opportunity:'witness',support1:'print',support2:'ink'})
 assert.match(run.filing,/accepts/)
 travel(run,5,0);assert.doesNotMatch(dispatch(run,5),/Investigate cargo/)
-run.runs=[true,true,true];action('submit',{order:'warehouse',a:'inventory',b:'wtransit'});assert.match(dispatch(run,5),/Investigate cargo/)
-run.operation=1;travel(run,7,2);assert.match(dispatch(run,7),/Confront Vale/)
+run.runs=[true,true,true];action('submit',{order:'warehouse',a:'inventory',b:'wtransit'});assert.doesNotMatch(dispatch(run,5),/Investigate cargo/)
+run.operation=1;travel(run,7,2);assert.doesNotMatch(dispatch(run,7),/Confront Vale/)
 assert.ok(run.elapsed<2880)
 console.log('Black Sand integration passed, using simulated pursuit flags. Minutes:',run.elapsed)
 
@@ -58,15 +58,39 @@ for(const k of ['exit','dean','receipt'])link(wall,k)
 wall.reason=['1','0'];link(wall,'deduce');assert.equal(wall.solved,1)
 link(wall,'ink');assert.deepEqual(wall.thread,[])
 console.log('Missing grounds, unsupported links, reverse links and missing report passed')
-const {resolve,blank}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
+Object.defineProperty(globalThis,'localStorage',{value:{getItem:()=>null,setItem:()=>{}}})
+const {execute,start,goal}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
 const {default:episodes}=await import('./season.json',{with:{type:'json'}})
 for(const [i,e] of episodes.entries()){
- for(const end of [0,1]){
- const p=blank()
- for(let j=0;j<20;j++)resolve(i,p,'read',j)
- for(const [who,key] of e.links)resolve(i,p,'test',who,key)
- resolve(i,p,'finish',end)
- assert.equal(p.end,Number(end===e.best))
+ for(const difficulty of [0,1,2])for(const alt of [false,true])for(const ending of [0,1]){
+ const p=start(),s={replay:-1,active:i,chapters:episodes.map(()=>p),police:fresh(),difficulty}
+ let pair=[]
+ const act=id=>execute(s,id,{querySelectorAll:()=>pair.map(value=>({value})),querySelector:()=>({value:'limit'})})
+ for(const [j,[person,source]] of e.links.entries()){
+ const key=alt?e.alternates[j]:source
+ assert.notEqual(source,e.alternates[j])
+ act('record:'+(15+person));act('record:'+key)
+ pair=[person,key];act('pair')
+ assert.equal(p.step,j+1)
  }
- console.log(e.title,'both endings passed')
+ act('accuse:'+e.links[0][0]);assert.equal(p.choice,-1)
+ for(const k of p.submitted.slice(0,difficulty+1))act('verify:'+k)
+ assert.equal(goal(s)[0],'submit')
+ act('accuse:'+e.links[0][0]);act('close:'+ending)
+ assert.equal(p.end,Number(ending===e.best))
+ }
+ console.log(e.title,'all difficulty levels, primary and alternate sources, both endings passed')
+}
+{
+ const p=start(),police=fresh()
+ p.end=1
+ const s={replay:-1,active:1,chapters:[p,start()],police,difficulty:1}
+ const before=structuredClone(s)
+ execute(s,'again:0',{})
+ execute(s,'record:0',{})
+ execute(s,'resume',{})
+ assert.deepEqual(s.chapters,before.chapters)
+ assert.deepEqual(s.police,before.police)
+ assert.equal(s.active,1)
+ console.log('Replay restores both chapter and field state')
 }

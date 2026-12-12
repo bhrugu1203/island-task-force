@@ -1,5 +1,6 @@
 import {career,daily,fxTone} from './career'
-import {archive,season} from './season'
+import {archive,getSeason,persist,desk,current,execute} from './flow'
+import {roster} from './interview'
 import {manual,coach,resetTips} from './manual'
 import {call} from './command'
 import {wire,link} from './board'
@@ -14,7 +15,7 @@ import {inspect,field} from './field'
 import {hub} from './hq'
 import Phaser from 'phaser'
 import {coast} from './art'
-import {cases,read,save,fresh,type State} from './state'
+import {fresh,type State} from './state'
 import './style.css'
 let fx=true
 class Film extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline{
@@ -39,8 +40,13 @@ class Film extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline{
  onPreRender(){this.set1f('t',this.game.loop.time/1000)}
 }
 const ui=document.querySelector('main')!
-let slot=1,state:State=fresh()
-try{const recent=read(Number(localStorage.getItem('itf.active')));if(recent&&recent!=='unavailable')state=recent}catch{}
+const campaign=getSeason(),slot=1
+let state=campaign.police,lastTime=state.elapsed,screenNow='home'
+const stack:string[]=[]
+function save(_:number,next:State){
+ campaign.chapters[current(campaign)].time+=Math.max(0,next.elapsed-lastTime)
+ lastTime=next.elapsed;campaign.police=next;persist(campaign)
+}
 class Backdrop extends Phaser.Scene{
  create(){
  const tex=this.textures.createCanvas('shore',1600,900)!
@@ -54,20 +60,23 @@ class Backdrop extends Phaser.Scene{
  function show(screen='home',beat=false){
  const l=light(state)
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
- const c=cases.find(x=>x.id===state.id)!
- if(screen==='manual'||screen==='guide'||screen==='career'){ui.className='hub';ui.innerHTML=`<article><button class="close" data-id="${screen==='guide'?'book-facts':'home'}">← Back</button>${screen==="career"?career():manual()}</article>`;ui.scrollTop=0;return}
- if(screen==='field'){ui.className='field';ui.innerHTML=field(state);coach(screen,ui);return}
- const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='command'||screen==='wall'||screen==='chain'||screen.startsWith('region-')
- ui.className=inHQ?'hub':''
- if(inHQ){ui.innerHTML=hub(screen,state,beat);coach(screen,ui);ui.scrollTop=0;return}
+ if(screen!==screenNow){if(screen==='hq'||screen==='home')stack.length=0;else if(screenNow!=='home'&&stack.at(-1)!==screen)stack.push(screenNow);screenNow=screen}
+ ui.scrollTop=0
+ if(screen==='manual'||screen==='career'){ui.className='hub';ui.innerHTML=`<article><button class="close" data-id="home">← Back</button>${screen==="career"?career():manual()}</article>`;return}
+ if(!['home','files','levels'].includes(screen)){
+ const body=screen==='guide'?manual():screen==='people'?roster(state):screen==='field'?field(state):hub(screen,state,beat,true)
+ ui.className='hub station'+(screen==='field'?' field':'')
+ const keepOpen=screen===screenNow&&!!ui.querySelector('.pad > details[open] > summary[data-panel="'+screen+'"]')
+ ui.innerHTML=desk(campaign,screen,body)
+ if(keepOpen)ui.querySelector('.pad > details')?.setAttribute('open','')
+ if(!current(campaign)&&!['wall','book-filing'].includes(screen))coach(screen,ui.querySelector('.pad')!)
+ return
+ }
+ ui.className=''
  let body=''
- if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}${btn('How to play','manual')}<div class="extras">${btn('Career','career')}${btn('Daily case','daily')}</div>`
- if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
- const s=read(i)
- return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
- }).join('')
- if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+archive()
- if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Enter HQ','hq',true)+btn('Save & exit','exit')}`
+ if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn(campaign.chapters.some(c=>c.opened)?'Continue season':'Start season','begin',true)}${btn('Case files','files')}${btn('How to play','manual')}<div class="extras">${btn('Difficulty','levels')}${btn('Daily case','daily')}</div>`
+ if(screen==='files')body='<small>SEASON PROGRESS</small>'+archive(campaign)+btn('Career','career')
+ if(screen==='levels')body='<small>CHOOSE DIFFICULTY</small><h2>Season 01</h2><p>Rookie offers three hint tiers and longer deadlines. Detective offers two. Lieutenant allows nudges only and needs three reviewed sources.</p>'+['Rookie','Detective','Lieutenant'].map((k,i)=>btn(k,'difficulty:'+i,campaign.difficulty===i)).join('')
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
  ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; ${l.clock} HST</span></footer>`
  coach(screen,ui)
@@ -80,6 +89,7 @@ class Backdrop extends Phaser.Scene{
  })
  ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
  }
+ ui.oninput=e=>{if((e.target as HTMLElement).getAttribute('aria-label')==='Season notes'){campaign.chapters[current(campaign)].notes=(e.target as HTMLTextAreaElement).value;persist(campaign)}}
  ui.onchange=e=>{
  const field=e.target as HTMLSelectElement
  if(field.dataset.reason!==undefined){state.reason[Number(field.dataset.reason)]=field.value;save(slot,state)}
@@ -102,6 +112,12 @@ class Backdrop extends Phaser.Scene{
  ui.ondrop=e=>{const key=e.dataTransfer?.getData('text/plain'),m=(e.target as HTMLElement).dataset.minute;if(m&&key&&['dean','nora'].includes(key)){e.preventDefault();placeClaim(key,+m)}}
  ui.onclick=e=>{
  let id=(e.target as Element).closest('button')?.dataset.id
+ const source=(e.target as Element).closest<HTMLElement>('[data-source]')
+ if(source){
+ const n=Number(source.dataset.source),sel=ui.querySelectorAll('select')[n>=15?0:1]
+ if(sel){sel.value=String(n>=15?n-15:n);ui.querySelectorAll<HTMLElement>('[data-source]').forEach(c=>{if((Number(c.dataset.source)>=15)===(n>=15))c.classList.toggle('chosen',c===source)})}
+ return
+ }
  const region=(e.target as Element).closest<SVGGElement>('[data-region]')?.dataset.region
  if(region){show('region-'+region);return}
  const plan=(e.target as Element).closest<SVGSVGElement>('.plan')
@@ -113,10 +129,21 @@ class Backdrop extends Phaser.Scene{
  fxTone(id==='wall-deduce'?'impact':'tap')
  if(id.startsWith('daily')){daily(ui,id);return}
  if(id==='copy-result'){const card=ui.querySelector('.result')!;navigator.clipboard.writeText(card.textContent!).then(()=>el.textContent='Copied',()=>{window.getSelection()?.selectAllChildren(card);el.textContent='Selected · copy text'});return}
- if(id.startsWith('tv-')){season(ui,id.slice(3));return}
+
  if(id==='guide-reset'){resetTips();el.textContent='Tips enabled';return}
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(!id.startsWith('verify:')&&!id.startsWith('pair'))campaign.chapters[current(campaign)].msg=''
+ if(id==='begin')id=campaign.chapters.some(p=>p.opened)?'hq':'levels'
+ if(id==='prior'){const target=screenNow==='hq'?'home':stack.pop()||'hq';screenNow='home';id=target==='field'&&!state.out?'scene':target}
+ if(id==='levels'||id==='files'||id==='home'){show(id);return}
+ if(id==='retry'){const idx=current(campaign);campaign.chapters[idx].end=-1;campaign.chapters[idx].choice=-1;id='hq'}
+ if(/^(again|resume|next|difficulty|sitefile|record|verify|hint|pair|accuse|close)(:|$)/.test(id)){
+ id=execute(campaign,id,ui);state=campaign.police;lastTime=state.elapsed;persist(campaign)
+ }
+ if(id==='hq'&&!campaign.chapters[current(campaign)].opened){
+ campaign.chapters[current(campaign)].opened=true;persist(campaign);play('cold',ui,()=>show('hq'),current(campaign));return
+ }
  if(id==='locate'&&state.escape&&state.base===5&&state.orders.includes('transit')){
  state.escape='';state.elapsed+=60;state.runs[state.runs.indexOf(false)]=true
  record(state,'Maui · Local officers located the missing subject and obtained a signed harbor return.');save(slot,state);show('region-5');return
@@ -134,12 +161,7 @@ class Backdrop extends Phaser.Scene{
  if(state.out&&!/^(kit|hit|swap)/.test(id)){state.elapsed+=drive(state);state.out=false;record(state,'Return to HQ');save(slot,state)}
  if(id==='wall')state.notice=''
  if(id.startsWith('wall-')){link(state,id.slice(5));save(slot,state);id='wall'}
- if(id==='replay'){play('cold',ui,()=>show('hq'));return}
- if(id==='maui'||id==='finale'){
- const target=id;state.operation=id==='maui'?1:2
- record(state,id==='maui'?'Maui • Warehouse ledger recovered. Hilo lead.':'Vale detained on Hawaiʻi Island. Case closed.')
- save(slot,state);play(target,ui,()=>show('hq'));return
- }
+ if(id==='replay'){play('cold',ui,()=>show('hq'),current(campaign));return}
  if(id.startsWith('fly-')){
  const [,to,mode]=id.split('-');travel(state,+to,+mode);save(slot,state);play(mode==='0'?'insert':mode==='1'?'boat':'flight',ui,()=>show('region-'+to));return
  }
@@ -151,6 +173,7 @@ class Backdrop extends Phaser.Scene{
  const beat=cross(next,subject,start?'open':id.slice(2),proof)
  save(slot,next);state=next;show('talk-'+subject,beat);return
  }
+ if(id==='book-filing')id='submit'
  if(id.startsWith('book-')){
  const action=id.slice(5)
  if(['facts','reports','custody','warrants','timeline','filing'].includes(action)){book=action;state.notice=''}
@@ -161,18 +184,12 @@ class Backdrop extends Phaser.Scene{
  }
  show('book-'+book);return
  }
- if(/^s\d$/.test(id)){
- slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
- state=s??fresh();save(slot,state);localStorage.setItem('itf.active',String(slot));id=state.scene
- if(state.out){inspect('field',state);show('field');return}
- if(!s){show('brief');play('cold',ui,()=>show('brief'));return}
- }
  if(/^(add-|del-|run)/.test(id)){
  const next=structuredClone(state);processLab(next,id);save(slot,next);state=next;show('lab');return
  }
  if(/^(field|kit|hit|swap)/.test(id)){
  const next=structuredClone(state)
- if(id==='field'){next.elapsed+=drive(state);next.out=true;record(next,'Arrived at North Shore')}
+ if(id==='field'&&!next.out){next.elapsed+=drive(state);next.out=true;record(next,'Arrived at North Shore')}
  inspect(id,next);save(slot,next);state=next;if(id==='field'){play('ride',ui,()=>show('field'));return}show('field');return
  }
  if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}
@@ -181,8 +198,8 @@ class Backdrop extends Phaser.Scene{
  if(id==='undo'){state.marks.pop();save(slot,state);id='site'}
  if(id==='hq'){state.scene='hq';save(slot,state)}
  if(id==='exit'){save(slot,state);id='home'}
- }catch{alert('Save unavailable. Try another slot or allow local storage.');return}
- cam.flash(220,26,83,97,true);show(id)
+ }catch{alert('Could not complete that action. Check browser storage and try again.');return}
+ show(id)
  }
  show()
  }

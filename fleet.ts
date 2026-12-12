@@ -18,11 +18,7 @@ export function dispatch(s:State,to:number){
  const name=islands[to].name
  if([2,6].includes(to))return '<p>Remote survey only · no dispatch</p>'
  if(s.base===to){
- let next=''
- if(to===5&&s.escape)return s.orders.includes('transit')?'<button data-id="locate">Coordinate Maui follow-up · 60m</button>':'<p>Travel records required for identification.</p>'
- if(to===5&&s.orders.includes('transit')&&!s.operation)next=!s.orders.includes('warehouse')?'<p>Warehouse sealed pending search order.</p>':s.runs[2]&&s.solved===3?'<button data-id="maui">Kahului · Investigate cargo →</button>':'<p>Pending evidence clearance · Harbor inventory and three deductions required.</p>'
- if(to===7&&s.operation===1)next=s.filing.includes('accepts')?'<button data-id="finale">Hilo · Confront Vale →</button>':'<p>Awaiting an accepted fraud filing.</p>'
- return '<p>● Team on location · '+name+'</p>'+next
+ return '<p>● Team on location · '+name+'</p>'
  }
  return `<p>${islands[s.base].name} → ${name} · est. incl. transfer</p><div class="tabs">${modes.map((m,i)=>`<button data-id="fly-${to}-${i}">${m} · ${duration(s,to,i)}m</button>`).join('')}</div>`
 }

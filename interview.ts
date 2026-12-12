@@ -1,3 +1,4 @@
+import {likeness} from './ink'
 import cast from './interviews.json'
 import {record} from './casework'
 import type {State} from './state'
@@ -58,30 +59,7 @@ export function cross(s:State,k:Key,action:string,proof:string){
  record(s,a.name+' / '+action+(action==='present'?' · '+exhibit[proof]:'')+' / '+(q.rights==='skip'?'Excluded • no waiver':line))
  return q.caught
 }
-export function face(k:Key,stress:number,lie:boolean,angry:boolean){
- const a=cast[k],n=k==='nora'
- return `<svg class="suspect ${lie?'tell':''} ${stress>=45?'tense':''}" viewBox="0 0 300 330" aria-label="${a.name} portrait">
- <defs><linearGradient id="lit"><stop stop-color="${a.rim}"/><stop offset="1" stop-color="#092539"/></linearGradient></defs>
- <rect width="300" height="330" fill="url(#lit)"/>
- <path fill="#08192e66" d="M0 0H300V68L0 180ZM0 225L300 110V130L0 245Z"/>
- <g class="breathe">
- <path fill="${a.hair}" d="${n?'M62 220Q12 119 72 54Q135 -19 220 45Q269 84 252 240L202 274L69 249Z':'M71 126L57 71L81 38L172 16L231 60L232 137Z'}"/>
- <path fill="${a.shade}" d="M104 180L193 193L205 263L154 319L88 262Z"/>
- <path fill="${a.coat}" d="M-10 335L12 280L98 240L151 298L202 240L295 278L316 335Z"/>
- <path fill="#05162b80" d="M100 240L151 298L203 240L194 330H113Z"/>
- <path fill="${a.skin}" d="M72 113Q74 43 152 45L222 90L216 176L192 216L161 239H137L94 206L72 157Z"/>
- <path fill="${a.shade}" d="M156 54L220 81L219 148Q244 118 226 172L214 179L193 218L162 239L132 235L171 212L189 169L165 148L180 108Z"/>
- <path fill="${a.hair}" d="${n?'M56 139L60 68L124 25L204 34L241 104L224 186L209 107L160 64Q127 104 72 112L76 197Z':'M66 111L53 66L73 70L87 22L109 37L145 10L168 26L221 30L239 90L218 126L205 77L167 67L137 82L97 69L81 110Z'}"/>
- <path fill="${a.hair}" d="M83 126L102 114L134 ${angry?130:118}L133 ${angry?136:125}L100 121ZM160 ${angry?130:117}L201 111L213 122L190 119L161 ${angry?136:124}Z"/>
- <g style="transform-origin:150px 138px" class="blink"><path fill="#ffe4c9" d="M90 137Q110 124 131 137Q108 149 90 137M161 136Q188 124 205 135Q185 146 161 136"/>
- <g class="eyes" fill="#111724"><circle cx="111" cy="136" r="7"/><circle cx="182" cy="135" r="7"/></g></g>
- <path fill="${a.shade}" d="M148 127L132 171L156 174L163 166L143 168Z"/>
- ${n?'':'<path fill="#191c28b0" d="M79 153L111 197L145 184L190 193L213 169L194 220L164 243L125 237L91 206Z"/>'}
- <path fill="${n?'#942538':'#522733'}" d="M117 194L140 187L147 191L155 187L179 194L151 ${stress>60?210:201}Z"/>
- <path stroke="#291520" stroke-width="3" d="M119 194L148 193L175 194"/>
- <path fill="${a.rim}" d="M72 131L97 198L131 232L92 206L73 161ZM0 299L96 240L13 275Z"/>
- ${stress>=40?'<path class="sweat" fill="#d4fcff" d="M84 139q-9 20 0 18q6 0 0 -18"/>':''}</g></svg>`
-}
+export function face(k:Key,stress:number,lie:boolean,angry:boolean){return likeness(k==='nora'?4:5,stress,lie,angry)}
 export function interview(s:State,k:Key,beat=false){
  const a=cast[k],q=s.interviews[k]
  const lines:Record<string,string>={...{open:a.open,ask:a.ask,press:a.press,deal:a.deal,secret:a.secret},cooperate:'I was worried about the time on the paperwork.',reject:'And what exactly does that prove?',angry:'You think raising your voice changes anything?',lawyer:'I’m done talking. I want my lawyer.'}

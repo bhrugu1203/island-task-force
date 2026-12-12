@@ -2,9 +2,9 @@
   {
     "title": "Black Sand",
     "place": "Oʻahu · North Shore",
-    "hours": 14,
+    "hours": 48,
     "art": "surf",
-    "brief": "Supplement 7B. Adrian Bell’s camera has surfaced. Who arranged the meeting that brought him to the reef? Establish the organizer separately from the notary who filed the deed.",
+    "brief": "Adrian Bell was found dead near a North Shore reef. A deed in his wallet describes a submerged lot. His driver says someone changed the stop. Identify who arranged the diversion. The cause of death remains under review.",
     "open": [
       "A fisherman finds a waterproof camera wedged between two rocks.",
       "On the last frame, Adrian holds a yellow ticket with the number 31.",
@@ -19,12 +19,12 @@
       [
         "Dean Orr",
         "Rental manager",
-        "I opened the side gate. Someone had already left a board there."
+        "I opened the gate when the van arrived. I let my brother use my card and didn’t want my boss finding out."
       ],
       [
         "Iris Shaw",
         "Shuttle dispatcher",
-        "I was off duty. My last ticket was thirty. The driver told me they crossed after sunrise."
+        "Ticket thirty was my last. My relief took over. I heard they walked down after sunrise."
       ],
       [
         "Ben Park",
@@ -40,68 +40,69 @@
     "sites": [
       [
         "Waikīkī",
-        "04:35 · Staff sheet · Iris signed off at 04:30. Her relief called in sick.",
-        "04:41 · Camera receipt · Serial B9 sold to Adrian. Ben kept the original box.",
+        "04:30 · Staff sheet · Iris signed off. The relief driver reported a delay.",
+        "Previous day · Camera receipt · Adrian bought B9 from Ben. The strap still bears Ben’s name.",
         "04:45 · Maintenance · Room 511 compressor replaced. Lena countersigned."
       ],
       [
-        "Haleʻiwa",
-        "05:08 · Dispatch carbon · Ticket 31 issued at desk B. Destination amended to reef gate.",
-        "05:09 · Van microphone · A voice asks the driver to skip the usual stop.",
-        "05:11 · Loading bay film · Iris hands Adrian a yellow slip numbered 31."
+        "Hotel dispatch",
+        "05:08 · Dispatch carbon · I. Shaw signed the amendment for ticket 31. New stop: reef gate.",
+        "05:09 · Van audio · An unidentified voice requests a different stop. The recording cannot establish identity.",
+        "05:11 · Loading bay video · Iris issues ticket 31 to Adrian. Corrected against the hotel clock."
       ],
       [
         "North Shore",
-        "05:29 · Camera B9 · Adrian holds ticket 31 at the gate, before dawn.",
-        "05:35 · Tide log · Path submerged at 0.44 m. Sunrise 06:12 at 0.61 m. Lifeguard recalls a crossing just after sunrise.",
-        "06:04 · Rental register · Dean signs in at the stand."
+        "06:26 · Camera B9 · Adrian visible at the upper gate with ticket 31. Clock checked against the van’s arrival log. No image of the reef path.",
+        "06:12 · Sunrise · The reef path flooded at 05:35 in this reconstruction. The upper gate remained accessible.",
+        "06:04 · Rental log · Dean opened the stand before the van arrived. He could see the gate, not the reef."
       ],
       [
         "Kalihi",
         "07:18 · Filing book · Nora registered a title transfer, not a transport request.",
-        "07:26 · Desk audit · Only desk B printed tickets 30 and 31.",
-        "07:38 · Garage copy · The driver initialed the change to the reef gate."
+        "07:26 · Relief driver interview · “I came in late. I saw Iris print 31 while I waited for the keys.”",
+        "07:38 · Driver interview · “I recognized Iris. She told me in person to stop at the reef gate.”"
       ],
       [
         "Honolulu",
         "08:10 · Forensic audio · Two overlapping voices. Neither can be identified reliably.",
-        "08:20 · Court return · A dispatch bonus went to Iris for a special pickup at the reef.",
-        "08:45 · Remittance · The bonus came from Meridian Holdings, beneficiary code M-4."
+        "08:20 · Certified return · A transfer from Meridian’s bookkeeper to Iris Shaw is marked “31 / reef diversion”. Obtained under a separate financial order.",
+        "08:45 · Bookkeeper statement · “I paid Iris for changing Adrian’s stop. Meridian reimbursed me under M-4.”"
       ]
     ],
     "links": [
       [
         2,
         5,
-        "Challenge the claimed last ticket."
-      ],
-      [
-        2,
-        7,
-        "Check the dispatcher’s route against the lifeguard’s after-sunrise crossing. Which physical record rules out that time?"
+        "Who issued ticket 31 despite denying it?"
       ],
       [
         2,
         3,
-        "Which dispatch record documents the change of destination?"
+        "Who authorized the change to the reef gate?"
       ],
       [
         2,
         13,
-        "Which record ties the organizer to payment?"
+        "Who received a fee for the change?"
       ]
     ],
     "actions": [
       "Preserve the dispatch originals",
-      "Release the ledger to Meridian"
+      "Defer referral until the cause of death is final"
     ],
     "best": 0,
-    "win": "Iris admits changing the stop. The signed paperwork survives a challenge at the hearing. Adrian’s sister finally knows why he went to the reef.",
-    "loss": "The ticket chain falls apart. The driver can testify about the stop, but the organizer denies authorizing it.",
+    "win": "The prosecutor accepts the dispatch file for further investigation. The documents support a paid diversion, not a conclusion about how Adrian died.",
+    "loss": "The referral is delayed. The dispatch records survive, but the hearing window closes.",
     "tag": "M-4 appears again on a trust invoice for a family on Maui.",
     "aside": [
       3,
       "I kept quiet about the sale. I sold it off the books and needed the rent."
+    ],
+    "objective": "Identify who changed Adrian’s shuttle stop.",
+    "alternates": [
+      10,
+      11,
+      14
     ]
   },
   {
@@ -109,7 +110,7 @@
     "place": "Maui · Wailea",
     "hours": 9,
     "art": "city",
-    "brief": "Hotel heiress June Aki disappears during a benefit. A ransom caller knows her private pickup time. Find the insider and identify where June is waiting before the last ferry leaves.",
+    "brief": "Hotel heiress June Aki disappears during a benefit. A ransom caller knows her private pickup time. Find the insider and identify where June is waiting before the ransom deadline.",
     "open": [
       "At a Wailea benefit, June Aki puts her shoes under a table and steps outside.",
       "The pianist finishes the set. The shoes are still there.",
@@ -151,26 +152,26 @@
       ],
       [
         "Kīhei",
-        "19:12 · Print ledger · Rae signs for a blue original. One duplicate goes to the trust office.",
+        "19:12 · Coordinator statement · “Owen read the blue revision back to me, including the garden gate.”",
         "19:17 · Lift still · Owen reads the blue sheet. Recorder runs four minutes fast, so this is 19:13 local.",
         "19:17 · Driver radio · Nia repeats the old pickup instructions."
       ],
       [
         "Kahului",
         "19:25 · Garden camera · June walks out carrying no luggage.",
-        "19:31 · Switchboard · Caller quotes the revised time and demands the trust pay a consulting invoice.",
+        "19:31 · Caller transcript · “Pay the invoice to Moss Consulting.” The company accountant confirms Owen is its sole beneficiary.",
         "19:40 · GPS return · Nia’s car remains at the front for twelve minutes."
       ],
       [
         "Māʻalaea",
         "20:01 · Ticket scan · Buyer presents identification belonging to June’s aunt.",
-        "20:08 · Voicemail · June whispers that she can hear the old mill bell and smell roasted beans.",
-        "20:15 · Harbor log · No bell has operated here since the renovation."
+        "20:08 · Mill caretaker · “Owen Moss booked the bell room here in Pāʻia. I gave him both keys myself.”",
+        "20:15 · June’s voicemail · “The bell is so loud. I can smell coffee roasting.” The harbor bell was removed last year."
       ],
       [
         "Pāʻia",
-        "20:19 · County register · Only the Pāʻia mill has a working bell next to a coffee roaster.",
-        "20:23 · Court return · The trust manager owns the named consulting firm through M-4.",
+        "20:19 · County register · The Pāʻia mill has a working bell next to a coffee roaster. Other locations have not been excluded.",
+        "20:23 · Certified return · The trust manager owns the named consulting firm through M-4.",
         "20:26 · Rental roll · Owen paid for a private meeting room inside the Pāʻia mill."
       ]
     ],
@@ -178,17 +179,17 @@
       [
         3,
         4,
-        "Who falsely denied seeing the blue copy? Find the image taken at 19:13 local."
+        "Who saw the revised pickup details but denied it?"
       ],
       [
         3,
         13,
-        "Who benefits from the requested payment?"
+        "Who stands to gain from the payment?"
       ],
       [
         3,
         14,
-        "Who booked the location matching June’s message?"
+        "Who reserved the room matching June’s surroundings?"
       ]
     ],
     "actions": [
@@ -202,6 +203,12 @@
     "aside": [
       1,
       "I let my brother use my card. My family still thinks he quit gambling."
+    ],
+    "objective": "Find the insider and locate June.",
+    "alternates": [
+      3,
+      7,
+      10
     ]
   },
   {
@@ -234,7 +241,7 @@
       [
         "Pia Chan",
         "Ferry agent",
-        "I recognized Noel on a ferry. It could have been his brother."
+        "I thought I saw Noel at the ferry terminal. I was across the room, though."
       ],
       [
         "Leon Cole",
@@ -250,27 +257,27 @@
         "18:00 · Duty book · Noel records closing the office."
       ],
       [
-        "Kalaupapa",
+        "Port office",
         "18:12 · Recorded call · Asha reports a discrepancy to Noel directly.",
-        "18:19 · Supervisor copy · The vessel name changes and twelve cases become four.",
+        "18:25 · Supervisor statement · “Noel showed me the replacement page and signed his approval in front of me.”",
         "18:22 · Office film · Noel reopens the records room and feeds a page into the scanner."
       ],
       [
-        "Lānaʻi City",
-        "18:27 · Ferry roster · Passenger Reed is Noel’s brother. The agent’s original identification was mistaken.",
+        "County records",
+        "18:27 · Passenger check · The booking is in Noel’s brother’s name. The agent withdraws her identification.",
         "18:34 · Signed handoff · Asha gives her duplicate to a county investigator.",
-        "18:41 · Scanner register · The replacement page bears Noel’s personal approval."
+        "18:27 · Records copy · The revised tally carries Noel Reed’s signed approval for four cases."
       ],
       [
         "Kahului",
-        "19:02 · Cargo audit · The eight unlisted cases belong to a seized shipment from the cartel.",
+        "19:02 · Treasurer interview · “I paid Noel for changing twelve cases to four. The seized eight were never fish.”",
         "19:13 · Lab note · Tom’s red dye appears only on the buyer sheet, not the alteration.",
         "19:19 · Wharf clock · A generator fault delayed the public clock by six minutes."
       ],
       [
         "Honolulu Harbor",
-        "20:01 · Camera calibration · The records room camera uses independent time.",
-        "20:12 · Court return · M-4 paid Noel a fee marked ‘reconciliation’ immediately after the edit.",
+        "20:01 · Cleaner interview · “I let Noel back into the office at 18:20. We spoke about the broken lock.”",
+        "20:12 · Certified return · M-4 paid Noel a fee marked ‘reconciliation’ immediately after the edit.",
         "20:21 · Shipping schedule · M-4’s next consignee is a foundation in Hilo."
       ]
     ],
@@ -278,17 +285,17 @@
       [
         0,
         5,
-        "Which person returned after claiming to have left? Cite the camera."
+        "Who returned after reporting the office closed?"
       ],
       [
         0,
         8,
-        "Whose approval is on the replacement?"
+        "Who approved the replacement manifest?"
       ],
       [
         0,
         13,
-        "Who was paid for the alteration?"
+        "Who received money for the alteration?"
       ]
     ],
     "actions": [
@@ -302,6 +309,12 @@
     "aside": [
       3,
       "I said Noel because I was afraid my brother would lose his ferry job for letting a friend ride free."
+    ],
+    "objective": "Identify the official behind the altered manifest.",
+    "alternates": [
+      12,
+      4,
+      9
     ]
   },
   {
@@ -346,13 +359,13 @@
       [
         "Hilo",
         "08:00 · Charter · Outgoing chair retains authority until the replacement signs.",
-        "08:08 · Minutes · March resignation proposed. Successor signature line blank.",
-        "08:13 · Court return · Mira signed the June M-4 renewal in person."
+        "08:08 · Secretary statement · “Mira chaired the April vote and personally authorized a new mandate.”",
+        "08:13 · Certified return · Mira signed the June M-4 renewal in person."
       ],
       [
         "Kona",
         "08:30 · Delivery record · Silas signed for sealed mail only. His phone ping covers a 4 km radius, including both the post office and warehouse.",
-        "08:38 · Payment batch · Ana prepared the dispatch bonus, ransom invoice and cargo fee.",
+        "08:38 · Accountant statement · “I watched Mira release all three batches. I prepared them but couldn’t approve them.”",
         "08:47 · Approval sheet · Mira released all three payments under a single M-4 mandate."
       ],
       [
@@ -371,24 +384,24 @@
         "Hilo Records",
         "10:05 · Clerk receipt · Duplicate 04 remains unopened at county records.",
         "10:12 · Independent audit · Mira received the remaining trust balance personally.",
-        "10:19 · Governor’s office · The county custodian will release the seal to the assigned examiner."
+        "10:19 · Bank return · The final trust distribution settled in Mira’s personal account. The county custodian is holding pouch 04."
       ]
     ],
     "links": [
       [
         1,
         2,
-        "Whose post-March signature directly contradicts their statement?"
+        "Who exercised authority after the March resignation?"
       ],
       [
         1,
         5,
-        "Who linked all three schemes through payment authority?"
+        "Who authorized payments in all three investigations?"
       ],
       [
         1,
         13,
-        "Who personally received the remaining balance?"
+        "Who received the remaining trust balance?"
       ]
     ],
     "actions": [
@@ -402,6 +415,12 @@
     "aside": [
       3,
       "I was embarrassed. I took the long way to check on my former partner and lied about the mileage."
+    ],
+    "objective": "Trace control of Meridian’s payments.",
+    "alternates": [
+      1,
+      4,
+      14
     ]
   }
 ]

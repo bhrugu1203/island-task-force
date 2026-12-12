@@ -63,7 +63,7 @@ export function board(s:State){
  return `<div class="wall"><small>DEDUCTIONS · ${s.solved}/3 · ${s.credibility} CRED</small>
  <p>${q?.question??'All three chains established.'}</p>
  ${s.notice?`<strong class="${won?'solved':''}">${won?'BREAKTHROUGH • ':''}${s.notice}</strong>`:''}
- <div class="timebar"><span>05:00</span><span>05:20 ━ Death window ━ 06:40</span><span>07:00</span></div><div class="cork">${cards.map(([k,name,note,symbol],i)=>{
+ <div class="timebar"><span>05:00</span><span>06:26 ━ Last image · 07:15 found</span><span>07:00</span></div><div class="cork">${cards.map(([k,name,note,symbol],i)=>{
  const ok=ready(s,k)
  return `<button data-pin="${k}" ${ok&&q?'':'disabled'} data-item="${k}" style="--turn:${i%2?2:-2}deg" aria-pressed="${s.thread.includes(k)}">${ok?photo(k):'<i>?</i>'}${ok?name:'Unfiled'}<sub>${ok?note:'Awaiting evidence'}</sub></button>`
  }).join('')}<svg viewBox="0 0 300 300" preserveAspectRatio="none"><polyline points="${s.thread.map(coord).join(' ')}"/><line/></svg>

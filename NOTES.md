@@ -55,3 +55,28 @@ Browser checked and built. See adjacent source and screenshots.
 ## M8 D: progression, daily and feedback
 How to play and Koa tips in manual.ts. Case files on title → season archive, independent localStorage season.1.0 through .3 per episode, separate from original Play Season → Black Sand sandbox slots. Each episode has 5 people, 5 sites, 15 exhibits, statement comparisons, action choice and two endings. Episode one is an extended supplement. Browser test on port 5189 collected 20/20 in all four and solved 13 findings, grade A each. Tested career Lieutenant, trust 4/4 and spoiler-free result. No errors logged. Port 5173 has no QA medals or daily answer; Trade Winds has two test records. node checks.mjs includes both endings. Final builds warn about bundle size.
 Career grades stored separately across replays, rank based on successful distinct episodes. Source and text filter at Detective, review discount at Lieutenant. Trust is collective. Side and cold map markers on Lānaʻi and Kauaʻi and date-based HST daily reuse one small clock puzzle. Missing full 30–45 minute length, archive is text-led not full sandbox, no independent per-agent bonds, no full procedural M9 or complete audio/controller polish. Next work should integrate archive with saves and deepen episode-specific fieldwork. Original budget cannot be verified via available tools.
+
+## Season usability and art pass
+
+This supersedes the M8 archive instructions above. Start or continue one local season. Case Files lists progress and replays. The first load reads the active field slot and older episode records, time and dispositions. The old storage keys remain untouched. Previously inferred links need review on the new board. Career awards and tutorial preferences persist across replays.
+
+### Fresh Black Sand playtest
+
+Played on isolated browser origins, leaving the main browser save alone. Detective, skip film, HQ, Waikīkī staff sheet, Iris interview, hotel dispatch video and carbon, two links, Honolulu bookkeeper statement, third link, lab review, referral, preserve originals. Repeated after changes and checked replay exit. The prior test included an early filing attempt.
+
+| Where I hesitated | What changed |
+| --- | --- |
+| Which save starts the story? | One season entry and one active chapter. Replay restores both chapter and field state. |
+| Crowded HQ, long clock count, duplicate actions | One briefing, hours and minutes, one primary action, persistent ordered tabs and back path. |
+| Beach first or records first? | Show the first location and distinguish requesting copies from driving to the beach. |
+| Which witness should I approach? | Highlight the initial witness role in Black Sand. Later cases leave that choice open. |
+| The Board offered an answer by default | Empty selections, selectable source cards, explicit question and a cost for unsupported links. Clear stale finding messages on navigation. |
+| Why was filing unavailable? | Name the missing step and route there. Source review now asks where the exhibit stops supporting a conclusion. |
+| Was I proving a death or a diversion? | Narrow the referral to the paid route change. Keep cause of death open. Separate upper gate from flooded lower path. |
+| Can I miss an exhibit? | Two possible exhibits per finding across the season. Statements and copies remain available. Grade pressure replaces deadline lockout. |
+| Did the next episode unlock? | Show Ready in Case Files and the next episode at disposition. Remove the old map ending. |
+| Why did lab controls disappear? | Keep the physical lab and secondary reconstruction expanded during work. |
+
+The fictional trip allows 75 minutes between 05:11 in Waikīkī and 06:26 at the North Shore gate, using the [Oʻahu regional driving guide](https://www.gohawaii.com/islands/oahu/regions) as a plausibility check. The sunrise and flooded-path times are scenario assumptions, not station observations. The bank memo, witness recognition and camera frame each have separate limits. Camera ownership and the room change have checkable explanations.
+
+Rookie, Detective and Lieutenant allow three, two and one hint tiers and require one, two and three source reviews respectively. Deadline multipliers are 1.5, 1 and 0.8. The 70–80% goal needs independent first-time testers. Automated route checks cover every episode, both evidence sets, all levels and both dispositions. They test reachability, not player comprehension. Secondary fieldwork remains optional in Black Sand. Earlier map and film art retains some original geometry under the revised grade. See STYLE.md for drawing rules. The before and after browser captures use different viewport sizes.

@@ -20,9 +20,9 @@ export const facts=(s:State):Record<string,string>=>Object.fromEntries([
  ['dean','Intake note • Dean says he stayed at the hotel until 06:30. Unverified.'],
  ['exit','06:04 • Dean signed the vehicle log at the North Shore rental stand.'],
  ['receipt','05:17 • Hotel café receipt, card issued to Dean Orr. No signature.'],
- ['me','Medical examiner • Death likely 05:20–06:40. Findings consistent with drowning. Reference sample available.'],
+ ['me','Medical examiner • Last documented sighting 06:26. Found 07:15. Cause pending. Reference sample available.'],
  ['tide','North Shore • 05:00 low, 05:35 reef path submerged, 06:12 sunrise, 11:10 high. Simulated tide table.'],
- ['statement','Lifeguard • “Around five, I think. I saw the pair take the reef path just after sunrise.”'],
+ ['statement','Lifeguard • “From the tower I thought I saw the pair take the reef path just after sunrise.”'],
  ...(['dean','nora'] as const).filter(k=>s.interviews[k]?.caught&&s.interviews[k].rights!=='skip').map(k=>['statement-'+k,cast[k].name+' • '+cast[k].secret]),
  ...s.conflicts.map(x=>['conflict'+x,'Timeline discrepancy • '+x])
 ])
