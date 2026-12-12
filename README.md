@@ -4,7 +4,7 @@ A single-player detective game set in Hawaiʻi. Follow leads, compare testimony 
 
 **[Play Island Task Force](https://bhrugu1203.github.io/island-task-force/)**
 
-Choose **Start season** for Black Sand or **Daily Case** to compare spoiler-free results with friends. Each browser keeps its own local progress. Use the same browser and site address to continue. A WebGL-capable browser is required.
+Choose **Start season** for Black Sand or **Daily Case** to compare spoiler-free results with friends. Each browser keeps its own local progress. Use the same browser and site address to continue.
 
 ## Development
 

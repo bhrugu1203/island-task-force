@@ -66,7 +66,7 @@ body main.hub.station{display:block;padding:0;background:#202b2cbe;color:var(--i
 .station .pad .tabs{flex-wrap:wrap}
 .station .pad .tabs button{flex:auto}
 main:not(.station) button{box-shadow:none;background:#233637;color:#ede8d6;border:1px solid #8b8a78}
-main:not(.station) button.accent,main:not(.station) button:hover{background:#c66037;color:#fff}
+main:not(.station) button.accent,main:not(.station,.comic,.cinema) button:hover{background:#c66037;color:#fff}
 main:not(.station) h1{color:#f2dfbc;text-shadow:3px 4px #121d20}
 main:not(.station) h1 span{color:#de734a}
 main:not(.station) article{background:#233535!important}

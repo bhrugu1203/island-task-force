@@ -1,21 +1,32 @@
-.cinema{padding:0;background:#00152842;overflow:hidden}
-.shot{position:absolute;inset:8% 0;overflow:hidden;background:linear-gradient(0deg,#00121d,transparent 68%);animation:push var(--length) forwards}
-.cinema:after,.cinema:before{content:"";height:8vh;position:absolute;inset:0 0 auto;background:#000;z-index:1}
-.cinema:after{inset:auto 0 0}
-.shot.lava{background:repeating-linear-gradient(140deg,#301124aa 0 70px,#f8581844 71px 73px),linear-gradient(#5d1426,#fc5724,#140d19)}
-.shot.surf,.shot.sand{background:repeating-radial-gradient(ellipse at 50% -80%,#309fa633 0 32px,#d3ffff66 33px 36px,transparent 39px 70px),linear-gradient(#08374c44,#018491 60%,#c17b50)}
-.shot.city{background:linear-gradient(#11104699,transparent,#07162b)}
-.shot.breach{background:linear-gradient(90deg,#0c2331 48%,#fff3bd 50%,#15232e 52%);animation:door 2s forwards}
-.shot>svg:not(.cars){height:100%;margin-left:45%}
-.shot .cars{position:absolute;bottom:29%;width:88%;animation:roll 3.4s ease-out forwards}
-.caption{position:absolute;bottom:5%;left:9%;max-width:82%;text-shadow:0 2px 6px #000;background:#011421db;padding:16px 22px}
-.caption p{margin:10px 0 0;font:bold clamp(17px,2vw,30px)/1.3 Arial;max-width:740px}
-.cinema button{position:absolute;z-index:3;right:4%;top:8%;width:auto;height:34px}
-.titlecard h1{margin:10vh 8vw}
-.cast{display:flex;width:70%;margin:10vh auto}.cast svg{width:25%}
-@keyframes roll{from{transform:translateX(-90%)}to{transform:translateX(7%)}}
-@keyframes door{to{background-size:200% 100%;background-position:center}}
-@keyframes push{from{opacity:.45;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
-.shoreShot,.shoreShot svg{position:absolute;inset:0;width:100%;height:100%;background:#092337}
-.shoreShot svg{transform:scale(1.25)}
-.shot.team{background:linear-gradient(#ff68444d,#ef95339c 44%,#093448 75%)}
+main.cinema{display:grid;place-items:center;padding:0;background:#090f12;isolation:isolate;overflow:hidden}
+.screening{position:relative;overflow:hidden;background:#152932;width:min(100vw,183vh);height:min(79dvh,76vw);min-height:min(500px,78dvh)}
+.panelmotion,.cel{position:absolute;inset:0;width:100%;height:100%}
+.screening:after,.playbox:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#1d231e36 .65px,transparent .9px) 0 0/3px 3px;z-index:6}
+main.cinema .skipfilm{position:absolute;bottom:max(6px,env(safe-area-inset-bottom));right:12px;background:#090f12;color:#ffefcf;font:bold 16px monospace;min-height:46px;padding:8px;width:auto;height:auto;border:0;margin:0;z-index:7}
+.slug,.subline,.slamtitle{position:absolute;color:#ffe9b8;left:5%;background:#12252d;padding:7px 11px;font:bold 17px monospace;top:5%}
+.subline{top:auto;bottom:7%;background:#f9e6bc;color:#192831;transform:rotate(-2deg);max-width:92%;font:bold clamp(15px,3.7vw,24px) Arial}
+.slamtitle{inset:0;margin:auto;height:fit-content;width:fit-content;text-align:center;font:1000 min(12vw,12vh)/.92 Arial;letter-spacing:-.05em;transform:rotate(-4deg);animation:slam .32s both;padding:20px}
+.slamtitle div{font:bold 55% Georgia;color:#ef8654;letter-spacing:0;margin-top:10px}
+.advance,.slam{animation:advance 2.6s both linear}
+.sweep{animation:sweep 2s both linear}
+.snap{animation:punch 2s both}
+.surf,.wash{animation:surf 3s ease-in-out infinite alternate}
+.distant{animation:drift 3s linear both}
+.rainfall{animation:rain .46s linear infinite}
+.reach{animation:reach 1.65s both}
+.cruise{animation:cruise 2.1s linear both}
+:is(.cel,.playbox) .eyes{transform-box:fill-box;transform-origin:center;animation:blinkeye 1.75s infinite}
+:is(.cel,.playbox) .breathe{transform-box:fill-box;transform-origin:center bottom;animation:breath 2.3s ease-in-out infinite alternate}
+.cel .breathe>g[transform],.talking .breathe>g[transform]{animation:turnhead 1.85s both}
+@keyframes turnhead{0%{translate:-4px 4px;rotate:-2deg}70%,100%{translate:2px -1px}}
+@keyframes breath{to{transform:scaleY(1.022)}}
+@keyframes blinkeye{0%,38%,46%,100%{transform:scaleY(1)}42%{transform:scaleY(.06)}}
+@keyframes advance{to{transform:scale(1.22)}}
+@keyframes sweep{from{transform:scale(1.2) translateX(-6%)}to{transform:scale(1.2) translateX(6%)}}
+@keyframes punch{0%{transform:scale(1)}25%{transform:scale(1.26)}100%{transform:scale(1.36)}}
+@keyframes surf{from{transform:translate(-6px,2px)}to{transform:translate(7px,-5px)}}
+@keyframes rain{to{transform:translate(-28px,90px)}}
+@keyframes drift{to{transform:translate(13px,4px)}}
+@keyframes reach{from{transform:translate(230px,70px)}to{transform:translate(-8px,16px)}}
+@keyframes cruise{from{transform:translate(-110px,15px)}to{transform:translate(88px,-15px)}}
+@keyframes slam{from{transform:scale(2.4) rotate(-12deg);opacity:0}}

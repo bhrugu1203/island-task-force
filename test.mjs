@@ -1,17 +1,16 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const b=await chromium.launch({channel:'chrome'})
 try{
-const p=await b.newPage({viewport:{width:1280,height:720}})
-p.setDefaultTimeout(4000)
-p.on('pageerror',console.error);p.on('console',m=>console.log(m.text()))
-await p.goto('http://localhost:5173')
-const click=id=>p.click('[data-id="'+id+'"]')
-await p.waitForSelector('section')
-await click('begin');await click('difficulty:1')
-await p.getByText('Skip ▸').click()
-await click('scene');await click('record:0');await click('exit')
-await p.reload();await click('begin')
-assert.match(await p.innerText('main'),/1 records?/)
-console.log('Season save resumed')
+ const page=await b.newPage({viewport:{width:390,height:844}})
+ await page.goto(process.env.GAME_URL||'http://localhost:5173')
+ const tap=async name=>{
+  await page.getByRole('button',{name}).click({timeout:4000})
+  const text=await page.locator('main').innerText()
+  assert.ok((text.match(/[\p{L}\p{N}]+/gu)||[]).length<=25,text)
+ }
+ for(const action of [/start season/i,/skip/i,/camera b9/i,/interview/i,/ask iris/i,/hotel dispatch/i,/carbon/i,/search/i,/loading bay/i,/connect/i,/^iris$/i,/loading bay/i,/^link/i,/connect/i,/^iris$/i,/carbon/i,/^link/i,/honolulu/i,/certified/i,/connect/i,/^iris$/i,/certified/i,/^link/i,/review/i,/ticket issued/i,/route instruction/i,/iris shaw/i,/^refer/i,/preserve/i,/skip/i])await tap(action)
+ assert.match(await page.locator('main').innerText(),/Trade Winds/)
+ await page.reload();await tap(/continue/i)
+ assert.match(await page.locator('main').innerText(),/Trade Winds/)
 }finally{await b.close()}

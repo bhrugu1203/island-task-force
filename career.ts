@@ -12,9 +12,9 @@ export function level(){
 }
 export function career(){
  const l=level()
- return `<small>PERSONNEL FILE · SEASON 01</small><h3>${ranks[l]}</h3><p>Close one episode for Detective and three for Lieutenant. Your highest grades stay on file.</p>
+ return `<small>PERSONNEL FILE · SEASON 01</small><h3>${ranks[l]}</h3><details><summary>Rank guide</summary>Detective • 1 case<br>Lieutenant • 3 cases</details>
  ${titles.map((t,i)=>`<div class="grade">${t}<strong>${get('ep'+i)||'Open'}</strong></div>`).join('')}
- <p>Detective · Emi’s record filter and Koa’s source network. Lieutenant · faster record review with team support.</p>
+
  <strong>Team trust · ${titles.filter((_,i)=>['A','S'].includes(get('ep'+i))).length}/4</strong>
  ${['Koa brings shave ice to the night shift. “Three flavors, one rule. Nobody works through dinner.”','Emi finds the old board Koa signed as a rookie. He signs it again, this time for her daughter.','Mara hands Ellis the team keys. “Next briefing is yours.”','At sunrise the four leave their phones in the SUV. For one quiet hour the beach belongs to them.'].map((v,i)=>titles.filter((_,j)=>['A','S'].includes(get('ep'+j))).length>i?`<details><summary>Off duty · ${i+1}</summary>${v}</details>`:'').join('')}
  <button data-id="daily">Daily case</button>`
@@ -46,9 +46,8 @@ export function daily(ui:HTMLElement,id:string){
  const share='Island Task Force • '+title+' • '+key+' • '+score
  ui.className='hub'
  ui.innerHTML=`<article class="episode"><button class="close" data-id="${type==='day'?'home':'map'}">← Back</button><small>${title} / ${key}</small><h3>${f.port}</h3>
- <p>${type==='cold'?'A developed negative from an old missing-person file shows a disputed sighting.':type==='side'?'A missing crate appeared in a delivery photograph.':''} Only one statement conflicts with its timestamp. Each person says their photograph was taken during their verified shift. The camera was ${f.offset} minutes fast. Which person needs a follow-up?</p>
- <strong>Name · shift in HST · camera time</strong>${f.rows.map((a,i)=>`<button data-id="daily:${type}:${i}" ${score?'disabled':''}>${a[0]} · ${a[1]}–${a[2]} · ${a[3]}</button>`).join('')}
- ${score?`<p>${f.rows[f.bad][0]}’s photo was taken three minutes after the shift ended.</p><div class="result">${share}</div><button data-id="copy-result">Copy spoiler-free result</button>`:''}</article>`
+ <p>Camera +${f.offset}m. Who’s off shift?</p>${f.rows.map((a,i)=>`<button data-id="daily:${type}:${i}" ${score?'disabled':''}>${a[0]} · ${a[1]}–${a[2]} · ${a[3]}</button>`).join('')}
+ ${score?`<p>${f.rows[f.bad][0]} • 3m late</p><div class="result">${share}</div><button data-id="copy-result">Copy result</button>`:''}</article>`
 }
 let sound:AudioContext|undefined
 export function fxTone(kind:string){

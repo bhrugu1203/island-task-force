@@ -8,7 +8,7 @@ const hair=[
 'M21 119Q-1 76 25 42Q40 11 84 21Q127 18 122 77L110 95L102 50Q55 80 39 66L40 118Z',
 'M30 78L22 41L33 45L39 21L58 30L96 10L89 23L117 28L127 69L113 73L105 52L70 44L42 57Z']
 export function likeness(n:number,stress=0,tell=false,angry=false){
- const i=n%6,w=[0,10,-5,8,-3,4][i],skin=skins[(n*3)%8],ink='#202329',b=angry?9:0
+ const i=n%6,w=[0,10,-5,8,-3,4][i],skin=['#c68d6d','#965135','#e2ad87','#754431'][n]??skins[(n*3)%8],ink='#202329',b=angry?9:0
  const jaw=['L99 130L81 138L63 134L40 114','L108 126Q80 149 44 123','Q85 146 72 141L45 118','L111 124L91 136L55 130L33 117','Q94 142 67 135L48 121','L102 135L63 137L36 109'][i]
  const details=Array.from({length:16},(_,j)=>i===1||i===5?`<path d="M${52+j*3} ${118+j%4*2}l-1 4"/>`:`<circle cx="${43+j*13%60}" cy="${89+j*5%9}" r=".55"/>`).join('')
  return `<svg viewBox="0 0 150 184" class="likeness ${tell?'tell':''}" aria-hidden="true"><rect width="150" height="184" fill="${['#bea370','#92aaa4','#c7baa1','#c78563'][n%4]}"/>
@@ -23,13 +23,14 @@ export function likeness(n:number,stress=0,tell=false,angry=false){
  <path fill="${skin}" d="M33 70Q12 60 26 93L34 98L40 113L74 120L112 104Q139 78 121 68L110 81Z"/>
  <path fill="${skin}" d="M31 74Q22 21 75 26Q119 21 118 71L114 108${jaw}L34 90Z"/>
  <path stroke="none" fill="#53273555" d="M99 43L76 70L81 97L98 108L86 128L71 136L100 128L113 103L117 60Z"/>
- <path fill="${n%7===4?'#63554e':ink}" d="${hair[i]}"/>
+ <path fill="${n%7===4?'#63554e':ink}" d="${['M34 95Q0 93 19 50Q-3 4 47 19Q102 -10 124 58L116 87L99 49Q58 73 39 63Z',hair[1],hair[2],'M27 78Q10 22 71 21Q117 19 120 76L103 48L96 49L91 41L46 42L39 56Z'][n]??hair[i]}"/>
+ ${n===1?'<path fill="#382c27" stroke="none" d="M32 82L48 108L68 104L90 103L110 95L115 82L108 122Q79 163 40 120Z"/><path fill="#ad684c" d="M54 110L74 107L96 110L87 123L65 123Z"/>':n===3?'<path stroke="#9a9485" stroke-width="6" d="M29 58L32 80M115 56L115 74"/><path d="M49 109L73 100L96 104L101 113L73 107L46 117Z"/>':''}
  <path fill="none" stroke-width="3.8" d="M39 73Q52 ${62+i} 66 ${70+b}M81 ${68+b}Q100 ${61+i} 109 69"/>
  <g class="eyes"><path fill="#efe5ce" d="M42 80Q56 ${71+i} 66 81Q54 ${88-i} 42 80M83 79Q94 70 106 78Q99 85 83 79"/>
  <circle cx="${54+n%4}" cy="79" r="3"/><circle cx="${94+n%3}" cy="78" r="3"/></g>
  <path fill="none" d="M72 77L${64+i*2} ${97+i}L78 101L83 98M${56-i} 112Q71 ${stress>50?103:118-i} 91 ${107+i}M65 118L79 119"/>
  <g stroke-width=".8">${i===4||i===3?'<path fill="none" d="M45 87q9 6 16 0M88 86l14 -1M59 100l-9 15M91 98l8 15M49 59l40 -5"/>':details}</g>
- ${i===2||n%7===0?'<path stroke-width="3" fill="#98b8bd26" d="M35 73L68 74Q70 97 48 92Q36 91 35 73H80Q77 96 100 90Q112 88 112 71L80 73Z"/>':''}
+ ${i===2||(n>0&&n%7===0)?'<path stroke-width="3" fill="#98b8bd26" d="M35 73L68 74Q70 97 48 92Q36 91 35 73H80Q77 96 100 90Q112 88 112 71L80 73Z"/>':''}
  ${i===0?'<path stroke="#f6d2ae" d="M99 62L94 76"/>':'<circle cx="98" cy="99" r="1"/>'}
  ${stress>40?'<path fill="#ece4c9" stroke="none" class="sweat" d="M38 90q8 14 0 13q-6 0 0 -13"/>':''}</g></g></svg>`
 }
