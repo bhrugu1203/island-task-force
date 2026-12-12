@@ -1,3 +1,4 @@
+import {board} from './board'
 import {statewide} from './fleet'
 import {interview,roster} from './interview'
 import {notebook} from './casework'
@@ -51,9 +52,10 @@ export function hub(panel:string,s:State,beat=false){
  const active=team[s.agent]
  let inside=panel.startsWith('book-')?notebook(s,panel.slice(5)):''
  if(panel.startsWith('talk-'))inside=interview(s,panel==='talk-nora'?'nora':'dean',beat)
- if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>${roster(s)}<button data-id="replay">Replay opening</button>`
+ if(panel==='wall')inside=board(s)
+ if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>${roster(s)}<button data-id="wall">Evidence board</button><button data-id="replay">Replay opening</button>`
  if(panel==='lab')inside=lab(s)
- if(panel==='locker')inside=`<small>PROPERTY LOG / ${s.clues.length} ITEMS</small><h3>Evidence locker</h3><button class="accent" data-id="lab">Forensics lab →</button>${s.clues.length?log(s):'<p>No evidence logged yet. Check the island map for the first search site.</p>'}<button data-id="map">Island map →</button>`
+ if(panel==='locker')inside=`<small>PROPERTY LOG / ${s.clues.length} ITEMS</small><h3>Evidence locker</h3><button data-id="wall">Evidence board</button><button class="accent" data-id="lab">Forensics lab →</button>${s.clues.length?log(s):'<p>No evidence logged yet. Check the island map for the first search site.</p>'}<button data-id="map">Island map →</button>`
  if(panel==='team')inside=`<small>SELECT FIELD LEAD</small><div class="roster">${team.map((a,i)=>`<button data-id="agent${i}" aria-pressed="${s.agent===i}">${portrait(i)}<em>${a.name}</em>${a.role}</button>`).join('')}</div><strong>${active.skill}</strong><p>${active.bio} <q>${active.line}</q></p>`
  if(panel==='chain')inside=statewide(s)
  if(panel.startsWith('region-'))inside=island(s,0,+panel.slice(7))

@@ -1,3 +1,4 @@
+import {wire,link} from './board'
 import {play} from './show'
 import {travel} from './fleet'
 import {cross} from './interview'
@@ -51,7 +52,7 @@ class Backdrop extends Phaser.Scene{
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='chain'||screen.startsWith('region-')
+ const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='wall'||screen==='chain'||screen.startsWith('region-')
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state,beat);ui.scrollTop=0;return}
  let body=''
@@ -73,6 +74,12 @@ class Backdrop extends Phaser.Scene{
  })
  ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
  }
+ wire(ui,(from,to)=>{
+ if(from===to||!state.thread.length)link(state,from)
+ else if(state.thread.at(-1)!==from)return
+ if(from!==to)link(state,to)
+ save(slot,state);show('wall')
+ })
  let subject:'nora'|'dean'='dean'
  let book='facts'
  function placeClaim(key:string,m:number){
@@ -93,6 +100,8 @@ class Backdrop extends Phaser.Scene{
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(id==='wall')state.notice=''
+ if(id.startsWith('wall-')){link(state,id.slice(5));save(slot,state);id='wall'}
  if(id==='replay'){play('cold',ui,()=>show('hq'));return}
  if(id==='maui'||id==='finale'){
  const target=id;state.operation=id==='maui'?1:2
