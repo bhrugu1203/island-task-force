@@ -14,3 +14,6 @@
 .tabs button,.atlas button[data-id=route]{background:#143448;color:#a2e9ea;font:12px monospace;letter-spacing:0;padding:6px;justify-content:center}
 .atlas svg{font-size:8px}
 .plan{cursor:crosshair}
+.ocean{background:radial-gradient(ellipse at 55% 45%,#197889,#0a4660 45%,#031929 90%)!important}
+.atlas .tabs{flex-wrap:wrap;gap:4px}
+.atlas .tabs button{width:auto;flex:1 1 20%;margin:2px 0}

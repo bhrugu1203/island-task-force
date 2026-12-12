@@ -1,0 +1,18 @@
+.cinema{padding:0;background:#00152842;overflow:hidden}
+.shot{position:absolute;inset:8% 0;overflow:hidden;background:linear-gradient(0deg,#00121d,transparent 68%);animation:push var(--length) forwards}
+.cinema:after,.cinema:before{content:"";height:8vh;position:absolute;inset:0 0 auto;background:#000;z-index:1}
+.cinema:after{inset:auto 0 0}
+.shot.lava{background:repeating-linear-gradient(140deg,#301124aa 0 70px,#f8581844 71px 73px),linear-gradient(#5d1426,#fc5724,#140d19)}
+.shot.surf,.shot.sand{background:repeating-radial-gradient(ellipse at 50% -80%,#309fa633 0 32px,#d3ffff66 33px 36px,transparent 39px 70px),linear-gradient(#08374c44,#018491 60%,#c17b50)}
+.shot.city{background:linear-gradient(#11104699,transparent,#07162b)}
+.shot.breach{background:linear-gradient(90deg,#0c2331 48%,#fff3bd 50%,#15232e 52%);animation:door 2s forwards}
+.shot>svg:not(.cars){height:100%;margin-left:45%}
+.shot .cars{position:absolute;bottom:29%;width:88%;animation:roll 3.4s ease-out forwards}
+.caption{position:absolute;bottom:5%;left:9%;max-width:82%;text-shadow:0 2px 6px #000;background:#011421db;padding:16px 22px}
+.caption p{margin:10px 0 0;font:bold clamp(17px,2vw,30px)/1.3 Arial;max-width:740px}
+.cinema button{position:absolute;z-index:3;right:4%;top:8%;width:auto;height:34px}
+.titlecard h1{margin:10vh 8vw}
+.cast{display:flex;width:70%;margin:10vh auto}.cast svg{width:25%}
+@keyframes roll{from{transform:translateX(-90%)}to{transform:translateX(7%)}}
+@keyframes door{to{background-size:200% 100%;background-position:center}}
+@keyframes push{from{opacity:.45;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}

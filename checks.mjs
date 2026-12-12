@@ -13,7 +13,7 @@ for(const mode of ['warn','skip','counsel']){
  for(const [k,v] of Object.entries({who:'nora',motive:'wbank',means:'statement-nora',opportunity:'witness',support1:'paper',support2:'print'}))data.set(k,v)
  act(s,'charge',data)
  assert.equal(s.filing.includes('accepts'),mode==='warn')
- s.seals.case='broken';act(s,'charge',data);assert.match(s.filing,/rejects/)
+ s.filing='';s.seals.case='broken';act(s,'charge',data);assert.match(s.filing,/rejects/)
 }
 assert.deepEqual([0,120,840,1110].map(elapsed=>light({...fresh(),elapsed}).i),[2,3,0,1])
 console.log('Interview, admissibility, filing, custody and lighting checks passed')

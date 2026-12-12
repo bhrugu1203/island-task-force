@@ -1,3 +1,5 @@
+import {play} from './show'
+import {travel} from './fleet'
 import {cross} from './interview'
 import {act,record} from './casework'
 import {light} from './sky'
@@ -33,6 +35,7 @@ class Film extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline{
 }
 const ui=document.querySelector('main')!
 let slot=1,state:State=fresh()
+try{const recent=read(Number(localStorage.getItem('itf.active')));if(recent&&recent!=='unavailable')state=recent}catch{}
 class Backdrop extends Phaser.Scene{
  create(){
  const tex=this.textures.createCanvas('shore',1600,900)!
@@ -48,7 +51,7 @@ class Backdrop extends Phaser.Scene{
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')
+ const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='chain'||screen.startsWith('region-')
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state,beat);ui.scrollTop=0;return}
  let body=''
@@ -80,6 +83,8 @@ class Backdrop extends Phaser.Scene{
  ui.ondrop=e=>{const key=e.dataTransfer?.getData('text/plain'),m=(e.target as HTMLElement).dataset.minute;if(m&&key&&['dean','nora'].includes(key)){e.preventDefault();placeClaim(key,+m)}}
  ui.onclick=e=>{
  let id=(e.target as Element).closest('button')?.dataset.id
+ const region=(e.target as Element).closest<SVGGElement>('[data-region]')?.dataset.region
+ if(region){show('region-'+region);return}
  const plan=(e.target as Element).closest<SVGSVGElement>('.plan')
  if(plan){const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(plan.getScreenCTM()!.inverse());state.marks.push({x:pt.x,y:pt.y,kind:state.pen});save(slot,state);show('site');return}
  const el=e.target as HTMLElement
@@ -88,6 +93,15 @@ class Backdrop extends Phaser.Scene{
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(id==='replay'){play('cold',ui,()=>show('hq'));return}
+ if(id==='maui'||id==='finale'){
+ const target=id;state.operation=id==='maui'?1:2
+ record(state,id==='maui'?'Maui • Warehouse ledger recovered. Hilo lead.':'Vale detained on Hawaiʻi Island. Case closed.')
+ save(slot,state);play(target,ui,()=>show('hq'));return
+ }
+ if(id.startsWith('fly-')){
+ const [,to,mode]=id.split('-');travel(state,+to,+mode);save(slot,state);play(mode==='0'?'insert':mode==='1'?'boat':'flight',ui,()=>show('region-'+to));return
+ }
  if(id.startsWith('talk-')||id.startsWith('q-')){
  const start=id.startsWith('talk-')
  if(start)subject=id==='talk-nora'?'nora':'dean'
@@ -108,7 +122,8 @@ class Backdrop extends Phaser.Scene{
  }
  if(/^s\d$/.test(id)){
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
- state=s??fresh();save(slot,state);id=state.scene
+ state=s??fresh();save(slot,state);localStorage.setItem('itf.active',String(slot));id=state.scene
+ if(!s){show('brief');play('cold',ui,()=>show('brief'));return}
  }
  if(/^(add-|del-|run)/.test(id)){
  const next=structuredClone(state);processLab(next,id);save(slot,next);state=next;show('lab');return
@@ -116,7 +131,7 @@ class Backdrop extends Phaser.Scene{
  if(/^(field|kit|hit|swap)/.test(id)){
  const next=structuredClone(state)
  if(id==='field'){next.elapsed+=drive(state);record(next,'Arrived at North Shore')}
- inspect(id,next);save(slot,next);state=next;show('field');return
+ inspect(id,next);save(slot,next);state=next;if(id==='field'){play('ride',ui,()=>show('field'));return}show('field');return
  }
  if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}
  if(id==='route'){state.route=!state.route;id='map'}

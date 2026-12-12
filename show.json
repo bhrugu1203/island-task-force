@@ -1,0 +1,14 @@
+{
+ "cold":[
+ ["05:02 · Waikīkī","Adrian Bell checks out before dawn. A woman in white follows him through the revolving door.","city"],
+ ["05:32 · North Shore","A yellow rental board drifts loose. Beyond the reef, somebody calls Adrian’s name.","surf"],
+ ["06:12 · First light","The tide leaves a wallet on the sand. A lifeguard reaches for the radio.","sand"],
+ ["17:30 · State operations","Governor Alana Keene: “I created this unit for cases that cross county lines. You have statewide authority.”","heli"]
+ ],
+ "ride":[["H-2 · Northbound","Koa: “Anybody save me a musubi?”   Emi: “Check the glove box. And don’t touch the evidence bags.”","suv"]],
+ "insert":[["Air unit 07","Mara: “Eyes on the landing zone. Our contact’s waiting.”","heli"]],
+ "boat":[["Coast Guard · Pacific","Koa: “That channel looks a lot calmer from the air.”","surf"]],
+ "flight":[["Inter-island · In transit","Emi: “I’ll have the passenger list cross-checked by touchdown.”","city"]],
+ "maui":[["Kahului · Pier lights","HPD Lieutenant Ren Silva: “Vale’s shell companies bought the waterfront. The manifests are fiction.”","suv"],["Wailea · Service entrance","Informant Lani Cruz: “The man in the linen suit left a ledger. Look at the shipments marked basalt.”","city"],["Maui · Warrant served","The team breaches the empty warehouse. Behind a false wall: stolen cargo and a ledger pointing to Hilo.","breach"]],
+ "finale":[["Hilo · 06:10","Dr. June Reyes, medical examiner: “The fibers from Adrian’s jacket match the cord in Vale’s car.”","suv"],["Kīlauea · Evacuation zone","The ground trembles. Vale abandons the convoy and surrenders as the air unit circles.","lava"],["Oʻahu · Sunset","Koa: “One plate lunch, four forks?”   Mara: “Order four. Nobody’s leaving early tonight.”","team"],["Season file · The broker","A call from an unlisted number. “Vale was the courier. Who signed the checks?”","city"]]
+}

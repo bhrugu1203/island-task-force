@@ -48,7 +48,7 @@ export function act(s:State,id:string,data:FormData){
  const w=records.warrants.find(a=>a.id===value('order'))!
  if(permit(s,w.id))return
  const basis=[...new Set([value('a'),value('b')])]
- const ok=basis.length===2&&basis.every(k=>w.basis.includes(k==='wbank'?'bank':k)&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
+ const ok=basis.length===2&&basis.every(k=>w.basis.includes(k==='wbank'?'bank':k==='whome'?'home':k)&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
  s.elapsed+=30
  if(ok){s.orders.push(w.id);s.elapsed+=60}
  note='Judge I. Chen • '+w.name+' ['+basis.join(', ')+'] • '+(ok?'Granted. Return logged and sealed.':'Denied. Insufficient connection to requested evidence.')
@@ -68,7 +68,7 @@ export function act(s:State,id:string,data:FormData){
  const ok=suspect==='nora'&&new Set(ids).size===5&&ids.every(k=>facts(s)[k]&&valid(s,k))&&ids[0]==='wbank'&&['whome','statement-nora'].includes(ids[1])&&['frame','witness','statement-dean'].includes(ids[2])&&ids.slice(3).every(k=>['ink','print','paper','frame','witness','wphone'].includes(k))
  s.elapsed+=60
  note=ok?'Prosecutor accepts the land-fraud filing. Homicide remains open.':'Prosecutor rejects filing. Insufficient independent, admissible support.'
- s.filing=note
+ if(!s.filing.includes('accepts'))s.filing=note
  }
  }
  if(note){s.notice=note;record(s,note)}
@@ -84,6 +84,6 @@ export function notebook(s:State,page:string){
  if(page==='custody')view=s.clues.map((key,i)=>`<p>#${i+1} · ${items.find(a=>a.id===key)?.name} · ${s.seals[key]??'Unlogged'}</p>${s.seals[key]?'':`<div class="tabs">${btn('seal-'+key,'Bag, tag & log +5m')}${btn('loose-'+key,'Unsigned transfer ⚠')}</div>`}`).join('')+(s.ref?'':btn('reference','Request ME reference +30m'))
  if(page==='warrants')view=`<p>Submit two independent grounds for probable cause. Review costs 30m. Execution adds 1h. A home request needs a financial link.</p><select name="order">${records.warrants.map(w=>`<option value="${w.id}">${w.name} ${permit(s,w.id)?'· Granted':''}</option>`).join('')}</select>${pick('a')}${pick('b')}${btn('submit','Submit to judge')}`
  if(page==='timeline')view=`<p>Reef access • 05:00 ▁ 05:35 ▃ 06:12 ▅ 11:10 █ · Sunrise 06:12</p><p>Drag each claim to its stated time, or tap the claim then the time. Compare a fact with the selected claim.</p>${(['nora','dean'] as const).map(k=>`<button type="button" draggable="true" data-claim="${k}" aria-pressed="${s.focus===k}">${records[k].name} · ${records[k].claim}</button>`).join('')}<div class="hours">${[300,330,360,390,420].map(m=>`<button type="button" data-minute="${m}">0${Math.floor(m/60)}:${m%60?'30':'00'} ${Object.keys(s.claims).filter(k=>s.claims[k]===m).join(' ')}</button>`).join('')}</div><input name="who" type="hidden" value="${s.focus}">${pick('compare')}${btn('conflict','Flag conflict +10m')}`
- if(page==='filing')view=`<p>Land fraud • Submit five distinct, supported facts. Review takes 1h.</p>${(['nora','dean'] as const).map(k=>`<fieldset><legend>${records[k].name}</legend><input type="hidden" name="who" value="${k}">${['motive','means','opportunity','support1','support2'].map((v,i)=>`<label>${v} ${pick(v,s.grid[k]?.[i])}</label>`).join('')}<div class="tabs">${btn('grid','Save grid')}${btn('charge','File charges')}</div></fieldset>`).join('')}${s.filing}`
+ if(page==='filing')view=`<p>Land fraud • Submit five distinct, supported facts. Review takes 1h.</p>${(['nora','dean'] as const).map(k=>`<fieldset class="dossier"><legend>${records[k].name}</legend><input type="hidden" name="who" value="${k}">${['motive','means','opportunity','support1','support2'].map((v,i)=>`<label>${v} ${pick(v,s.grid[k]?.[i])}</label>`).join('')}<div class="tabs">${btn('grid','Save grid')}${btn('charge','File charges')}</div></fieldset>`).join('')}${s.filing}`
  return `<form class="book"><small>ITF-01-007B / ${stamp(s)}</small><div class="tabs">${tabs.map(k=>btn(k,k)).join('')}</div><output>${s.notice}</output>${view}<details><summary>Incident history · ${s.history.length}</summary>${s.history.map(v=>`<p>${v}</p>`).join('')}</details><footer>Simulated procedures and times for gameplay</footer></form>`
 }
