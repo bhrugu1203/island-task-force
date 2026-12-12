@@ -53,6 +53,15 @@
         "frame"
       ],
       "fact": "Airport • Pacific Title director Silas Vale flew to Kahului. Harbor • his cargo landed on Maui. Ferry • an associate reserved passage to Lānaʻi."
+    },
+    {
+      "id": "warehouse",
+      "name": "Kahului warehouse",
+      "basis": [
+        "inventory",
+        "wtransit"
+      ],
+      "fact": "Judge Chen authorized the search of the Kahului cargo warehouse based on the signed harbor return and manifest."
     }
   ]
 }

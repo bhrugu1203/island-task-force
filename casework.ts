@@ -21,7 +21,7 @@ const facts=(s:State):Record<string,string>=>Object.fromEntries([
  ['me','Medical examiner • Death likely 05:20–06:40. Findings consistent with drowning. Reference sample available.'],
  ['tide','North Shore • 05:00 low, 05:35 reef path submerged, 06:12 sunrise, 11:10 high. Simulated tide table.'],
  ['statement','Lifeguard • “Around five, I think. I saw the pair take the reef path just after sunrise.”'],
- ...(['dean','nora'] as const).filter(k=>s.interviews[k]?.caught&&s.interviews[k].rights==='warn').map(k=>['statement-'+k,cast[k].name+' • '+cast[k].secret]),
+ ...(['dean','nora'] as const).filter(k=>s.interviews[k]?.caught&&s.interviews[k].rights!=='skip').map(k=>['statement-'+k,cast[k].name+' • '+cast[k].secret]),
  ...s.conflicts.map(x=>['conflict'+x,'Timeline discrepancy • '+x])
 ])
 const permit=(s:State,w:string)=>s.orders.includes(w)
@@ -49,7 +49,7 @@ export function act(s:State,id:string,data:FormData){
  const w=records.warrants.find(a=>a.id===value('order'))!
  if(permit(s,w.id))return
  const basis=[...new Set([value('a'),value('b')])]
- const ok=basis.length===2&&basis.every(k=>(k==='inventory'&&w.id==='transit'&&s.runs[2]||w.basis.includes(k==='wbank'?'bank':k==='whome'?'home':k))&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
+ const ok=basis.length===2&&basis.every(k=>!!facts(s)[k]&&(k==='inventory'&&w.id==='transit'&&s.runs[2]||w.basis.includes(k==='wbank'?'bank':k==='whome'?'home':k))&&valid(s,k))&&(w.id!=='home'||basis.includes('wbank'))
  s.elapsed+=30
  if(ok){s.orders.push(w.id);s.elapsed+=60}
  note='Judge I. Chen • '+w.name+' ['+basis.join(', ')+'] • '+(ok?'Granted. Return logged and sealed.':'Denied. Insufficient connection to requested evidence.')
@@ -66,7 +66,7 @@ export function act(s:State,id:string,data:FormData){
  s.grid[suspect]=ids
  note='Assessment saved • '+records[suspect].name
  if(id==='charge'){
- const ok=suspect==='nora'&&new Set(ids).size===5&&ids.every(k=>facts(s)[k]&&valid(s,k))&&ids[0]==='wbank'&&['whome','statement-nora'].includes(ids[1])&&['frame','witness','statement-dean'].includes(ids[2])&&ids.slice(3).every(k=>['ink','print','paper','frame','witness','wphone'].includes(k))
+ const ok=s.credibility>=60&&suspect==='nora'&&new Set(ids).size===5&&ids.every(k=>facts(s)[k]&&valid(s,k))&&ids[0]==='wbank'&&['whome','statement-nora'].includes(ids[1])&&['frame','witness','statement-dean'].includes(ids[2])&&ids.slice(3).every(k=>['ink','print','paper','frame','witness','wphone'].includes(k))
  s.elapsed+=60
  note=ok?'Prosecutor accepts the land-fraud filing. Homicide remains open.':'Prosecutor rejects filing. Insufficient independent, admissible support.'
  if(!s.filing.includes('accepts'))s.filing=note

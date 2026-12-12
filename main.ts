@@ -1,4 +1,4 @@
-import {pursuit} from './run'
+import {call} from './command'
 import {wire,link} from './board'
 import {play} from './show'
 import {travel} from './fleet'
@@ -53,7 +53,7 @@ class Backdrop extends Phaser.Scene{
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='wall'||screen==='chain'||screen.startsWith('region-')
+ const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='command'||screen==='wall'||screen==='chain'||screen.startsWith('region-')
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state,beat);ui.scrollTop=0;return}
  let body=''
@@ -101,7 +101,13 @@ class Backdrop extends Phaser.Scene{
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
- if(id.startsWith('run-')){pursuit(ui,state,+id.slice(4),()=>save(slot,state));return}
+ if(id==='locate'&&state.escape&&state.base===5&&state.orders.includes('transit')){
+ state.escape='';state.elapsed+=60;state.runs[state.runs.indexOf(false)]=true
+ record(state,'Maui · Local officers located the missing subject and obtained a signed harbor return.');save(slot,state);show('region-5');return
+ }
+ if(id.startsWith('run-')){state.after='';show('command');return}
+ if(id.startsWith('call-')){call(state,state.runs.indexOf(false),id.slice(5));save(slot,state);show('command');return}
+ if(state.out&&!/^(kit|hit|swap)/.test(id)){state.elapsed+=drive(state);state.out=false;record(state,'Return to HQ');save(slot,state)}
  if(id==='wall')state.notice=''
  if(id.startsWith('wall-')){link(state,id.slice(5));save(slot,state);id='wall'}
  if(id==='replay'){play('cold',ui,()=>show('hq'));return}
@@ -134,6 +140,7 @@ class Backdrop extends Phaser.Scene{
  if(/^s\d$/.test(id)){
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
  state=s??fresh();save(slot,state);localStorage.setItem('itf.active',String(slot));id=state.scene
+ if(state.out){inspect('field',state);show('field');return}
  if(!s){show('brief');play('cold',ui,()=>show('brief'));return}
  }
  if(/^(add-|del-|run)/.test(id)){
@@ -141,7 +148,7 @@ class Backdrop extends Phaser.Scene{
  }
  if(/^(field|kit|hit|swap)/.test(id)){
  const next=structuredClone(state)
- if(id==='field'){next.elapsed+=drive(state);record(next,'Arrived at North Shore')}
+ if(id==='field'){next.elapsed+=drive(state);next.out=true;record(next,'Arrived at North Shore')}
  inspect(id,next);save(slot,next);state=next;if(id==='field'){play('ride',ui,()=>show('field'));return}show('field');return
  }
  if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}

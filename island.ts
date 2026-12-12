@@ -9,7 +9,7 @@ import {light} from './sky'
 import './island.css'
 import coast from './coast.json'
 import {district,roads} from './detail'
-export const drive=(s:State)=>{const h=Number(light(s).clock.slice(0,2));return s.route?78+((h>=16&&h<19)?12:0):45+((h>=7&&h<9||h>=16&&h<19)?25:0)}
+export const drive=(s:State)=>{const h=Number(light(s).clock.slice(0,2));return s.route?95+((h>=16&&h<19)?12:0):65+((h>=7&&h<9||h>=16&&h<19)?25:0)}
 export function island(s:State,level=0,index=0){
  const v=islands[index]
  const l=light(s)

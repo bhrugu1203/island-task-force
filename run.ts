@@ -1,75 +1,41 @@
 import scenes from './pursuits.json'
-import {record} from './casework'
 import type {State} from './state'
+import {district} from './detail'
+import {light} from './sky'
+import {environment} from './command'
+import team from './team.json'
 import './run.css'
 export const stage=(s:State)=>s.runs.findIndex(x=>!x)
 export function leads(s:State){
  const i=stage(s)
+ if(s.escape)return '<p>Contact lost · follow the passenger lead through the state atlas.</p>'
  if(i<0)return '<p>Harbor inventory secured · all pursuits cleared.</p>'
- return `<p>${scenes[i].source} · <b>${scenes[i].name}</b></p><button data-id="run-${i}">Pursuit · ${scenes[i].target} →</button>`
+ return `<p>${scenes[i].source} · ${scenes[i].name}</p>${s.escape?'<p>Unverified departure · '+s.escape+'</p>':''}<button data-id="run-${i}">Command · ${scenes[i].target} →</button>`
 }
-function vehicle(i:number,color:string){
- if(i===2)return `<path fill="#e0faf9" d="M-22 40Q-33 -9 0 -45Q32 -11 22 40Z"/><path fill="${color}" d="M-15 32L0 -31L15 32Z"/><rect x="-11" y="-8" width="22" height="16" fill="#172b39"/><path fill="#d4ffffaa" d="M-24 14L-42 80L-18 48L0 65L24 51L41 84L21 12Z"/>`
- if(i===1)return `<g stroke="#12283f" stroke-width="9"><path d="M-7 8L-12 34M8 7L12 31" stroke-dasharray="18 8"><animate attributeName="stroke-dashoffset" values="0;13;0" dur=".34s" repeatCount="indefinite"/></path></g><rect x="-22" y="-9" width="44" height="28" rx="12" fill="${color}"/><circle cy="-5" r="13" fill="#361e27"/>`
- return `<rect x="-27" y="-42" width="54" height="84" rx="10" fill="${color}" stroke="#b2cfda" stroke-width="2"/><path fill="#163040" d="M-22 -26H22L18 -9H-18ZM-20 13H20L23 25H-23Z"/><path stroke="#ff373b" stroke-width="6" d="M-23 36H-9M9 36H23"/><path stroke="#ffe7ab" stroke-width="4" d="M-21 -39H-8M8 -39H21"/>`
+function chart(s:State,i:number){
+ const a=scenes[i],q=s.command,t=q.turn
+ const [x,y]=a.route[t+1], [tx,ty]=a.route[t+2]
+ const angle=(Math.atan2(tx-x,y-ty)*180/Math.PI+360)%360
+ const blocks=Array.from({length:11},(_,j)=>`<g transform="translate(${j*34} 0)"><path fill="#3f6966" d="M0 7H27V33H0Z"/><path fill="#b68456" d="M2 60H24V${72+j%3*18}H2Z"/><path stroke="#ffe39a" stroke-width="2" d="M0 61H26"/>${[0,1,2].map(n=>`<rect x="${n*8+2}" y="65" width="6" height="13" fill="${['#437789','#b74a36','#967a48'][(j+n)%3]}"/>`).join('')}</g>`).join('')
+ const roofs=Array.from({length:36},(_,j)=>`<rect x="${j*19%344}" y="${7+j%3*9}" width="${4+j%8}" height="5" fill="${['#99bbae','#779296','#d3bba0'][j%3]}" stroke="#152d38" stroke-width=".7"/>`).join('')
+ const sea=`<rect width="350" height="260" fill="url(#sea)"/><g class="swell">${Array.from({length:310},(_,j)=>`<path stroke="#81efee60" stroke-width=".7" d="M${j*71%350} ${j*j*41%260}q4 -2 9 0"/>`).join('')}</g><path fill="#193641" d="M0 0H350V56H0ZM0 172H50V222H166V260H0ZM350 95H292V156H350Z"/>${blocks}${roofs}<path stroke="#d5b179" stroke-width="6" d="M0 43H350M0 190H110M0 205H80M300 136H350"/><text x="12" y="47">NIMITZ HWY</text><text x="13" y="125">PIER 17</text><text x="237" y="186">MAIN CHANNEL</text><text x="21" y="238">SAND ISLAND</text><path fill="#a6ccd5" d="M125 81l9 3v29l-5 9 -5 -9Z M248 95h10v34l-5 8 -5 -8Z M287 185l22 -7 3 7 -22 8Z"/><path stroke="#ffbd75" stroke-width="1" stroke-dasharray="1 6" d="M161 177L276 235M230 140L318 211"/><path d="M201 139l-8 39 16 -5Z" fill="#e7d298"/>`
+ const ridge=`<rect width="350" height="260" fill="#295443"/>${Array.from({length:38},(_,j)=>`<path fill="none" stroke="#c0d89277" stroke-width=".8" d="M-20 ${j*10}Q110 ${j*7} 151 ${j*8-55}T370 ${j*10-130}"/>`).join('')}<path id="h3" d="M75 270L126 191Q149 170 165 157L198 123L271 53L352 13" stroke="#b2ab86" stroke-width="24" fill="none"/><use href="#h3" stroke="#102030"/><path fill="none" stroke="#233842" stroke-width="20" d="M75 270L126 191Q149 170 165 157L198 123L271 53L352 13"/><path stroke="#fff8bc" stroke-dasharray="5 3" fill="none" d="M75 270L126 191L165 157L198 123L271 53L352 13"/><text x="10" y="75">KOʻOLAU RIDGE</text><text x="230" y="176">H-3 / WINDWARD</text>`
+ const base=i===1?district(s,false).split('</svg>')[0].split('<g font-size="7">')[1]:i===2?sea:ridge
+ return `<svg viewBox="0 0 350 260" aria-label="${a.name} · heading ${Math.round(angle)} degrees">
+ <defs><radialGradient id="sea"><stop stop-color="#167d88"/><stop offset="1" stop-color="#042439"/></radialGradient><filter id="grainMap"><feTurbulence baseFrequency=".4" numOctaves="3"/></filter></defs>
+ <g font-size="7" fill="#fff3cc">${base}</g>
+ <rect width="350" height="260" opacity=".13" filter="url(#grainMap)"/><rect width="350" height="260" fill="${light(s).tint}" opacity=".7"/>
+ <polyline fill="none" points="${a.route.slice(0,t+2).join(' ')}" stroke="#ffbf6a" stroke-width="2" stroke-dasharray="3 2"/>
+ <g transform="translate(${x} ${y})"><circle r="18" class="heat" fill="#ff5d4144" stroke="coral"/><g transform="rotate(${angle})"><path d="M0 -21L-4 -13H4Z" fill="white"/><path d="${i===2?'M0 -12Q8 -4 6 10H-6Q-8 -4 0 -12Z':i===0?'M-6 -10H6V10H-6Z':'M0 -7L7 5H-7Z'}" fill="#fb6630" stroke="#fff" stroke-width="1.5"/></g></g>
+ <rect x="235" y="5" width="109" height="18" rx="3" fill="#031520df"/><text x="242" y="17" fill="white" font-size="9">HDG ${String(Math.round(angle)).padStart(3,'0')}° &nbsp; N ↑</text></svg>`
 }
-let cancel=()=>{}
-export function pursuit(ui:HTMLElement,s:State,i:number,finish:(win:boolean)=>void){
- cancel()
- const scene=scenes[i],step=s.agent===3?1950:1650
- const x=(lane:number)=>150+lane*150
- let lane=1,hits=0,round=0,target=0,start=0,frame=0,live=false
- const paint=['#272e3b','#462c42','#07657a'][i]
- ui.className='race'
- ui.innerHTML=`<div class="circuit"><header>${scene.name}<span>0 / 8</span></header>
- <svg viewBox="0 0 600 520" aria-label="${scene.name} pursuit">
- <defs><pattern id="flow" width="600" height="130" patternUnits="userSpaceOnUse">
- <rect width="600" height="130" fill="${paint}"/>
- ${i===0?'<path stroke="#fbe19e" stroke-width="4" d="M76 0V130M524 0V130"/><path stroke="#fff9" stroke-width="3" d="M225 0V67M375 0V67"/>':i===1?'<path stroke="#d9867955" stroke-width="3" d="M0 1H600M0 66H600M300 0V130"/><path fill="#eb1969" d="M0 0H80V60H0ZM520 60H600V125H520Z"/>':'<path fill="none" stroke="#85ffff6b" stroke-width="4" d="M25 33Q90 5 160 33T300 33T460 33T600 33M0 90Q120 58 230 90T440 90T650 90"/>'}
- ${[0,1].map(side=>`<g transform="translate(${side*600} 0) scale(${side?-1:1} 1)">${i===0?'<path fill="#185252" d="M0 0H40L63 63L39 130H0Z"/><circle cx="42" cy="46" r="28" fill="#22634c"/>':i===1?'<rect width="56" height="130" fill="#111e36"/><rect x="7" y="8" width="38" height="81" fill="#277488"/><circle cx="65" cy="102" r="15" fill="#ff8353"/>':'<path fill="#d08a51" d="M0 0H63V30H0Z"/><circle cx="67" cy="49" r="8" fill="#ffba72"/>'}</g>`).join('')}
- <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 130" dur="${i===1?.68:.29}s" repeatCount="indefinite"/></pattern></defs>
- <rect width="600" height="520" fill="url(#flow)"/>
- <g class="runner">${vehicle(i,i===1?'#ff4d44':'#3c8bff')}<path fill="#ffb253" d="M-15 -69H15L0 -53Z"/></g>
- <g class="unit">${vehicle(i,'#081925')}<path stroke="#4be9ff" stroke-width="6" d="M-13 4H13"/></g>
- </svg><progress max="1" value="1"></progress><div class="steer">${[0,1,2].map(j=>`<button data-lane="${j}">${['← Left','Center','Right →'][j]}</button>`).join('')}</div>
- <p>${scene.line}</p><button class="goRace">Start pursuit</button><button class="leaveRace">Back to map</button></div>`
- const $=(selector:string)=>ui.querySelector<HTMLElement>(selector)!
- const move=(n:number)=>{lane=n;$('.unit').style.transform='translate('+x(lane)+'px,420px)'}
- const key=(e:KeyboardEvent)=>{if(e.key==='ArrowLeft')move(0);if(e.key==='ArrowRight')move(2);if(e.key==='ArrowUp'||e.key==='ArrowDown')move(1)}
- window.addEventListener('keydown',key)
- cancel=()=>{cancelAnimationFrame(frame);window.removeEventListener('keydown',key);live=false}
- move(1)
- const next=()=>{
- target=(target+1+Math.floor(Math.random()*2))%3
- $('.runner').style.transform='translate('+x(target)+'px,100px)'
- }
- next()
- function tick(now:number){
- if(!live)return
- if(document.hidden)start=now
- const t=(now-start)/step
- ;(ui.querySelector('progress')!).value=1-t
- if(t>=1){
- if(lane===target)hits++
- round++
- $('header span').textContent=hits+' / 8'
- if(round===8){
- cancel()
- const win=hits>=5
- s.elapsed+=win?20:60
- s.runs[i]=win
- const outcome=win?scene.result:'Contact lost. Dispatch picks up a new lead one hour later.'
- record(s,scene.name+' • '+outcome);if(win&&i===2)record(s,'Harbor inventory • signed transfer into records')
- $('p').textContent=outcome
- $('.leaveRace').textContent='Return to map'
- finish(win);return
- }
- start=now;next()
- }
- frame=requestAnimationFrame(tick)
- }
- $('p').textContent+=' Match their lane before the clock empties. Hold contact 5 of 8 times.'
- $('.goRace').onclick=()=>{live=true;start=performance.now();$('.goRace').hidden=true;$('.goRace').style.display='none';frame=requestAnimationFrame(tick)}
- $('.leaveRace').dataset.id='map';$('.leaveRace').onclick=()=>cancel()
- ui.querySelectorAll<HTMLButtonElement>('[data-lane]').forEach(b=>b.onclick=()=>move(Number(b.dataset.lane)))
+export function pursuit(s:State){
+ if(s.after)return `<h3>After action</h3><p>${s.after}</p><button data-id="map">Return to map</button>`
+ const i=stage(s),a=scenes[i],q=s.command,w=environment(s)
+ const updates=[['','The bus clears the ramp. A traffic unit reports a second blue van.','The driver slows near a queue of commuters.'],['','A vendor points toward the river. The crowd is spilling into the road.','The courier stops running as a tour group steps off the curb.'],['','The pilot boat is turning. A passenger has moved onto the open deck.','A ferry crosses the outer basin. The skipper acknowledges the harbor call.']]
+ const options=[['agency',a.support],['air','Air overwatch'],['hold','Hold for civilians'],['follow',a.close],['relay','Request fresh sighting']]
+ return `<div class="command"><small>${a.name} · ${q.turn+1}/3</small>${chart(s,i)}
+ <strong>${w.weather} / ${w.night?'Night':'Day'} · ${i===2?w.rough?'Rough sea':'Calm sea':w.traffic?'Heavy traffic':'Light traffic'}</strong>
+ <p>${q.report||a.line} ${updates[i][q.turn]}</p><div>${team[s.agent].name} · Contact ${q.contact} / 7 · Civilian risk ${q.risk} / 4</div>
+ <div class="tabs">${options.filter(([id])=>!q.used.includes(id)).map(([id,n])=>`<button data-id="call-${id}">${n}</button>`).join('')}</div><p>Three calls. Keep contact without reaching four risk. Conditions and your lead affect each call.</p></div>`
 }

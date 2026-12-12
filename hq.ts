@@ -1,3 +1,4 @@
+import {pursuit} from './run'
 import {board} from './board'
 import {statewide} from './fleet'
 import {interview,roster} from './interview'
@@ -52,6 +53,7 @@ export function hub(panel:string,s:State,beat=false){
  const active=team[s.agent]
  let inside=panel.startsWith('book-')?notebook(s,panel.slice(5)):''
  if(panel.startsWith('talk-'))inside=interview(s,panel==='talk-nora'?'nora':'dean',beat)
+ if(panel==='command')inside=pursuit(s)
  if(panel==='wall')inside=board(s)
  if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>${roster(s)}<button data-id="wall">Evidence board</button><button data-id="replay">Replay opening</button>`
  if(panel==='lab')inside=lab(s)
@@ -62,6 +64,6 @@ export function hub(panel:string,s:State,beat=false){
  if(['map','city','site'].includes(panel))inside=island(s,['map','city','site'].indexOf(panel))
  return `<div class="windows"></div>
  <header><i>★</i> HONOLULU HQ <time>${clock(time)} HST</time><button class="journal" data-id="book-facts">Notebook</button><button data-id="exit">Save & exit</button></header>
- ${inside?`<article><button class="close" data-id="hq">← HQ</button>${inside}</article>`:`<aside><small>${s.operation===2?'CASE CLOSED':'ACTIVE CASE'} &nbsp; / &nbsp; 0${c.episode}</small><h3>${c.title}</h3><strong>◷ ${clock(c.deadline-s.elapsed)} LEFT</strong></aside>
+ ${inside?`<article><button class="close" data-id="hq">← HQ</button>${inside}</article>`:`<aside><small>${s.operation===2?'CASE CLOSED':'ACTIVE CASE'} &nbsp; / &nbsp; 0${c.episode}</small><h3>${c.title}</h3><strong>◷ ${clock(Math.abs(c.deadline-s.elapsed))} ${s.elapsed>c.deadline?"OVERDUE":"LEFT"}</strong></aside>
  <nav><div class="status">● &nbsp; OPERATIONS <span>LEAD &nbsp; / &nbsp; ${active.name}</span></div><div class="apps">${labels.map((label,i)=>`<button data-id="${['case','locker','team','map'][i]}"><svg viewBox="0 0 32 32"><path d="${icons[i]}"/></svg>${label}</button>`).join('')}</div></nav>`}`
 }

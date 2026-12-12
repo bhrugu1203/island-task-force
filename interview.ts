@@ -23,11 +23,21 @@ function sting(){
  }
  }catch{/* Visual beat remains available without audio. */}
 }
+export function grounds(s:State,k:Key){
+ return k==='nora'?s.orders.includes('bank')&&s.reports.includes('ink')&&s.seals.paper==='sealed':s.interviews.nora?.caught&&s.interviews.nora.rights==='warn'&&s.conflicts.includes('dean')
+}
 export function cross(s:State,k:Key,action:string,proof:string){
  const a=cast[k]
  if(!allowed(s,k))return false
- const q=s.interviews[k]??={stress:a.stress,honesty:a.honesty,rights:'pending',line:'open',asked:false,caught:false}
+ const q=s.interviews[k]??={stress:a.stress,honesty:a.honesty,rights:'choice',line:'open',asked:false,caught:false}
+ if(action==='open'&&q.rights==='pending'&&!s.history.some(v=>v.includes(a.name+' • Arrest approved')))q.rights='choice'
  if(action==='open'||q.caught||q.line==='lawyer')return false
+ if(q.rights==='choice'){
+ if(action==='free'){q.rights='free';record(s,a.name+' • Voluntary interview, free to leave')}
+ if(action==='arrest'&&grounds(s,k)){q.rights='pending';record(s,a.name+' • Arrest approved on documented grounds')}
+ return false
+ }
+ if(q.rights==='free'&&action==='intimidate')return false
  if(q.rights==='pending'){
  if(action!=='warn'&&action!=='skip')return false
  q.rights=action;s.elapsed+=5;record(s,a.name+(action==='warn'?' • Miranda given, voluntary waiver recorded':' • No warning recorded. Statement excluded.'));return false
@@ -78,11 +88,11 @@ export function interview(s:State,k:Key,beat=false){
  const b=(id:string,t:string)=>`<button data-id="q-${id}">${t}</button>`
  const proof=['receipt','exit',...s.clues,...s.reports,...s.orders.map(x=>'w'+x)].filter(x=>exhibit[x])
  return `<div class="room ${beat?'impact':''}"><div>${face(k,q.stress,['ask','press'].includes(q.line),q.line==='angry')}<small>STRESS · ${q.stress}%</small><meter value="${q.stress}" max="100"></meter></div>
- <div><small>REC ● &nbsp; CUSTODY 01</small><h3>${a.name}</h3><strong>${a.role}</strong>
+ <div><small>REC ● &nbsp; ${q.rights==='free'?'VOLUNTARY':q.rights==='choice'?'INTAKE':'CUSTODY 01'}</small><h3>${a.name}</h3><strong>${a.role}</strong>
  ${q.caught?`<p class="rebuttal">${a.rebuttal}</p>`:''}
  <p>“${lines[q.line]}”</p>
- ${q.rights==='pending'?`<p>Record a rights warning and waiver before questioning. Skipping excludes the statement from this case.</p>${b('warn','Miranda & waiver')}${b('skip','Skip warning')}`:q.caught||q.line==='lawyer'?`<strong>${q.caught?q.rights==='warn'?'Statement logged':'Statement excluded':'Counsel requested'}</strong><button data-id="book-facts">Open notebook</button>`:`
- <div class="choices">${b('ask','Ask')}${b('press','Press')}${b('intimidate','Intimidate')}${b('deal','Offer deal')}</div>
+ ${q.rights==='choice'?`${b('free','Voluntary · free to leave')}${grounds(s,k)?b('arrest','Arrest · grounds reviewed'):'<p>Insufficient probable cause for arrest.</p>'}`:q.rights==='pending'?`<p>Record a rights warning and waiver before questioning. Skipping excludes the statement from this case.</p>${b('warn','Miranda & waiver')}${b('skip','Skip warning')}`:q.caught||q.line==='lawyer'?`<strong>${q.caught?q.rights!=='skip'?'Statement logged':'Statement excluded':'Counsel requested'}</strong><button data-id="book-facts">Open notebook</button>`:`
+ <div class="choices">${b('ask','Ask')}${b('press','Press')}${q.rights==='free'?'':b('intimidate','Intimidate')}${b('deal','Offer deal')}</div>
  <select aria-label="Evidence">${proof.map(x=>`<option value="${x}">${exhibit[x]}</option>`).join('')}</select>${b('present','Present evidence')}<p>10 min per action</p>`}</div>
  ${beat?'<div class="strike">CLAIM BROKEN</div>':''}</div>`
 }

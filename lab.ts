@@ -5,7 +5,7 @@ import items from './shore.json'
 import places from './locations.json'
 import './lab.css'
 const job=(id:string)=>tests.find(t=>t.id===id)!
-const minutes=(s:State,id:string)=>Math.ceil(job(id).duration*(s.agent===2?.6:1))
+const minutes=(s:State,id:string)=>Math.ceil(job(id).duration*(s.agent===2&&id!=='dna'?.8:1))
 export function openSite(s:State,i:number){return i<2||tests.some(t=>t.place===i&&s.reports.includes(t.id))}
 function gate(s:State,id:string){
  const t=job(id)
@@ -37,8 +37,8 @@ function footage(clear:boolean){
 }
 export function lab(s:State){
  const opts=available(s)
- return `<small>FORENSICS / ${s.agent===2?'EMI • 40% LESS TIME':'STANDARD'}</small>
- <button data-id="book-custody">Custody & orders</button><div class="lab"><div><h4>Available tests</h4>
+ return `<small>FORENSICS / ${s.agent===2?'EMI • 20% LESS TIME EXCEPT DNA':'STANDARD'}</small>
+ <button data-id="book-custody">Custody & orders</button><p>Rush preliminary findings. DNA takes 72h and can follow the 48h case window. Final reports follow later.</p><div class="lab"><div><h4>Available tests</h4>
  ${opts.map(t=>`<button data-id="add-${t.id}" ${gate(s,t.id)?"disabled":""}><span>${t.method}<sub>${items.find(i=>i.id===t.source)?.name}</sub></span> ${gate(s,t.id)||'+'+minutes(s,t.id)+'m'}</button>`).join('')||'<p>No additional tests available for current samples.</p>'}
  <h4>Queue · ${s.queue.reduce((n,id)=>n+minutes(s,id),0)} min</h4>
  ${s.queue.map(id=>`<button data-id="del-${id}">${job(id).method} <span>Remove ×</span></button>`).join('')}
