@@ -1,3 +1,4 @@
+import {archive,season} from './season'
 import {manual,coach,resetTips} from './manual'
 import {call} from './command'
 import {wire,link} from './board'
@@ -64,7 +65,7 @@ class Backdrop extends Phaser.Scene{
  const s=read(i)
  return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
  }).join('')
- if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+cases.map(x=>btn('0'+x.episode+' &nbsp; '+x.title,'preview')).join('')
+ if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+archive()
  if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Enter HQ','hq',true)+btn('Save & exit','exit')}`
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
  ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; ${l.clock} HST</span></footer>`
@@ -107,6 +108,7 @@ class Backdrop extends Phaser.Scene{
  if(el.dataset.claim){state.focus=el.dataset.claim;show('book-timeline');return}
  if(el.dataset.minute){placeClaim(state.focus,+el.dataset.minute);return}
  if(!id)return
+ if(id.startsWith('tv-')){season(ui,id.slice(3));return}
  if(id==='guide-reset'){resetTips();el.textContent='Tips enabled';return}
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{

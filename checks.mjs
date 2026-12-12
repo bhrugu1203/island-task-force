@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {build} from 'esbuild'
-const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky';export * from './board';export * from './lab';export * from './fleet';export * from './field';export * from './command'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
+const {outputFiles:[{text}]}=await build({stdin:{contents:"export * from './interview';export * from './state';export * from './casework';export * from './sky';export * from './board';export * from './lab';export * from './fleet';export * from './field';export * from './command';export * from './season'",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,loader:{'.css':'empty'}})
 const {fresh,cross,notebook,act,light}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
 for(const mode of ['warn','skip','counsel']){
  const s=fresh();s.reports=['ink','print'];s.clues=['witness','paper','case'];s.orders=['bank'];s.seals={witness:'sealed',paper:'sealed',case:'sealed'}
@@ -58,3 +58,15 @@ for(const k of ['exit','dean','receipt'])link(wall,k)
 wall.reason=['1','0'];link(wall,'deduce');assert.equal(wall.solved,1)
 link(wall,'ink');assert.deepEqual(wall.thread,[])
 console.log('Missing grounds, unsupported links, reverse links and missing report passed')
+const {resolve,blank}=await import('data:text/javascript;base64,'+Buffer.from(text).toString('base64'))
+const {default:episodes}=await import('./season.json',{with:{type:'json'}})
+for(const [i,e] of episodes.entries()){
+ for(const end of [0,1]){
+ const p=blank()
+ for(let j=0;j<20;j++)resolve(i,p,'read',j)
+ for(const [who,key] of e.links)resolve(i,p,'test',who,key)
+ resolve(i,p,'finish',end)
+ assert.equal(p.end,Number(end===e.best))
+ }
+ console.log(e.title,'both endings passed')
+}

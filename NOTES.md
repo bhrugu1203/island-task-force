@@ -45,3 +45,6 @@ Each of three questions now requires two explicitly justified links using actual
 
 ## M8 A: Koa contextual tips and replayable field manual
 Browser checked and built. See adjacent source and screenshots.
+
+## M8 B: four linked episode dossiers with 20 records each and branching outcomes
+Browser checked and built. See adjacent source and screenshots.

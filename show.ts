@@ -1,3 +1,4 @@
+import episodes from './season.json'
 import {shore} from './field'
 import {light} from './sky'
 import {fresh} from './state'
@@ -21,18 +22,18 @@ function theme(){
  })
  }catch{}
 }
-export function play(kind:keyof typeof script,ui:HTMLElement,done:()=>void){
+export function play(kind:keyof typeof script,ui:HTMLElement,done:()=>void,episode=-1){
  clearTimeout(timer)
  const opening=kind==='cold'
- const shots=[...script[kind]]
- if(opening)shots.push(['Oʻahu','North Shore','surf'],['Maui','Kahului','heli'],['Hawaiʻi Island','Kīlauea','lava'],...team.map((a,i)=>[a.role,a.name,String(i)]),['Season 01 · Episode 01','Black Sand','title'])
+ const extra=episodes[episode];const shots=extra?extra.open.map(t=>[extra.place,t,extra.art]):[...script[kind]]
+ if(opening)shots.push(['Oʻahu','North Shore','surf'],['Maui','Kahului','heli'],['Hawaiʻi Island','Kīlauea','lava'],...team.map((a,i)=>[a.role,a.name,String(i)]),['Season 01 · Episode 0'+(episode+1||1),extra?.title??'Black Sand','title'])
  ui.className='cinema'
  let i=0
  function finish(){clearTimeout(timer);music?.suspend().catch(()=>{});done()}
  function cut(){
  if(i>=shots.length){finish();return}
  const [location,copy,scene]=shots[i++]
- if(opening&&i===5)theme()
+ if(opening&&i===(extra?4:5))theme()
  const card=Number(scene)
  ui.innerHTML=`<div class="shot ${scene==='title'?'titlecard':scene}" style="--length:${opening&&i<=4?6:3}s">
  ${scene==='surf'||scene==='sand'?'<div class="shoreShot">'+shore(light({...fresh(),elapsed:780}))+'</div>':''}
@@ -42,7 +43,7 @@ export function play(kind:keyof typeof script,ui:HTMLElement,done:()=>void){
  ${scene==='title'?'<h1>ISLAND<br>TASK FORCE</h1>':''}
  <div class="caption"><small>${location}</small><p>${copy}</p></div></div><button type="button">Skip ▸</button>`
  ui.querySelector('button')!.onclick=finish
- timer=window.setTimeout(cut,opening?(i<=4?6000:scene==='title'?3100:780):3600)
+ timer=window.setTimeout(cut,opening?(i<=(extra?3:4)?7500:scene==='title'?3100:780):3600)
  }
  cut()
 }
