@@ -1,3 +1,4 @@
+import {hub} from './hq'
 import Phaser from 'phaser'
 import {coast} from './art'
 import {cases,read,save,fresh,type State} from './state'
@@ -38,6 +39,9 @@ class Backdrop extends Phaser.Scene{
  const btn=(label:string,id:string,accent=false)=>`<button class="${accent?'accent':''}" data-id="${id}">${label}<b>›</b></button>`
  function show(screen='home'){
  const c=cases.find(x=>x.id===state.id)!
+ const inHQ=['hq','case','locker','team','map'].includes(screen)
+ ui.className=inHQ?'hub':''
+ if(inHQ){ui.innerHTML=hub(screen,state);ui.scrollTop=0;return}
  let body=''
  if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}`
  if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
@@ -45,7 +49,7 @@ class Backdrop extends Phaser.Scene{
  return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
  }).join('')
  if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+cases.map(x=>btn('0'+x.episode+' &nbsp; '+x.title,'preview')).join('')
- if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Save & exit','exit',true)}`
+ if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Enter HQ','hq',true)+btn('Save & exit','exit')}`
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
  ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; 17:30 HST</span></footer>`
  }
@@ -58,9 +62,11 @@ class Backdrop extends Phaser.Scene{
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
  state=s??fresh();save(slot,state);id=state.scene
  }
+ if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}
+ if(id==='hq'){state.scene='hq';save(slot,state)}
  if(id==='exit'){save(slot,state);id='home'}
  }catch{alert('Save unavailable. Try another slot or allow local storage.');return}
- cam.flash(320,255,164,78,true);show(id)
+ cam.flash(220,26,83,97,true);show(id)
  }
  show()
  }

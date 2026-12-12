@@ -1,0 +1,44 @@
+main.hub{background:linear-gradient(#001221aa,transparent 42%,#051321 85%);padding:3vh 5vw;color:#edfafa}
+.windows{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 23vw,#d7dfea33 23vw 23.1vw,#051621 23.1vw 24vw,#ffffff29 24vw 24.2vw,transparent 24.2vw 25vw),linear-gradient(117deg,transparent 40%,#fff1 40% 48%,transparent 48% 49%,#fff1 49% 51%,transparent 51%),linear-gradient(transparent 62%,#001824 62% 64%,transparent 64%)}
+.hub header{position:relative;background:#041724e0;border-bottom:1px solid #8df8ee55;padding:7px 15px}
+.hub time{margin-left:auto;color:#8af5ec}
+.hub header button{margin:0}
+.hub aside{position:absolute;top:23%;left:9%;text-shadow:0 3px 12px #00172c;background:linear-gradient(90deg,#031725dc,transparent);padding:3vh 6vw 3vh 2vw;border-left:4px solid coral}
+.hub h3{font:italic 900 clamp(30px,5vw,78px)/1 Arial;letter-spacing:-.06em;text-transform:uppercase;margin:14px 0}
+.hub nav{position:relative;padding:3vh 4vw 4vh;margin:auto 1vw 2vh;isolation:isolate}
+.hub nav:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#103a48,#031e30 45%,#124250);border:3px solid #78c7cc;border-radius:22px;transform:perspective(620px) rotateX(16deg);box-shadow:0 0 0 9px #132636,0 0 0 11px #56838b,0 22px 0 10px #02101a,0 0 65px #36fbff50,inset 0 0 45px #33becb40}
+.status{display:flex;justify-content:space-between;font:bold 12px monospace;color:#78f7d7;letter-spacing:.14em;text-transform:uppercase}
+.status span{color:white}
+.apps,.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+.apps button,.roster button{height:auto;min-height:17vh;width:100%;padding:16px 4px;flex-direction:column;justify-content:center;font-size:clamp(10px,1.1vw,17px);gap:12px;text-align:center;background:linear-gradient(#65f6ff14,#062538aa);border-color:#84f4f860}
+.apps svg{width:clamp(30px,4vw,72px);fill:none;stroke:#97fffb;stroke-width:1.6;filter:drop-shadow(0 0 8px #29dbff77)}
+.hub button:is(:hover,:focus-visible,[aria-pressed=true]){background:#154052;color:#ffc09a;border-color:coral;transform:translateY(-2px)}
+.hub article{position:relative;background:linear-gradient(120deg,#062d3bf7,#031521f7);border:1px solid #70eadd88;padding:4vw;width:min(960px,100%);margin:auto;animation:enter .3s}
+.hub .close{position:absolute;right:14px;top:0;width:auto;height:32px;font-size:12px;padding:0 10px}
+.hub p{max-width:640px;font-size:clamp(15px,1.35vw,21px)}
+.hub strong{color:#94fdea;text-transform:uppercase}
+.roster{margin:20px 0}
+.roster button{padding:0 0 12px;font:12px monospace;text-transform:none;letter-spacing:0;gap:6px}
+.roster em{font:bold clamp(14px,1.4vw,20px) Arial}
+.roster svg{width:100%}
+.blink{animation:blink 5s infinite;transform-origin:90px 85px}
+.breathe{animation:breathe 4s infinite alternate}
+@keyframes blink{0%,92%,96%,100%{transform:scaleY(1)}94%{transform:scaleY(.07)}}
+@keyframes breathe{to{transform:translateY(3px)}}
+.hub q{display:block;margin-top:8px;color:#ffba90}
+.map{display:grid;grid-template-columns:55% 1fr;gap:4%;align-items:center}
+.map svg{background:repeating-linear-gradient(0deg,#7bdada15 0 1px,transparent 1px 20px);font:14px monospace}
+@media(max-width:750px){
+.hub header{gap:7px;letter-spacing:.03em;padding:5px}
+.hub header button{padding:0 6px}
+.apps,.roster{grid-template-columns:repeat(2,1fr)}
+.roster svg{max-height:15vh}
+.apps button{min-height:12vh;margin:4px 0}
+.status{font-size:10px;letter-spacing:0;margin-bottom:6px}
+.hub nav:before{transform:perspective(900px) rotateX(8deg)}
+.hub aside{top:20%}
+.hub article{padding:54px 4vw 15px}
+.map{display:block}
+.map svg{max-height:34vh;width:100%}
+}
+.hub article{animation:none}

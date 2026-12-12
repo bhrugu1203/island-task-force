@@ -5,3 +5,6 @@ main.ts runs one Phaser 3 WebGL scene with a DOM screen router, camera flashes, 
 Browser QA via in-app browser after standalone Chrome aborted twice. Tested new game, save & exit, reload, resume and FX. test.mjs is an optional standalone smoke script for environments with Chrome. Build warnings for bundle size and Zod annotations. Requires WebGL. Current scope ends at briefing. More effects, time progression, audio and gameplay pending.
 ## Next
 M2 glass HQ and interactive table. Add data for team and locations. Keep save version compatible. Test in browser, screenshot, update notes and commit each milestone.
+
+## M2
+hq.ts and hq.css add the smart table, map, locker, case panel and animated SVG roster. team.json order defines saved agent index (defaults to Mara). locations.json uses 350×270 map coordinates. Browser-tested all panels, M1 migration, reload with Emi selected and narrow/desktop views. Removed moving panel transition after a rapid back click missed. Time tint is approximate, skyline remains fixed. HQ.jpg and Team.jpg captured. Next M3 North Shore search.
