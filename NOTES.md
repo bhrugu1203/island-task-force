@@ -51,3 +51,7 @@ Browser checked and built. See adjacent source and screenshots.
 
 ## M8 C: incident exhibits, uncertain testimony, tide and clock reconciliation
 Browser checked and built. See adjacent source and screenshots.
+
+## M8 D: progression, daily and feedback
+How to play and Koa tips in manual.ts. Case files on title → season archive, independent localStorage season.1.0 through .3 per episode, separate from original Play Season → Black Sand sandbox slots. Each episode has 5 people, 5 sites, 15 exhibits, statement comparisons, action choice and two endings. Episode one is an extended supplement. Browser test on port 5189 collected 20/20 in all four and solved 13 findings, grade A each. Tested career Lieutenant, trust 4/4 and spoiler-free result. No errors logged. Port 5173 has no QA medals or daily answer; Trade Winds has two test records. node checks.mjs includes both endings. Final builds warn about bundle size.
+Career grades stored separately across replays, rank based on successful distinct episodes. Source and text filter at Detective, review discount at Lieutenant. Trust is collective. Side and cold map markers on Lānaʻi and Kauaʻi and date-based HST daily reuse one small clock puzzle. Missing full 30–45 minute length, archive is text-led not full sandbox, no independent per-agent bonds, no full procedural M9 or complete audio/controller polish. Next work should integrate archive with saves and deepen episode-specific fieldwork. Original budget cannot be verified via available tools.

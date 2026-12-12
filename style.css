@@ -27,3 +27,5 @@ main{background:linear-gradient(115deg,#001527b0,transparent 74%),linear-gradien
 section{filter:drop-shadow(0 2px 6px #00132588)}
 section:has(p){background:#031b29bf;padding:18px;margin-left:0}
 }
+.extras{display:flex;gap:6px;width:min(345px,80vw)}
+.extras button{padding:0 10px;font:12px monospace;height:36px}

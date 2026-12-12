@@ -1,3 +1,4 @@
+import {career,daily,fxTone} from './career'
 import {archive,season} from './season'
 import {manual,coach,resetTips} from './manual'
 import {call} from './command'
@@ -54,13 +55,13 @@ class Backdrop extends Phaser.Scene{
  const l=light(state)
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
- if(screen==='manual'||screen==='guide'){ui.className='hub';ui.innerHTML=`<article><button class="close" data-id="${screen==='manual'?'home':'book-facts'}">← Back</button>${manual()}</article>`;ui.scrollTop=0;return}
+ if(screen==='manual'||screen==='guide'||screen==='career'){ui.className='hub';ui.innerHTML=`<article><button class="close" data-id="${screen==='guide'?'book-facts':'home'}">← Back</button>${screen==="career"?career():manual()}</article>`;ui.scrollTop=0;return}
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);coach(screen,ui);return}
  const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='command'||screen==='wall'||screen==='chain'||screen.startsWith('region-')
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state,beat);coach(screen,ui);ui.scrollTop=0;return}
  let body=''
- if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}${btn('How to play','manual')}`
+ if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}${btn('How to play','manual')}<div class="extras">${btn('Career','career')}${btn('Daily case','daily')}</div>`
  if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
  const s=read(i)
  return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
@@ -84,6 +85,7 @@ class Backdrop extends Phaser.Scene{
  if(field.dataset.reason!==undefined){state.reason[Number(field.dataset.reason)]=field.value;save(slot,state)}
  }
  wire(ui,(from,to)=>{
+ fxTone('pin')
  if(from===to||!state.thread.length)link(state,from)
  else if(state.thread.at(-1)!==from)return
  if(from!==to)link(state,to)
@@ -108,6 +110,9 @@ class Backdrop extends Phaser.Scene{
  if(el.dataset.claim){state.focus=el.dataset.claim;show('book-timeline');return}
  if(el.dataset.minute){placeClaim(state.focus,+el.dataset.minute);return}
  if(!id)return
+ fxTone(id==='wall-deduce'?'impact':'tap')
+ if(id.startsWith('daily')){daily(ui,id);return}
+ if(id==='copy-result'){const card=ui.querySelector('.result')!;navigator.clipboard.writeText(card.textContent!).then(()=>el.textContent='Copied',()=>{window.getSelection()?.selectAllChildren(card);el.textContent='Selected · copy text'});return}
  if(id.startsWith('tv-')){season(ui,id.slice(3));return}
  if(id==='guide-reset'){resetTips();el.textContent='Tips enabled';return}
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
