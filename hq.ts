@@ -1,3 +1,4 @@
+import {interview,roster} from './interview'
 import {notebook} from './casework'
 import {lab} from './lab'
 import {log} from './field'
@@ -42,13 +43,14 @@ const icons=[
 'M16 16A6 6 0 1 0 16 4A6 6 0 1 0 16 16M6 29Q6 19 16 19Q26 19 26 29M25 6Q32 13 25 16M27 19L31 26M7 6Q0 13 7 16M5 19L1 26',
 'M2 8L11 4L21 8L30 4V24L21 28L11 24L2 28ZM11 4V24M21 8V28']
 export const labels=['Case files','Evidence locker','Team','Island map']
-export function hub(panel:string,s:State){
+export function hub(panel:string,s:State,beat=false){
  const c=cases.find(x=>x.id===s.id)!
  const clock=(n:number)=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':')
  const time=(c.start+s.elapsed)%1440
  const active=team[s.agent]
  let inside=panel.startsWith('book-')?notebook(s,panel.slice(5)):''
- if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>`
+ if(panel.startsWith('talk-'))inside=interview(s,panel==='talk-nora'?'nora':'dean',beat)
+ if(panel==='case')inside=`<small>EPISODE 0${c.episode} / ${c.location}</small><h3>${c.title}</h3><p>${c.brief}</p><strong>${c.objective}</strong>${roster(s)}`
  if(panel==='lab')inside=lab(s)
  if(panel==='locker')inside=`<small>PROPERTY LOG / ${s.clues.length} ITEMS</small><h3>Evidence locker</h3><button class="accent" data-id="lab">Forensics lab →</button>${s.clues.length?log(s):'<p>No evidence logged yet. Check the island map for the first search site.</p>'}<button data-id="map">Island map →</button>`
  if(panel==='team')inside=`<small>SELECT FIELD LEAD</small><div class="roster">${team.map((a,i)=>`<button data-id="agent${i}" aria-pressed="${s.agent===i}">${portrait(i)}<em>${a.name}</em>${a.role}</button>`).join('')}</div><strong>${active.skill}</strong><p>${active.bio} <q>${active.line}</q></p>`

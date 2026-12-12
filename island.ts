@@ -1,3 +1,4 @@
+import {roster} from './interview'
 import places from './locations.json'
 import {openSite} from './lab'
 import type {State} from './state'
@@ -35,6 +36,6 @@ export function island(s:State,level=0){
  <circle r="3" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#road"/></animateMotion></circle>
  <g fill="#c5f5f5" font-size="8" letter-spacing="2"><text x="20" y="218">PACIFIC</text><text x="25" y="230">OCEAN</text><text x="298" y="27">N</text><path d="M301 31l-5 16 5-4 5 4Z"/></g>
  ${places.map((p,i)=>{const on=openSite(s,i);return `<g transform="translate(${p.x} ${p.y})">${on?`<circle class="pulse" r="6" fill="none" stroke="#fff7cf"/><circle r="4" stroke="white" fill="${i?'coral':'cyan'}"/>`:'<circle r="14" fill="#acc3ce" style="filter:blur(5px)"/><text x="-3" y="4" fill="#022535">?</text>'}<text x="${i===0?-8:7}" y="${[22,-6,-6,10][i]}" text-anchor="${i===0?'end':'start'}" stroke="#022435" stroke-width="3" paint-order="stroke" fill="white">${on?p.name:'Locked'}</text></g>`}).join('')}
- </svg><div>Honolulu HQ → North Shore <b>${drive(s)} min</b></div><button data-id="route">${s.route?"H-3 / Kamehameha Hwy":"H-1 / H-2"} · Switch route</button><button data-id="field">Search beach →</button>
+ </svg><div>Honolulu HQ → North Shore <b>${drive(s)} min</b></div><button data-id="route">${s.route?"H-3 / Kamehameha Hwy":"H-1 / H-2"} · Switch route</button><button data-id="field">Search beach →</button>${roster(s)}
  ${places.slice(2).map((p,j)=>openSite(s,j+2)?`<p>${p.name} · ${p.detail}</p>`:'').join('')}</div>`
 }

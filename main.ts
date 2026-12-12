@@ -1,3 +1,4 @@
+import {cross} from './interview'
 import {act,record} from './casework'
 import {light} from './sky'
 import {drive} from './island'
@@ -42,14 +43,14 @@ class Backdrop extends Phaser.Scene{
  cam.setPostPipeline('film')
  this.tweens.add({targets:cam,zoom:1.035,duration:18000,yoyo:true,repeat:-1,ease:'Sine.inOut'})
  const btn=(label:string,id:string,accent=false)=>`<button class="${accent?'accent':''}" data-id="${id}">${label}<b>›</b></button>`
- function show(screen='home'){
+ function show(screen='home',beat=false){
  const l=light(state)
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
  if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
- const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')
+ const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')
  ui.className=inHQ?'hub':''
- if(inHQ){ui.innerHTML=hub(screen,state);ui.scrollTop=0;return}
+ if(inHQ){ui.innerHTML=hub(screen,state,beat);ui.scrollTop=0;return}
  let body=''
  if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}`
  if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
@@ -69,6 +70,7 @@ class Backdrop extends Phaser.Scene{
  })
  ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
  }
+ let subject:'nora'|'dean'='dean'
  let book='facts'
  function placeClaim(key:string,m:number){
  state.focus=key;state.claims[key]=m;save(slot,state);show('book-timeline')
@@ -86,6 +88,14 @@ class Backdrop extends Phaser.Scene{
  if(!id)return
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
+ if(id.startsWith('talk-')||id.startsWith('q-')){
+ const start=id.startsWith('talk-')
+ if(start)subject=id==='talk-nora'?'nora':'dean'
+ const proof=ui.querySelector('select')?.value??''
+ const next=structuredClone(state)
+ const beat=cross(next,subject,start?'open':id.slice(2),proof)
+ save(slot,next);state=next;show('talk-'+subject,beat);return
+ }
  if(id.startsWith('book-')){
  const action=id.slice(5)
  if(['facts','custody','warrants','timeline','filing'].includes(action)){book=action;state.notice=''}
