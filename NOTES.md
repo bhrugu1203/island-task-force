@@ -1,0 +1,7 @@
+# Island Task Force
+Read this first. Original code art only. See original pasted brief for milestone order. Under $100 cap, no usage meter available. Run npm ci then npm run dev. npm run build checks strict TS and bundles.
+## M1
+main.ts runs one Phaser 3 WebGL scene with a DOM screen router, camera flashes, push-in and toggleable Film GLSL pass (water, grain, vignette and color separation). art.ts generates the seeded Canvas texture. state.ts validates cases (see CASE_SCHEMA.md) and three localStorage slots itf.v1.1–3 storing version, case id, scene, elapsed minutes, clues and credibility. Bad saves are unavailable and preserved.
+Browser QA via in-app browser after standalone Chrome aborted twice. Tested new game, save & exit, reload, resume and FX. test.mjs is an optional standalone smoke script for environments with Chrome. Build warnings for bundle size and Zod annotations. Requires WebGL. Current scope ends at briefing. More effects, time progression, audio and gameplay pending.
+## Next
+M2 glass HQ and interactive table. Add data for team and locations. Keep save version compatible. Test in browser, screenshot, update notes and commit each milestone.

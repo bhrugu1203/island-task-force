@@ -1,0 +1,68 @@
+import Phaser from 'phaser'
+import {coast} from './art'
+import {cases,read,save,fresh,type State} from './state'
+import './style.css'
+let fx=true
+class Film extends Phaser.Renderer.WebGL.Pipelines.PostFXPipeline{
+ constructor(game:Phaser.Game){super({game,fragShader:`
+ precision highp float;
+ uniform sampler2D uMainSampler;
+ uniform float t;
+ varying vec2 outTexCoord;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(53.12,91.31)))*43758.54);}
+ void main(){
+ vec2 p=outTexCoord;
+ float sea=(1.-smoothstep(.33,.345,p.y))*smoothstep(.09,.17,p.x)*(1.-smoothstep(.79,.85,p.x));
+ float wave=sin(p.y*530.+2.*t+sin(63.*p.x+t));
+ p.x+=sea*wave*.003;
+ vec3 col=texture2D(uMainSampler,p).rgb;
+ col.r=texture2D(uMainSampler,p+vec2(.00065,0.)).r;
+ col+=sea*vec3(.45,.34,.2)*smoothstep(.85,1.,wave)*exp(-abs(p.x-.71)*14.);
+ col*=1.04-.68*dot(p-.5,p-.5);
+ col+=(hash(gl_FragCoord.xy+floor(t*14.))-.5)*.055;
+ gl_FragColor=vec4(col,1.);
+ }`})}
+ onPreRender(){this.set1f('t',this.game.loop.time/1000)}
+}
+const ui=document.querySelector('main')!
+let slot=1,state:State=fresh()
+class Backdrop extends Phaser.Scene{
+ create(){
+ const tex=this.textures.createCanvas('shore',1600,900)!
+ coast(tex.context);tex.refresh()
+ this.add.image(0,0,'shore').setOrigin(0)
+ const cam=this.cameras.main
+ this.game.renderer instanceof Phaser.Renderer.WebGL.WebGLRenderer && this.game.renderer.pipelines.addPostPipeline('film',Film)
+ cam.setPostPipeline('film')
+ this.tweens.add({targets:cam,zoom:1.035,duration:18000,yoyo:true,repeat:-1,ease:'Sine.inOut'})
+ const btn=(label:string,id:string,accent=false)=>`<button class="${accent?'accent':''}" data-id="${id}">${label}<b>›</b></button>`
+ function show(screen='home'){
+ const c=cases.find(x=>x.id===state.id)!
+ let body=''
+ if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}`
+ if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
+ const s=read(i)
+ return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
+ }).join('')
+ if(screen==='files')body='<small>EPISODE ARCHIVE</small><h2>Case files</h2>'+cases.map(x=>btn('0'+x.episode+' &nbsp; '+x.title,'preview')).join('')
+ if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Save & exit','exit',true)}`
+ if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
+ ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; 17:30 HST</span></footer>`
+ }
+ ui.onclick=e=>{
+ let id=(e.target as Element).closest('button')?.dataset.id
+ if(!id)return
+ if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
+ try{
+ if(/^s\d$/.test(id)){
+ slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
+ state=s??fresh();save(slot,state);id=state.scene
+ }
+ if(id==='exit'){save(slot,state);id='home'}
+ }catch{alert('Save unavailable. Try another slot or allow local storage.');return}
+ cam.flash(320,255,164,78,true);show(id)
+ }
+ show()
+ }
+}
+new Phaser.Game({type:Phaser.WEBGL,parent:'stage',width:1600,height:900,scale:{mode:Phaser.Scale.ENVELOP,autoCenter:Phaser.Scale.CENTER_BOTH},scene:Backdrop,audio:{noAudio:true},banner:false})

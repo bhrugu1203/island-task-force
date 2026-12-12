@@ -1,0 +1,15 @@
+import {z} from 'zod'
+import raw from './cases.json'
+const label=z.string().trim().min(1)
+const count=z.int().nonnegative()
+const episode=z.strictObject({id:z.string().regex(/^[a-z0-9-]+$/),episode:count.positive(),title:label,location:label,start:count.max(1439),deadline:count.positive(),brief:label,objective:label})
+export const cases=z.array(episode).nonempty().refine(xs=>['id','episode'].every(k=>new Set(xs.map(x=>x[k as 'id'|'episode'])).size===xs.length),'Duplicate case').parse(raw)
+const schema=z.object({version:z.literal(1),id:label.refine(id=>cases.some(c=>c.id===id)),elapsed:count,clues:z.array(label),credibility:count.max(100),scene:z.enum(['brief','hq'])})
+export type State=z.infer<typeof schema>
+export const fresh=():State=>({version:1,id:cases[0].id,elapsed:0,clues:[],credibility:100,scene:'brief'})
+const key=(i:number)=>'itf.v1.'+z.int().min(1).max(3).parse(i)
+export function read(i:number){
+ try{const s=localStorage.getItem(key(i));return s===null?null:schema.parse(JSON.parse(s))}
+ catch{return 'unavailable' as const}
+}
+export function save(i:number,s:State){localStorage.setItem(key(i),JSON.stringify(schema.parse(s)))}

@@ -1,0 +1,2 @@
+# Case records, version 1
+cases.json contains a nonempty array. state.ts validates it at startup with Zod. Unknown keys fail. Each case requires a unique lowercase ASCII slug id (letters, digits or hyphens), unique positive integer episode, nonempty plain text title, location, brief and objective, integer start (minutes after midnight HST, 0–1439) and positive integer deadline (duration in minutes). Use the bundled Black Sand record as a template. Keep IDs stable across saves. Only bundle trusted text as it is rendered in HTML.

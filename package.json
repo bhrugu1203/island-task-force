@@ -1,0 +1,1 @@
+{"name":"island-task-force","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},"dependencies":{"phaser":"^3.90.0","playwright-core":"^1.66.0","typescript":"^5.9.3","vite":"^6.4.6","zod":"^4.6.7"}}
