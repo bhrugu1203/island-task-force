@@ -1,3 +1,4 @@
+import {reports} from './reports'
 import cast from './interviews.json'
 import {cases,type State} from './state'
 import people from './team.json'
@@ -79,9 +80,10 @@ export function notebook(s:State,page:string){
  const f=facts(s)
  const options=(selected='')=>'<option value="">Choose a fact</option>'+Object.entries(f).map(([id,v])=>`<option value="${id}" ${selected===id?'selected':''}>${v.slice(0,58)}</option>`).join('')
  const btn=(id:string,label:string)=>`<button type="button" data-id="book-${id}">${label}</button>`
- const tabs=['facts','custody','warrants','timeline','filing']
+ const tabs=['facts','reports','custody','warrants','timeline','filing']
  const pick=(key:string,v='')=>`<select name="${key}" aria-label="${key}">${options(v)}</select>`
  let view=''
+ if(page==='reports')view=reports(s)
  if(page==='facts')view=`<button type="button" data-id="guide">Field manual</button><textarea name="theory" aria-label="Working theory" placeholder="Write your theory…">${s.theory.replaceAll('&','&amp;').replaceAll('<','&lt;')}</textarea><div class="tabs">${btn('theory','Save theory')}${btn('partner','Ask partner +20m')}</div>${Object.values(f).map(v=>`<p>${v}</p>`).join('')}`
  if(page==='custody')view=s.clues.map((key,i)=>`<p>#${i+1} · ${items.find(a=>a.id===key)?.name} · ${s.seals[key]??'Unlogged'}</p>${s.seals[key]?'':`<div class="tabs">${btn('seal-'+key,'Bag, tag & log +5m')}${btn('loose-'+key,'Unsigned transfer ⚠')}</div>`}`).join('')+(s.ref?'':btn('reference','Request ME reference +30m'))
  if(page==='warrants')view=`<p>Submit two independent grounds for probable cause. Review costs 30m. Execution adds 1h. A home request needs a financial link.</p><select name="order">${records.warrants.map(w=>`<option value="${w.id}">${w.name} ${permit(s,w.id)?'· Granted':''}</option>`).join('')}</select>${pick('a')}${pick('b')}${btn('submit','Submit to judge')}`

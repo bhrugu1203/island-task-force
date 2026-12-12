@@ -48,3 +48,6 @@ Browser checked and built. See adjacent source and screenshots.
 
 ## M8 B: four linked episode dossiers with 20 records each and branching outcomes
 Browser checked and built. See adjacent source and screenshots.
+
+## M8 C: incident exhibits, uncertain testimony, tide and clock reconciliation
+Browser checked and built. See adjacent source and screenshots.

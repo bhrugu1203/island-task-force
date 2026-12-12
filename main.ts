@@ -148,7 +148,7 @@ class Backdrop extends Phaser.Scene{
  }
  if(id.startsWith('book-')){
  const action=id.slice(5)
- if(['facts','custody','warrants','timeline','filing'].includes(action)){book=action;state.notice=''}
+ if(['facts','reports','custody','warrants','timeline','filing'].includes(action)){book=action;state.notice=''}
  else{
  const form=el.closest('form')!,data=new FormData(form),set=el.closest('fieldset')
  if(set)set.querySelectorAll('input,select').forEach(x=>{const ctrl=x as HTMLInputElement;data.set(ctrl.name,ctrl.value)})

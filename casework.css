@@ -19,3 +19,6 @@
 .dossier .tabs{grid-column:1/-1}
 .dossier button{background:#102331}
 @media(max-width:620px){.book .dossier{grid-template-columns:1fr}}
+.papers .printout{padding:16px;margin-top:10px;color:#152231;background:linear-gradient(105deg,#ffe8bc,#fff9dc);box-shadow:3px 4px #0004;border-left:5px solid #ca6040}
+.printout b{font:700 14px monospace}
+.printout pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 monospace}

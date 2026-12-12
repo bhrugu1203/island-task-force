@@ -33,7 +33,7 @@ export function footage(clear:boolean){
  <path fill="#173043" d="M161 111V54Q187 9 214 54L222 111Z"/><path fill="#e6efdf" d="M151 170L158 92Q185 63 221 94L237 170Z"/>
  <path fill="#15568c" d="M184 113L278 105L283 154L189 163Z"/>
  <text x="194" y="144" fill="white" font-size="10" transform="rotate(-5 194 144)">PACIFIC TITLE</text>
- <text x="245" y="62" font-size="21" fill="#123">Waikīkī</text><text x="10" y="18" fill="white" font-family="monospace">CAM 02 • 05:02</text></svg>`
+ <text x="245" y="62" font-size="21" fill="#123">Waikīkī</text><text x="10" y="18" fill="white" font-family="monospace">CAM 02 • 05:06:20</text></svg>`
 }
 export function lab(s:State){
  const opts=available(s)
