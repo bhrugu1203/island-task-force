@@ -42,3 +42,6 @@ Tested three timed scenes on slot 2, all wins persisted. Harbor.jpg is historica
 
 ## M6 reasoning revision after audit
 Each of three questions now requires two explicitly justified links using actual notebook records. Card artwork uses suspect image, camera frame, map, documents and sticky notes. Positions are fixed to support drag and tap. Scripted multiple-choice reasons, no natural-language inference. Legacy solved chains retained. Tested missing justification, successful review, legacy Nora intake, current time and replay isolation in browser. Slot 1 closed at 12:15 HST. Slot 2 partial. Command replay under Case files runs on a clone for any slot. Build and checks.mjs passed including reverse reasoning, invalid links, absent evidence, injury, escape, voluntary choice, and simulated full filing progression. The integration test uses simulated pursuit flags; browser tests cover the three command scenes separately. Evidence deadlines indicate overdue, not automatic loss. No credit meter available. Next full milestone is M8, expanding the single case into full-length cases.
+
+## M8 A: Koa contextual tips and replayable field manual
+Browser checked and built. See adjacent source and screenshots.

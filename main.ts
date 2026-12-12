@@ -1,3 +1,4 @@
+import {manual,coach,resetTips} from './manual'
 import {call} from './command'
 import {wire,link} from './board'
 import {play} from './show'
@@ -52,12 +53,13 @@ class Backdrop extends Phaser.Scene{
  const l=light(state)
  if(last!==l.i){coast(tex.context,l);tex.refresh();last=l.i}
  const c=cases.find(x=>x.id===state.id)!
- if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
+ if(screen==='manual'||screen==='guide'){ui.className='hub';ui.innerHTML=`<article><button class="close" data-id="${screen==='manual'?'home':'book-facts'}">← Back</button>${manual()}</article>`;ui.scrollTop=0;return}
+ if(screen==='field'){ui.className='field';ui.innerHTML=field(state);coach(screen,ui);return}
  const inHQ=['hq','case','locker','team','map','city','site','lab'].includes(screen)||screen.startsWith('book-')||screen.startsWith('talk-')||screen==='command'||screen==='wall'||screen==='chain'||screen.startsWith('region-')
  ui.className=inHQ?'hub':''
- if(inHQ){ui.innerHTML=hub(screen,state,beat);ui.scrollTop=0;return}
+ if(inHQ){ui.innerHTML=hub(screen,state,beat);coach(screen,ui);ui.scrollTop=0;return}
  let body=''
- if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}`
+ if(screen==='home')body=`<small>SEASON 01 &nbsp; / &nbsp; OʻAHU</small><h1>ISLAND<br><span>TASK FORCE</span></h1>${btn('Play season','slots',true)}${btn('Case files','files')}${btn('How to play','manual')}`
  if(screen==='slots')body='<small>SEASON 01</small><h2>Select save</h2>'+[1,2,3].map(i=>{
  const s=read(i)
  return btn('0'+i+' &nbsp; '+(s==='unavailable'?'Unavailable':s?'Resume · '+cases.find(x=>x.id===s.id)!.title:'New game'),'s'+i)
@@ -66,6 +68,7 @@ class Backdrop extends Phaser.Scene{
  if(['preview','brief'].includes(screen))body=`<small>${screen==='brief'?'SAVE 0'+slot+' &nbsp; / &nbsp; ':''}EPISODE 0${c.episode}</small><h2>${c.title}</h2><strong>${c.location} &nbsp; · &nbsp; ${(c.deadline-state.elapsed)/60}H LEFT</strong><p>${c.brief}</p><p>${c.objective}</p>${screen==='preview'?btn('Select save','slots',true):btn('Enter HQ','hq',true)+btn('Save & exit','exit')}`
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
  ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; ${l.clock} HST</span></footer>`
+ coach(screen,ui)
  }
  ui.onpointermove=e=>{
  const view=(e.target as Element).closest<HTMLElement>('.view')
@@ -104,6 +107,7 @@ class Backdrop extends Phaser.Scene{
  if(el.dataset.claim){state.focus=el.dataset.claim;show('book-timeline');return}
  if(el.dataset.minute){placeClaim(state.focus,+el.dataset.minute);return}
  if(!id)return
+ if(id==='guide-reset'){resetTips();el.textContent='Tips enabled';return}
  if(id==='fx'){fx=!fx;fx?cam.setPostPipeline('film'):cam.resetPostPipeline();(e.target as HTMLElement).textContent='FX  '+(fx?'ON':'OFF');return}
  try{
  if(id==='locate'&&state.escape&&state.base===5&&state.orders.includes('transit')){
