@@ -12,3 +12,18 @@
 .cork em{position:absolute;top:50%;left:50%;width:9px;height:16px;background:#ffe8b2;pointer-events:none;animation:burst 1s both}
 .solved{color:coral!important;animation:punch .6s}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.cork>button>svg{position:static;width:84%;height:50%;margin:3px 0 6px;stroke:none;fill:initial;background:#153646;filter:sepia(.25);border:2px solid white}
+.cork>button>svg.suspect{width:auto;height:54%}
+.cork button[data-item=statement],.cork button[data-item=ink]{background:#ffe478;color:#342319}
+.cork button[data-item=receipt],.cork button[data-item=exit]{background:repeating-linear-gradient(#fff9ec 0 12px,#bed4d9 13px);color:#24334c}
+.cork button[aria-pressed=true]{box-shadow:0 0 0 3px coral,0 4px 8px #051926}
+.cork button{padding-top:11px}
+.cork button sub{margin-top:3px}
+.cork .type{font:900 clamp(10px,1.3vw,17px) monospace;border:1px solid #ba4632;color:#b2402f;padding:3px;transform:rotate(-6deg);margin-bottom:7px}
+.cork button[aria-pressed=true] .type{background:#fff8d9}
+.timebar{display:flex;justify-content:space-between;font:12px monospace;color:#7de6d5;background:repeating-linear-gradient(90deg,#6fa9aa 0 1px,transparent 1px 8px) bottom/100% 5px no-repeat;padding:10px 0}
+.exhibit{font:14px/1.5 Arial;border-left:2px solid coral;margin-top:7px;background:#143448;padding:9px}
+.exhibit label{display:flex;gap:10px;align-items:center;color:#ffc07e;font:bold 13px monospace;margin-top:5px}
+.exhibit select{max-width:65%;color:#fff3dc;background:#051e2d;padding:7px;border:1px solid #83b6bc}
+.wall .tabs button{font-size:11px}
+@media(max-width:540px){.exhibit label{display:block}.exhibit select{width:100%;max-width:none}.timebar{font-size:9px}.cork button{height:103px}.wall .tabs button{letter-spacing:0}}

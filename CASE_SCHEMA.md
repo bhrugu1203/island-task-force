@@ -6,3 +6,5 @@ The first episode uses shore.json, an array of id, name, kind, x/y (1120×600), 
 lab.json entries require a stable id, source (shore item id), method, duration in minutes, result and place (locations.json index or -1). Optional requires is a prior report id. Preserve source, job and location references when editing.
 
 records.json holds alibi strings, times in minutes, and simulated warrant types with allowed supporting fact IDs. Lab and notebook share stable clue IDs. coast.json is projected geometry from https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json feature 15003. Map labels and roads are schematic. All durations are game minutes.
+
+deductions.json and reasons.json share indices. Each question has an ordered three-fact chain, also accepted in reverse. First two reasons match successive edges, the others are distractors. pursuits.json routes use 350×260 chart coordinates with north up. Add supporting court order, evidence, and intake rules in casework.ts, lab.ts and interview.ts when extending the data.

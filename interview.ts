@@ -58,7 +58,7 @@ export function cross(s:State,k:Key,action:string,proof:string){
  record(s,a.name+' / '+action+(action==='present'?' · '+exhibit[proof]:'')+' / '+(q.rights==='skip'?'Excluded • no waiver':line))
  return q.caught
 }
-function face(k:Key,stress:number,lie:boolean,angry:boolean){
+export function face(k:Key,stress:number,lie:boolean,angry:boolean){
  const a=cast[k],n=k==='nora'
  return `<svg class="suspect ${lie?'tell':''} ${stress>=45?'tense':''}" viewBox="0 0 300 330" aria-label="${a.name} portrait">
  <defs><linearGradient id="lit"><stop stop-color="${a.rim}"/><stop offset="1" stop-color="#092539"/></linearGradient></defs>

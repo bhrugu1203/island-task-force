@@ -1,0 +1,5 @@
+[
+ ["Card used, payer unconfirmed","Signed log conflicts with departure","Same district, no time conflict","Receipt proves physical presence"],
+ ["Same parcel and register number","Payment conditional on that filing","Shared address only","Watermark authenticates the date"],
+ ["Same company named on both","Director named in passenger return","Photo proves who signed the deed","Same day, different company"]
+]

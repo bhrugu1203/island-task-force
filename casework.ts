@@ -11,11 +11,12 @@ export function stamp(s:State){
  return 'D'+(1+Math.floor(m/1440))+' '+[Math.floor(m/60)%24,m%60].map(v=>String(v).padStart(2,'0')).join(':')+' · '+officer(s)
 }
 export function record(s:State,text:string){s.history.unshift(stamp(s)+' — '+text)}
-const facts=(s:State):Record<string,string>=>Object.fromEntries([
+export const facts=(s:State):Record<string,string>=>Object.fromEntries([
  ...items.filter(a=>s.clues.includes(a.id)).map(a=>[a.id,a.name+' • '+a.note]),
  ...tests.filter(t=>s.reports.includes(t.id)).map(t=>[t.id,t.method+' • '+t.result]),
  ...records.warrants.filter(w=>s.orders.includes(w.id)).map(w=>['w'+w.id,w.fact]),
  ...s.runs[2]?[['inventory','Harbor inventory • Vale’s warehouse received the missing shipment. Signed receipt and source logged by the arrest team.']]:[],
+ ['dean','Intake note • Dean says he stayed at the hotel until 06:30. Unverified.'],
  ['exit','06:04 • Dean signed the vehicle log at the North Shore rental stand.'],
  ['receipt','05:17 • Hotel café receipt, card issued to Dean Orr. No signature.'],
  ['me','Medical examiner • Death likely 05:20–06:40. Findings consistent with drowning. Reference sample available.'],

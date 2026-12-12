@@ -75,12 +75,17 @@ class Backdrop extends Phaser.Scene{
  })
  ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
  }
+ ui.onchange=e=>{
+ const field=e.target as HTMLSelectElement
+ if(field.dataset.reason!==undefined){state.reason[Number(field.dataset.reason)]=field.value;save(slot,state)}
+ }
  wire(ui,(from,to)=>{
  if(from===to||!state.thread.length)link(state,from)
  else if(state.thread.at(-1)!==from)return
  if(from!==to)link(state,to)
  save(slot,state);show('wall')
  })
+ let rehearsal:State|undefined
  let subject:'nora'|'dean'='dean'
  let book='facts'
  function placeClaim(key:string,m:number){
@@ -105,7 +110,15 @@ class Backdrop extends Phaser.Scene{
  state.escape='';state.elapsed+=60;state.runs[state.runs.indexOf(false)]=true
  record(state,'Maui · Local officers located the missing subject and obtained a signed harbor return.');save(slot,state);show('region-5');return
  }
+ if(id.startsWith('practice-')){
+ const i=Number(id.slice(9))
+ rehearsal=structuredClone(state)
+ rehearsal.runs=[0,1,2].map(n=>n<i);rehearsal.command=fresh().command;rehearsal.after=''
+ ui.innerHTML=hub('command',rehearsal);ui.scrollTop=0;return
+ }
+ if(!id.startsWith('call-'))rehearsal=undefined
  if(id.startsWith('run-')){state.after='';show('command');return}
+ if(id.startsWith('call-')&&rehearsal){call(rehearsal,rehearsal.runs.indexOf(false),id.slice(5));ui.innerHTML=hub('command',rehearsal);return}
  if(id.startsWith('call-')){call(state,state.runs.indexOf(false),id.slice(5));save(slot,state);show('command');return}
  if(state.out&&!/^(kit|hit|swap)/.test(id)){state.elapsed+=drive(state);state.out=false;record(state,'Return to HQ');save(slot,state)}
  if(id==='wall')state.notice=''

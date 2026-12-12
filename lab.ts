@@ -26,7 +26,7 @@ export function processLab(s:State,action:string){
  record(s,'Lab receipt and return • '+job(current).source+' / '+job(current).method);s.reports.unshift(current)
  }
 }
-function footage(clear:boolean){
+export function footage(clear:boolean){
  return `<svg class="footage" viewBox="0 0 350 170" style="filter:blur(${clear?0:5}px)" aria-label="Lobby camera frame">
  <rect width="350" height="170" fill="#748f90"/><path fill="#1c3540" d="M0 0H240V118H0Z"/><path stroke="#b2d4c6" stroke-width="6" d="M50 0V118M134 0V118M210 0V118M0 94H235"/>
  <path fill="#26333b" d="M80 170V88Q120 58 151 88V170Z"/><circle cx="117" cy="56" r="23" fill="#1f252a"/>
