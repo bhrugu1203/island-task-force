@@ -1,3 +1,4 @@
+import {inspect,field} from './field'
 import {hub} from './hq'
 import Phaser from 'phaser'
 import {coast} from './art'
@@ -39,6 +40,7 @@ class Backdrop extends Phaser.Scene{
  const btn=(label:string,id:string,accent=false)=>`<button class="${accent?'accent':''}" data-id="${id}">${label}<b>›</b></button>`
  function show(screen='home'){
  const c=cases.find(x=>x.id===state.id)!
+ if(screen==='field'){ui.className='field';ui.innerHTML=field(state);return}
  const inHQ=['hq','case','locker','team','map'].includes(screen)
  ui.className=inHQ?'hub':''
  if(inHQ){ui.innerHTML=hub(screen,state);ui.scrollTop=0;return}
@@ -53,6 +55,10 @@ class Backdrop extends Phaser.Scene{
  if(screen!=='home'&&screen!=='brief')body+=btn('Back','home')
  ui.innerHTML=`<header><i>★</i> HAWAIʻI &nbsp; / &nbsp; STATE TASK FORCE<button data-id="fx">FX &nbsp; ${fx?'ON':'OFF'}</button></header><section>${body}</section><footer>21°16′ N &nbsp; 157°49′ W <span>HONOLULU &nbsp; // &nbsp; 17:30 HST</span></footer>`
  }
+ ui.onpointermove=e=>{
+ const view=(e.target as Element).closest<HTMLElement>('.view')
+ if(view){const b=view.getBoundingClientRect();ui.style.setProperty('--x',100*(e.clientX-b.left)/b.width+'%');ui.style.setProperty('--y',100*(e.clientY-b.top)/b.height+'%')}
+ }
  ui.onclick=e=>{
  let id=(e.target as Element).closest('button')?.dataset.id
  if(!id)return
@@ -61,6 +67,10 @@ class Backdrop extends Phaser.Scene{
  if(/^s\d$/.test(id)){
  slot=Number(id[1]);const s=read(slot);if(s==='unavailable')throw Error()
  state=s??fresh();save(slot,state);id=state.scene
+ }
+ if(/^(field|kit|hit|swap)/.test(id)){
+ const next=structuredClone(state)
+ inspect(id,next);save(slot,next);state=next;show('field');return
  }
  if(id.startsWith('agent')){state.agent=Number(id.slice(5));save(slot,state);id='team'}
  if(id==='hq'){state.scene='hq';save(slot,state)}

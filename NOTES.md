@@ -8,3 +8,6 @@ M2 glass HQ and interactive table. Add data for team and locations. Keep save ve
 
 ## M2
 hq.ts and hq.css add the smart table, map, locker, case panel and animated SVG roster. team.json order defines saved agent index (defaults to Mara). locations.json uses 350×270 map coordinates. Browser-tested all panels, M1 migration, reload with Emi selected and narrow/desktop views. Removed moving panel transition after a rapid back click missed. Time tint is approximate, skyline remains fixed. HQ.jpg and Team.jpg captured. Next M3 North Shore search.
+
+## M3
+Island map → Search beach. field.ts uses seeded SVG with a clipped magnifier, selectable tools and agent cycle. shore.json holds 7 items (2 decoys). New finds persist immediately and cost 15 min, resume at HQ. Browser tested all seven, incorrect agent/tool, duplicates, reload at 46:15 remaining, independent second slot, magnifier fix. Screenshot NorthShore.jpg. One searchable scene, fixed lighting and lens, no separate night flashlight yet. Next M4 lab.

@@ -42,3 +42,4 @@ main.hub{background:linear-gradient(#001221aa,transparent 42%,#051321 85%);paddi
 .map svg{max-height:34vh;width:100%}
 }
 .hub article{animation:none}
+.map .go{width:100%;padding:10px;font-size:13px;background:#cc4a20}
