@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "cases": "node scripts/compile.mjs",
-    "test": "node scripts/compile.mjs --check && node scripts/check-proof.mjs box/cases/black.json box/cases/winds.json box/cases/tide.json box/cases/lava.json && node scripts/check-art.mjs && node scripts/check-daily.mjs && node scripts/check-recaps.mjs",
+    "test": "node scripts/compile.mjs --check && node scripts/check-proof.mjs box/cases/black.json box/cases/winds.json box/cases/tide.json box/cases/lava.json && node scripts/check-art.mjs && node scripts/check-daily.mjs && node scripts/check-recaps.mjs && node scripts/check-return.mjs",
     "build": "node scripts/compile.mjs --check && tsc --noEmit && vite build --base ./ --assetsDir .",
     "preview": "vite preview"
   },

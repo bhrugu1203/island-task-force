@@ -1,6 +1,7 @@
 import {type CaseFile,type Exhibit,changePin,toggleThread,esc,num} from './model'
 import {button,icon,seal} from './icons'
 import {paper} from './paper'
+import {matches,restore,nextInPacket} from './place'
 import {reader,viewport} from './reader'
 import './desk.css'
 import {type Progress,type SaveStatus,submit,letter} from './proof'
@@ -30,8 +31,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  let feedback='',busy=false,transition=0,elapsedFrom=performance.now()
  let page:Mode='desk',from:Mode='desk',toolFrom:Mode='desk'
  let active=!document.hidden,warning=''
+ const start=restore(file,p)
+ let reverse=!!start.back
  let turnFrom=0
- let id=0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=0
+ let id=start.file??0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=start.offset??0
  let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
  let opened:ReturnType<typeof reader>[]=[]
  function tick(){
@@ -67,8 +70,8 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
        const first=seen[0].id,mate=first%2===1?first+1:first-1
        return button('card:'+mate,'Read next file','next','gold')
      }
-     if(page==='read'&&from==='desk'&&seen.length<3&&docs.length>4){
-       const next=docs.find(e=>!d.seen.includes(e.id))
+     if(page==='read'&&from==='desk'&&!choosing&&docs.length>4){
+       const next=nextInPacket(stage(),id,d.seen)
        if(next)return button('card:'+next.id,'Next file','next','gold')
      }
    }
@@ -87,6 +90,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(page==='board')tools+=opt('undoLink','Remove last string')
    return `<label class="tool-select">${icon('more')}<span>Tools</span>
    <select aria-label="Tools"><option value="" selected disabled>Tools</option>
+   ${page==='read'&&from==='desk'&&!done()&&stage().exhibits.length>4?opt('answer',actionLabel()):''}
    ${page!=='recap'?opt('recap','Case recap'):''}
    ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):done()&&host.ending?opt('reel','Replay ending'):''}
    ${tools}
@@ -123,11 +127,11 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    </${tag}>`
  }
  function filters(){
-   return `<div class="filters"><input type="search" placeholder="Title or number" aria-label="Find exhibit" value="${esc(search)}"><select aria-label="Filter exhibits">
+   return `<div class="filters"><input type="search" placeholder="Word, name or #05" aria-label="Find exhibit" value="${esc(search)}"><select aria-label="Filter exhibits">
    ${[['all','All files'],['new','Unread'],['pins','Pinned'],['marked','Marked'],...file.stages.slice(0,phase()+1).map((_,i)=>['group'+i,'Packet '+letter(i)])].map(([value,name])=>`<option value="${value}" ${filter===value?'selected':''}>${name}</option>`).join('')}</select></div>`
  }
  function filterDocs(e:Exhibit){
-   if(!title(e).toLowerCase().includes(search.toLowerCase()))return false
+   if(!matches(e,search))return false
    switch(filter){
     case 'new':return !d.seen.includes(e.id)
     case 'pins':return d.pins.includes(e.id)
@@ -139,7 +143,16 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  function spread(){
    const list=page==='board'?d.pins.map(find):page==='attach'?all():all().filter(filterDocs)
    if(!list.length)return page==='board'?`<div class="empty">${icon('pin')}<h2>No pins yet</h2><p>Open any file. Choose Tools → Pin to board.</p></div>`:
-    '<div class="empty">No matches. Try another title.</div>'
+    '<div class="empty">No matches. Try a name or #05.</div>'
+   if(page!=='board'&&!choosing&&(batches().length>1||list.length>4)){
+     return batches().map(packet=>{
+       const docs=packet.exhibits,opened=docs.filter(e=>d.seen.includes(e.id)).length
+       const index=file.stages.indexOf(packet)
+       return `<section class="packet">
+         <h2><span>${packet===stage()&&!done()?'Packet':'Earlier'} ${letter(index)}</span><b>${opened} / ${docs.length} opened</b></h2>
+         <div class="spread">${docs.map(tile).join('')}</div></section>`
+     }).join('')
+   }
    return `<div class="spread ${list.length<=4?'compact':''}">${list.map(tile).join('')}${page==='board'?'<svg class="thread-lines" aria-hidden="true"></svg>':''}</div>`
  }
  function wires(){
@@ -164,7 +177,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    return `<div class="workpad"><div class="notebook"><h2>${esc(file.name)}</h2><textarea aria-label="Case notes" maxlength="16000" placeholder="What doesn’t add up?"></textarea><div class="tiny">FIELD NOTES　/　${file.number}</div></div></div>`
  }
  function inspect(){
-   return `<div class="reader"><div class="reader-name">${esc(title(find(id)))}<span class="side-indicator"></span></div>${viewport()}</div>`
+   const seq=browseList()
+   const breaks=batches().slice(1).map(packet=>packet.exhibits[0].id)
+   const strip=seq.length>1?`<div class="index-marks" aria-label="File ${seq.indexOf(id)+1} of ${seq.length}">${seq.map(n=>`<i class="${n===id?'here':d.seen.includes(n)?'seen':''} ${breaks.includes(n)?'divider':''}"></i>`).join('')}</div>`:''
+   return `<div class="reader"><div class="reader-name">${esc(title(find(id)))}<span class="side-indicator"></span></div>${strip}${viewport()}</div>`
  }
  function compare(){
    const choosingSide=d.compare[0]?1:0
@@ -176,7 +192,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     return `<div class="reader"><div class="compare-blank">${icon('compare')}${n===choosingSide?select:''}</div></div>`
    }).join('')}</div>`
  }
- function readMark(k:number){if(!d.seen.includes(k)){d.seen.push(k);save()}}
+ function readMark(k:number){if(!d.seen.includes(k))d.seen.push(k)}
  const toDesk=()=>button('desk','Desk','back')
  const minProof=()=>Math.min(...stage().routes.map(r=>r.length))
  const instruction=()=>p.attached.length>=minProof()?p.attached.length+' attached':'Tap '+(minProof()===3?'3':'2–3')+' files'
@@ -197,7 +213,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    switch(page){
     case 'desk':
       body=(choosing?filters():'')+'<div class="surface">'+(!choosing&&!done()?caseSlip(file,stage()):'')+spread()+'</div>'
-      bottom=choosing?button('clear','Back to desk','back'):button('leave','Shelf','back')+go()
+      bottom=choosing?button('clear','Back to desk','back','gold'):button('leave','Shelf','back')+go()
       break
     case 'read':
       body=inspect()
@@ -233,6 +249,14 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(mode!==page)feedback=''
    page=mode
    if(page!=='board'){thread=false;anchor=0}
+   if(!p.pending&&!done()){
+     // Tools are temporary. A reload returns to the actual investigation underneath.
+     if(page==='read'){
+       d.place={stage:phase(),view:page,file:id,back:reverse,proof:from==='attach',offset:attachScroll}
+     }else if(page==='desk'||page==='answer'||page==='attach'){
+       d.place={stage:phase(),view:page,offset:attachScroll}
+     }
+   }
    ui.className='workspace page-'+page
    ui.innerHTML=content()+'<div class="toast" role="status"></div>'
    if(warning)toast(warning,5300)
@@ -242,7 +266,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    }
    if(page==='read'){
      const el=ui.querySelector<HTMLElement>('.reader')!
-     opened.push(reader(el,file,find(id),d,save,browseList().length>1?turn:undefined))
+     opened.push(reader(el,file,find(id),d,save,browseList().length>1?turn:undefined,back=>{
+       reverse=back
+       if(d.place?.view==='read')d.place.back=back
+     },reverse))
      if(turnFrom&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelector('.piece')!.animate(
        [{translate:(turnFrom*85)+'px 0',opacity:.5},{translate:'0 0',opacity:1}],{duration:170,easing:'ease-out'})
      turnFrom=0
@@ -276,9 +303,13 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
        if(!area.isConnected)return
        if(page==='desk')d.scroll=area.scrollTop
        if(page==='board')boardScroll=area.scrollTop
-       if(page==='attach')attachScroll=area.scrollTop
+       if(page==='attach'){
+         attachScroll=area.scrollTop
+         if(d.place?.view==='attach')d.place.offset=attachScroll
+       }
      }
    }
+   if(!disposing)save()
  }
  function fileTool(n:number,which:string){
    const k=page==='compare'?d.compare[n]:id
@@ -351,7 +382,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'audio':toggleSound();ui.querySelector('.tool-select')!.outerHTML=menu();toast(soundOn()?'Sound on':'Sound off');return
     case 'thread':thread=!thread;anchor=0;show();return
     case 'undoLink':d.threads.pop();save();show();return
-    case 'source':case 'card':if(page!=='read')from=page;id=k;readMark(k);show('read');return
+    case 'source':case 'card':if(page!=='read')from=page;id=k;reverse=false;readMark(k);show('read');return
     default: if(host.reportAction&&code.startsWith('result-')){dispose();host.reportAction(code)}
    }
  }
@@ -391,7 +422,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    window.removeEventListener('keydown',keydown)
    clearTimeout(timer);tidy();ui.onclick=null;ui.onchange=null;save()
  }
- show(p.pending?'sealed':done()?'report':'desk',true)
- save()
+ if(start.proof)from='attach'
+ show(p.pending?'sealed':done()?'report':start.view,start.view==='desk')
  return dispose
 }

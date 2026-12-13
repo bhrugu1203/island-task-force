@@ -98,3 +98,18 @@
  .shelf-actions button{font-size:15px}
  .shelf-actions button.gold .glyph{display:none}
 }
+
+.title-actions .continue{justify-content:start;gap:12px;text-align:left;position:relative;overflow:hidden}
+.continue span{flex:1}
+.continue small{font:700 13px var(--type);display:block;margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
+.continue i{display:grid;place-items:center;width:41px;aspect-ratio:1;border:4px double;color:#893423;rotate:-8deg;font:bold 25px var(--type)}
+.title-actions:has(.continue)>div button{flex:1;padding-inline:5px;font-size:clamp(15px,4vw,18px)}
+@media(max-width:365px),(max-height:550px) and (orientation:landscape){
+ .title-actions .continue{font-size:17px;gap:6px;padding-inline:8px}
+ .continue small{font-size:12px;letter-spacing:0}
+ .continue i{width:32px;font-size:20px}
+ .title-actions:has(.continue)>div button{font-size:15px;gap:5px}
+}
+@media(max-width:620px) and (orientation:landscape){
+ .title-actions:has(.continue) .glyph{display:none}
+}

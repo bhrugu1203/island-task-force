@@ -57,7 +57,7 @@ export type SaveStatus=boolean|'changed'
 // Timer ticks and scroll position may differ across tabs viewing the same file.
 // A new theory, hint, seal or mark takes precedence over a stale tab's autosave.
 export function guardSave(before:Progress,progress:Progress,latest:()=>Progress|undefined,commit:()=>boolean){
- const state=(p:Progress)=>JSON.stringify({...p,elapsed:0,desk:{...p.desk,scroll:0}})
+ const state=(p:Progress)=>JSON.stringify({...p,elapsed:0,desk:{...p.desk,scroll:0,place:undefined}})
  let saved=state(before)
  return ():SaveStatus=>{
    const other=latest()
