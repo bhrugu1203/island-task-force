@@ -1,5 +1,6 @@
 import {build} from 'esbuild'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 
 const {outputFiles}=await build({
   stdin:{contents:"export * from './box/daily';export * from './box/share';export * from './box/proof';export * from './box/paper'",resolveDir:process.cwd()},
@@ -14,7 +15,20 @@ assert.equal(sharedDay('2026-02-29','2028-03-01'),undefined)
 assert.equal(sharedDay('2028-02-29','2028-03-01'),'2028-02-29')
 assert.ok(!sharedDay('2028-04-01','2028-03-01'))
 const mins=time=>Number(time.split(':')[0])*60+Number(time.split(':')[1])
-const styles=new Set()
+// A shared date must still contain the identical puzzle someone originally played.
+const legacy=createHash('sha256')
+let history=0
+for(let stamp=Date.UTC(2020,0,1);stamp<Date.UTC(2026,11,13);stamp+=86400000){
+  const puzzle=makeDaily(new Date(stamp).toISOString().slice(0,10))
+  legacy.update(JSON.stringify(puzzle))
+  history++
+}
+assert.equal(history,2538)
+assert.equal(legacy.digest('hex'),'41f4369a1cc5c0f64c06d4d93b53b8ce62c5f11012a64e086ded62b334bdde43')
+const permutations=arr=>!arr.length?[[]]:arr.flatMap((n,i)=>permutations(arr.filter((_,k)=>i!==k)).map(rest=>[n,...rest]))
+const styles=new Set(),week=[],positions=new Map()
+const shown=(doc)=>[doc.title,doc.source,doc.body,doc.caption,doc.sign,doc.stamp,...doc.rows?.flat()??[]].filter(Boolean).join(' ')
+const directions=['North','East','South','West']
 for(let day=0;day<1461;day++){
  const date=new Date(Date.UTC(2026,0,1+day)).toISOString().slice(0,10)
  const packet=makeDaily(date)
@@ -24,6 +38,19 @@ for(let day=0;day<1461;day++){
  assert.equal(s.exhibits.length,10)
  assert.equal(new Set(s.exhibits.map(e=>e.id)).size,10)
  assert.equal(new Set(q.options).size,4)
+ assert.ok((s.recap+' '+s.seek).split(/\s+/).length<=25)
+ assert.ok(s.link.tags.every(t=>t.length<=16))
+ for(const ex of s.exhibits){
+   assert.ok((shown(ex)+' '+ex.back).split(/\s+/).length<=80,ex.title)
+   if(ex.panel)assert.doesNotMatch(paper(packet,ex,'front'),/NaN|undefined|Infinity/)
+ }
+ if(date>='2026-12-13'){
+   week.push(packet.name)
+   if(week.length>7)week.shift()
+   assert.equal(week.length,new Set(week).size)
+   if(!positions.has(packet.name))positions.set(packet.name,new Set())
+   positions.get(packet.name).add(q.correct)
+ }
  const correct=q.options[q.correct]
  assert.ok(correct)
  const [a,b,c]=s.routes[0]
@@ -45,13 +72,68 @@ for(let day=0;day<1461;day++){
    const packed=parseInt(get('Receiving bay').rows[1][1])
    const [tare,unit]=get('Supply invoice').rows.map(row=>parseInt(row[1]))
    assert.equal(initial-(packed-tare)/unit,Number(correct))
- }else{
+ }else if(packet.name==='Lost Lei'){
    const [, ,[,color],[,pin]]=get('Evening order').rows
    const match=(name,val)=>get(name).rows.filter(r=>r[0]===val).map(r=>r[1])
    const r=match('Ribbon register',color),p=match('Pin register',pin)
    assert.equal(r.length,2);assert.equal(p.length,2)
    assert.deepEqual(r.filter(i=>p.includes(i)),[correct])
- }
+ }else if(packet.name==='Watermark'){
+   const still=get('Wharf still'),height=still.body.match(/\d+ cm/)[0]
+   assert.equal(still.panel[0]+' cm',height)
+   assert.ok(get('Scale operator').body.includes(height))
+   const tide=get('Film review').body.match(/rising|falling/)[0]
+   const chalk=s.exhibits.find(e=>e.source==='Dockhand').body
+   assert.equal(chalk.includes('covered')?'rising':'falling',tide)
+   for(const t of ['Wharf checks','Harbor notebook']){
+     const rows=get(t).rows.map(([time,observation])=>[time,observation.replace('up','rising').replace('down','falling')])
+     assert.equal(rows.filter(([,v])=>v.includes(height)).length,2)
+     assert.equal(rows.filter(([,v])=>v.includes(tide)).length,2)
+     assert.deepEqual(rows.filter(([,v])=>v===height+' • '+tide).map(([t])=>t),[correct])
+   }
+ }else if(packet.name==='One Turn'){
+   const origin=get('Dispatch copy').rows[2][1].split(' ')[0]
+   assert.equal(get('Entry camera').panel[0],origin)
+   assert.ok(get('Entry camera').body.includes('from the '+origin.toLowerCase()))
+   const side=get('Courier’s note').body.match(/left|right/)[0]
+   assert.ok(s.exhibits.find(e=>e.source==='Shuttle passenger').body.includes(side+' turn'))
+   // Independently trace a rider entering from each arm of the crossing.
+   const exit={North:{left:'East',right:'West'},East:{left:'South',right:'North'},
+     South:{left:'West',right:'East'},West:{left:'North',right:'South'}}[origin][side]
+   assert.equal(get('Market crossing').panel[directions.indexOf(exit)],correct)
+   assert.equal(get('Shop permits').rows.find(([d])=>d===exit)[1],correct)
+   assert.equal(new Set(get('Market crossing').panel).size,4)
+ }else if(packet.name==='Dead Air'){
+   const slot=Number(get('Sound desk').panel[0])-1
+   assert.ok(get('Sound desk').body.includes('set '+(slot+1)))
+   const backup=get('Engineer’s log').body
+   assert.equal(backup.includes('first singer')?0:Number(backup.match(/\d+/)[0]),slot)
+   const [aName,cName,repeat,dName]=get('Stagehand sheet').rows.map(([,n])=>n)
+   assert.equal(repeat,cName)
+   const [bName]=q.options.filter(n=>![aName,cName,dName].includes(n))
+   const cue=s.exhibits.find(e=>e.source==='Cue runner').body
+   assert.ok(cue.includes(aName+' sang immediately before '+bName))
+   assert.ok(get('Changeover').body.includes(aName+' stepped down. '+bName))
+   assert.ok(get('Stage manager').body.includes(cName+' went on after '+aName))
+   assert.ok(get('Stage manager').body.includes(dName+' followed '+cName+' immediately'))
+   const orders=permutations(q.options)
+   const first=o=>o.indexOf(aName)+1===o.indexOf(bName)
+   const second=o=>o.indexOf(aName)<o.indexOf(cName)&&o.indexOf(cName)+1===o.indexOf(dName)
+   assert.ok(new Set(orders.filter(first).map(o=>o[slot])).size>1)
+   assert.ok(new Set(orders.filter(second).map(o=>o[slot])).size>1)
+   assert.deepEqual(orders.filter(first).filter(second).map(o=>o[slot]),[correct])
+ }else if(packet.name==='Mirror Finish'){
+   const camera=get('Race print'),visible=camera.panel,fromBay=camera.source.split(' • ')[0]
+   assert.ok(get('Artist’s sketch').body.includes(visible.join(' then a ').toLowerCase()))
+   assert.ok(camera.body.includes(visible.join(' then a ').toLowerCase()))
+   const reverse=get('Camera log').rows.find(([key])=>key===fromBay)[1]==='Mirror'
+   assert.equal(get('Banner check').body.includes('E C A R'),reverse)
+   const marks=reverse?visible.slice().reverse():visible.slice()
+   const record=get('Club register').rows
+   assert.equal(record.find(([label])=>label===marks.join(' + '))[1],correct)
+   assert.equal(get('Sewing book').rows.find(([club])=>club===correct)[1],marks.join(' + '))
+   assert.notEqual(record.find(([label])=>label===marks.slice().reverse().join(' + '))[1],correct)
+ }else assert.fail(packet.name)
  if(!styles.has(packet.name)){
     for(const d of s.exhibits)for(const side of ['front','back'])
       assert.doesNotMatch(paper(packet,d,side),/NaN|undefined/)
@@ -60,5 +142,6 @@ for(let day=0;day<1461;day++){
  const p=beginCase();p.desk.notes='Private text';p.proved=[[a[0],b[1],c[0]]]
  assert.equal(scoreText(packet,p),`Island Task Force • Daily Mini-Case\n${date} • Rank S • 00:00\n0 hints • 0 wrong\nhttps://bhrugu1203.github.io/island-task-force/?daily=${date}`)
 }
-assert.equal(styles.size,3)
-console.log('Passed 1,461 deterministic daily puzzles reconstructed from displayed evidence, HST boundaries, dated links and spoiler checks.')
+assert.equal(styles.size,7)
+for(const [name,options] of positions)assert.equal(options.size,4,name)
+console.log('Passed 2,538 identical historical Dailies and 1,461 independently solved dates across all 7 stories, rotation, HST and sharing.')

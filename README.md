@@ -15,7 +15,7 @@ The first four papers in Black Sand introduce the investigation. Each packet sta
 
 When filing, **tap a paper to read it** or **check its corner to attach it**. The slips at the top show your proof. Tap one to remove it. Under Tools, Find a file looks for names, numbers and words in the open packet and earlier ones. Use a number such as `#05` for a single exhibit.
 
-**Daily Mini-Case** gives everyone the same ten-file mystery for the day in Hawaiʻi. After closing it, use **Share result** to copy your score with a dated puzzle link or save a spoiler-free image.
+**Daily Mini-Case** gives everyone the same ten-file mystery for the day in Hawaiʻi. Seven different mysteries rotate each week starting December 13, 2026. Earlier date links keep their original cases. After closing it, use **Share result** to copy your score with a dated puzzle link or save a spoiler-free image.
 
 **Resume** on the cover returns to the active case, including an open exhibit or a half-filed answer. Progress lives in the browser and device where you play. Friends can use the same link for their own investigations. Replaying a solved box keeps its best grade and later unlocks. No account, purchases or server-side save required.
 

@@ -9,7 +9,7 @@ const {outputFiles}=await build({
 })
 const {caseSlip,caseSummary,resultView,boxes,beginCase,esc,makeDaily,connections,credits,validSources,reveal}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'))
 let checked=0,chains=0
-for(const file of [...boxes,...['01','02','03'].map(n=>makeDaily('2026-12-'+n))]){
+for(const file of [...boxes,...['13','14','15','16','17','18','19'].map(n=>makeDaily('2026-12-'+n))]){
   const p=beginCase()
   for(const [i,stage] of file.stages.entries()){
     const before=JSON.stringify(p)

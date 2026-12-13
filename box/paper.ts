@@ -41,6 +41,7 @@ export function stamp(x:number,y:number,text:string,angle=-6,w=120){
     line(`M0 0h${w}v35H0ZM4 4h${w-8}v27H4Z`,coral,1.4)+fit(7,24,w-14,text.toUpperCase(),19,coral,'code',true))
 }
 const bars=(x:number,y:number,n:number)=>group(`translate(${x} ${y})`,many(44,i=>rect(3*i,0,1+(i*i+n*i)%3,22)))
+const bicycle=group('translate(16 12)',line('M2 27a9 9 0 1 0 18 0 9 9 0 1 0-18 0M30 27a9 9 0 1 0 18 0 9 9 0 1 0-18 0M11 27l8-15 6 15H11L18 12h16L25 27M39 27L32 6h7M17 12l-2-5h-4m4 0h5',ivory,2.6))
 const transitIcon=(van:boolean)=>group('translate(21 14)',van?
   path('M0 5H32L45 17V29H0ZM5 10V18H19V10ZM23 10V18H38L30 10Z',ivory)+circle(11,30,6,ink)+circle(11,30,3,ivory)+circle(35,30,6,ink)+circle(35,30,3,ivory):
   path('M0 19L4 17 12 21 19 14 8 3 12 1 28 9 38 2Q45 0 42 7L32 16 40 32 37 36 25 24 17 30 19 39 16 42 10 30Z',ivory))
@@ -105,7 +106,7 @@ export function paper(file:CaseFile,d:Exhibit,side:Side,strokes:Stroke[]=[],thum
     const receipt=kind==='receipt'
     const x=offset+19,w=ratio-38,h=Math.min(44,198/rows.length)
     const color=ticket?'#164851':ink
-    face=(ticket?rect(0,0,360,63,color)+(d.image==='cargo'?group('translate(24 15)',path('M0 19H42L35 33H6ZM8 16V4H17V0H25V4H35V16Z',ivory)):d.image==='event'?group('translate(40 31)',many(6,i=>group(`rotate(${i*60})`,path('M0-3Q-13-22 0-23Q12-21 0-3Z',ivory)))):transitIcon(d.image==='van'))+
+    face=(ticket?rect(0,0,360,63,color)+(d.image==='bike'?bicycle:d.image==='cargo'?group('translate(24 15)',path('M0 19H42L35 33H6ZM8 16V4H17V0H25V4H35V16Z',ivory)):d.image==='event'?group('translate(40 31)',many(6,i=>group(`rotate(${i*60})`,path('M0-3Q-13-22 0-23Q12-21 0-3Z',ivory)))):transitIcon(d.image==='van'))+
       rect(0,415,360,65,'#e2b14e55')+many(34,j=>line(`M${j*11} 415h6`,ink,.9))+
       fit(72,41,270,d.source,24,ivory,'head',true)+
       fit(166,449,153,file.number,13,color,'code',true):
