@@ -36,3 +36,9 @@ Every milestone gets an updated record here, a browser check and a commit.
 - Checkpoint complete. No game files changed yet. Initial shell DNS lookup for GitHub unavailable. Recheck with network access before publishing. The local repo contains the expected main and gh-pages commits.
 - Known limits • No live credits meter or population of external testers is available. Keep all builds local and distinguish browser viewport simulation from physical hardware.
 - **Next • M1.** Build the desk and inspect both narrow and wide viewports with a small sample packet.
+
+### M1 • Desk engine complete
+- Entry is box/start.ts. The live game still serves the original build. Training data in box/packet.json exercises eight original items at Pier 6. The intended explanation uses #03 pickup at 18:12 and #04 closing at 18:00. #06 independently shows both closure and sign-out. Full validation follows in M2.
+- box/model.ts holds desk state, box/desk.ts navigation and wire layout, box/reader.ts independent gesture transforms, box/paper.ts and plates.ts scalable exhibits, textures.ts seeded wood, paper and cork. Boards reflow instead of storing absolute coordinates. Tap two cards in Red string mode to add or remove a link. Mobile comparison stacks two independently movable surfaces. Drawing coordinates are document-relative on each face.
+- Browser checked desktop, 390 × 844 and 320 × 640. Flipped and zoomed a photo, used lens, applied and undid a mark, pinned three records, connected two threads, compared a receipt, wrote notes and confirmed pins, notes and string on reload. Fixed receipt edge texture, preserving zoom on pin and fit button labeling. Physical two-finger behavior still needs real hardware. Tag is pushed. Git access confirmed.
+- **Next • M2.** Add a validated hunt, hint ledger, persistent evidence slots, sealed reveal and rating. Training proofs should be genuinely independent, without a single record giving the whole answer.

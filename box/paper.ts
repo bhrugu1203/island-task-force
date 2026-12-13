@@ -1,0 +1,107 @@
+import {likeness} from '../ink'
+import {type Exhibit, type Side, type Stroke, type CaseFile,num,esc} from './model'
+import {place,photo,plan,rect,txt,line,path,group,many,circle,ink,coral,ivory} from './plates'
+
+const fonts:Record<string,string>={head:'bold Georgia,serif',code:'bold "Courier New",monospace',plain:'Arial,sans-serif',hand:'italic Georgia,serif',news:'Georgia,serif'}
+let brush:CanvasRenderingContext2D|null
+function width(text:string,size:number,style:string){
+  brush??=document.createElement('canvas').getContext('2d')
+  if(!brush)return text.length*size*.58
+  const family=fonts[style]??fonts.plain
+  brush.font=family.replace(/^((?:bold |italic )?)/,'$1'+size+'px ')
+  return brush.measureText(text).width
+}
+function fit(x:number,y:number,w:number,text:string,size:number,c=ink,style='head',center=false){
+  size=Math.min(size,w*size/Math.max(1,width(text,size,style)))
+  return txt(x+(center?w/2:0),y,text,size,c,style,center?'middle':'start')
+}
+function wrap(text:string,w:number,size:number,style:string){
+  const lines:string[]=[]
+  for(const para of text.split('\n')){
+    let row=''
+    for(const word of para.split(' ')){
+      const extended=row?row+' '+word:word
+      if(row&&width(extended,size,style)>w){lines.push(row);row=word}
+      else row=extended
+    }
+    lines.push(row)
+  }
+  return lines
+}
+function block(x:number,y:number,w:number,h:number,text:string,size=19,style='plain',c=ink){
+  let rows=wrap(text,w,size,style)
+  while(rows.length*size*1.3>h&&size>11){size-=.5;rows=wrap(text,w,size,style)}
+  return rows.map((v,i)=>txt(x,y+size*(1+i*1.3),v,size,c,style)).join('')
+}
+function portrait(n:number,x:number,y:number,w:number){
+  return likeness(n).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*184/150}" `)
+}
+export function stamp(x:number,y:number,text:string,angle=-6,w=120){
+  return group(`translate(${x} ${y}) rotate(${angle})`,
+    line(`M0 0h${w}v35H0ZM4 4h${w-8}v27H4Z`,coral,1.4)+fit(7,24,w-14,text.toUpperCase(),19,coral,'code',true))
+}
+const bars=(x:number,y:number,n:number)=>group(`translate(${x} ${y})`,many(44,i=>rect(3*i,0,1+(i*i+n*i)%3,22)))
+const stock:Record<string,string>={interview:'#dfd1aa',press:'#e3ddc8',photo:'#ffffec',log:'#e5ecd8',letter:'#ffebbb',ticket:'#ffedc0',receipt:'#fffceb',medical:'#e8efea',map:'#f0e2bc',report:'#fff4d9'}
+export function markSvg(strokes:Stroke[]){
+  return strokes.filter(s=>s.length).map(s=>`<polyline points="${s.map(p=>p.x+','+p.y).join(' ')}"/>`).join('')
+}
+export function paper(file:CaseFile,d:Exhibit,side:Side,strokes:Stroke[]=[],thumb=false){
+  const id=num(d.id),src=d.source.toUpperCase(),kind=d.kind,back=side==='back'
+  const title=d.title,rows=d.rows??[]
+  const ratio=kind==='receipt'?286:360
+  const offset=(360-ratio)/2
+  const ticket=kind==='ticket'
+  const base=rect(offset,0,ratio,480,back?'#f4e9cb':stock[kind]||'#fff3d8')
+  const footer=line('M24 438H336',ink,1)+txt(24,458,file.number+'   /   '+id,13)+txt(336,458,file.date,13,ink,'code','end')
+  const heading=fit(24,40,311,src,15,coral,'code')+line('M24 53H336')+fit(24,94,312,title,33)
+  let face=''
+  if(back){
+    face=txt(22,37,'ARCHIVE   /   REVERSE',15,coral)+fit(22,84,316,title,30)+
+       many(10,i=>line('M22 '+(132+i*27)+'h316','#56675055',1))+
+       block(24,107,305,232,d.back,21,'hand','#233f59')+bars(24,391,d.id)+stamp(188,395,'FILED · '+id,-6,136)+footer
+  }else if(kind==='photo'){
+    face=rect(13,13,334,290)+place(photo(d),16,16,328,284)+
+      (d.caption?rect(23,268,Math.min(310,14+d.caption.length*10.3),24,'#172529dd')+fit(30,286,294,d.caption,17,ivory,'code'):'')+
+      fit(20,339,320,title,28,ink,'hand')+block(20,350,320,90,d.body,18,'plain')+fit(20,460,315,src+' / '+id,14,coral,'code')
+  }else if(kind==='interview'){
+    face=rect(0,0,360,55,ink)+txt(20,36,'STATEMENT',21,ivory)+txt(335,36,'F–'+id,20,ivory,'code','end')+
+      group('rotate(-3 92 150)',rect(28,78,121,146,'#59412944')+rect(24,73,121,146,'#fffbea')+portrait(d.portrait??3,29,78,111))+
+      fit(165,118,177,title,24)+fit(165,147,177,d.source,16,ink,'code')+line('M165 162H336',ink,1.3)+
+      fit(165,186,170,d.stamp||'ON RECORD',15,coral,'code')+line('M24 237H336')+
+      block(23,251,313,171,d.body,20,'news')+footer
+  }else if(kind==='press'){
+    face=fit(14,49,332,d.source,36,ink,'head',true)+line('M14 58H346M14 63H346')+
+      fit(15,103,330,title,29,ink,'head',true)+place(photo(d),16,116,328,133)+
+      fit(16,270,325,file.island.toUpperCase()+'  /  LOCAL NEWS',13,ink,'code')+
+      block(17,281,325,149,d.body,18,'news')+footer
+  }else if(kind==='map'||kind==='chart'){
+    face=heading+place(plan(d),19,107,322,237,'0 0 400 300','none')+block(23,353,313,80,d.body,17)+footer
+  }else if(kind==='letter'){
+    face=many(15,i=>line('M0 '+(44+28*i)+'h360','#53778655',1))+line('M29 0V480','#a7715b70',1)+
+      fit(45,37,280,d.source,18,coral,'code')+fit(45,94,283,title,27,ink,'hand')+
+      block(44,118,283,252,d.body,21,'hand','#294458')+fit(128,412,192,d.sign??'',25,'#294458','hand')+
+      txt(332,461,id,15,coral,'code','end')
+  }else if(rows.length){
+    const receipt=kind==='receipt'
+    const x=offset+19,w=ratio-38,h=Math.min(44,198/rows.length)
+    const color=ticket?'#164851':ink
+    face=(ticket?rect(0,0,360,63,color):'')+fit(x,43,w,d.source,25,ticket?ivory:ink,'head',true)+
+      line(`M${x} 61h${w}`,color)+fit(x,94,w,title,21,color,'code',true)+
+      rows.map(([a,b],j)=>{
+        const y=117+j*h
+        return (j%2||receipt?'':rect(x-6,y-3,w+12,h,color+'13'))+
+          fit(x,y+h*.65,w*.37,a,16,color,'code')+
+          fit(x+w*.39,y+h*.65,w*.61,b,18,color,receipt?'code':'plain')
+      }).join('')+line(`M${x} 318h${w}`,color,1)+block(x,326,w,81,d.body,17,receipt?'code':'plain')+
+      (d.sign?fit(x,449,w*.9,d.sign,23,'#294458','hand'):bars(x,426,d.id))+
+      txt(355-offset-15,456,id,15,coral,'code','end')
+  }else{
+    const badge=kind==='medical'?path('M293 14h12v10h10v12h-10v10h-12v-10h-10v-12h10Z',coral):''
+    face=heading+badge+line('M24 110H336',ink,.9)+block(24,125,311,226,d.body,19)+
+      (d.stamp?stamp(198,380,d.stamp,-6,132):'')+
+      (d.sign?fit(24,407,162,d.sign,21,'#294458','hand'):'')+footer
+  }
+  const wear=d.id%4===0&&kind!=='photo'?`<g opacity=".12">${many(6,j=>`<circle cx="${319+j%2}" cy="${335+j%3}" r="${62+j*.8}" stroke="#884725" stroke-width="${.8+j%2}" fill="none" stroke-dasharray="${67+j} 10 27 5"/>`)}</g>`:''
+  const label=back?d.back:[title,d.source,d.caption,...rows.flat(),d.body,d.sign].filter(Boolean).join(' • ')
+  return `<svg class="sheet" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" ${thumb?'aria-hidden="true"':'role="img" aria-label="'+esc(label)+'"'}>${base}${face}${wear}<g class="marks">${markSvg(strokes)}</g></svg>`
+}
