@@ -1,12 +1,40 @@
-# Case records, version 1
-cases.json contains a nonempty array. state.ts validates it at startup with Zod. Unknown keys fail. Each case requires a unique lowercase ASCII slug id (letters, digits or hyphens), unique positive integer episode, nonempty plain text title, location, brief and objective, integer start (minutes after midnight HST, 0–1439) and positive integer deadline (duration in minutes). Use the bundled Black Sand record as a template. Keep IDs stable across saves. Only bundle trusted text as it is rendered in HTML.
+# Writing a case box
 
-The first episode uses shore.json, an array of id, name, kind, x/y (1120×600), tool (0 lens, 1 UV, 2 print kit, 3 phone), agent (-1 any, otherwise team index), note and optional decoy. Provide an SVG prop keyed to each id in field.ts. Team and scene assets are bundled separately and currently rely on TypeScript inference.
+The fenced `case` sections of [REDESIGN.md](REDESIGN.md) are the master copy and contain solutions. Edit the manuscript first, run `npm run cases` and commit the regenerated JSON in `box/cases`. Both the build and tests check for drift.
 
-lab.json entries require a stable id, source (shore item id), method, duration in minutes, result and place (locations.json index or -1). Optional requires is a prior report id. Preserve source, job and location references when editing.
+## Manuscript rows
 
-records.json holds alibi strings, times in minutes, and simulated warrant types with allowed supporting fact IDs. Lab and notebook share stable clue IDs. coast.json is projected geometry from https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json feature 15003. Map labels and roads are schematic. All durations are game minutes.
+Each row uses a vertical bar between cells. An exhibit’s attribute list uses a tilde between properties. Keep punctuation inside a cell distinct from its delimiters.
 
-deductions.json and reasons.json share indices. Each question has an ordered three-fact chain, also accepted in reverse. First two reasons match successive edges, the others are distractors. pursuits.json routes use 350×260 chart coordinates with north up. Add supporting court order, evidence, and intake rules in casework.ts, lab.ts and interview.ts when extending the data.
+| First cell | Following cells in order |
+| --- | --- |
+| BOX | Lowercase identifier, title, island, incident date, incident number, accused portrait index |
+| CASE | Spoiler-free opening account, at most 65 words |
+| HUNT | Partner index 0–3, current question, short filing instruction |
+| RECAP | What happened, what to look for. At most 25 words together. Include only available facts |
+| PICK | Field name followed by the choices. Prefix exactly one correct option with an asterisk |
+| PROOF | Two or three cells, one per required fact. Within a cell, list alternate exhibit numbers separated by commas |
+| HINT | Nudge, useful document references, full solution and one accepted attachment set |
+| MISS | Missing support, unsupported conclusion. Do not reveal the answer |
+| OPEN | Verified finding. This becomes visible only after the player proves it |
+| 01 … 40 | Kind, short title, issuing source, front, reverse and optional attributes |
+| FINAL | Disposition of the case. Distinguish an arrest from a conviction |
+| NEXT | The next lead or invitation to play the Daily |
 
-Season archive in season.json holds title, place, hours, art, brief, open, people [name, role, statement], sites [place, three records], links [person index, zero-based flattened record index, question], actions, best (index), win, loss, tag and aside [person index, text]. Keep 5 people and 5 sites per entry. Episode 0 doubles as a supplement to the sandbox. Run node checks.mjs after edits.
+Repeat HUNT through OPEN and the exhibits for each of three envelopes. Include four to six interview portraits among 30–40 numbered files per main box. The first packet of Black Sand has only four exhibits. Keep existing identifiers and numbers stable for saved runs.
+
+## Paper
+
+Kinds include `photo`, `map`, `chart`, `press`, `interview`, `phone`, `ticket`, `receipt`, `medical`, `log`, `letter` and `report`. Supported properties are `image`, `alt`, `portrait`, `caption`, `sign`, `stamp`, `circle` and `rows`. Rows use a greater-than sign between columns and a slash surrounded by spaces between rows. A circled row index starts at zero.
+
+Each sheet uses a 360 × 480 coordinate system. Draw a new 400 × 300 plate in the location module and register it in `box/plates.ts`. Keep essential details readable on the front at phone size. Document backs add context. Include the meaning of visual evidence in a caption, table or description.
+
+## Fair proof
+
+- Each fact needs two independent sources. The player chooses one distinct exhibit per fact. Alternative PROOF rows define different valid routes.
+- Two or three files can be attached. A third corroborating record must contribute to a group. Duplicate or unrelated papers fail.
+- Use only records already available in the current packet or an earlier one. Keep alternative paths independent of optional tools.
+- Recaps and the objective can guide the search. Do not include numbers of required documents or a solution for the current hunt. Hints are separate.
+- The Daily generator in `box/daily.ts` rotates a single objective and ten documents by the date in Hawaiʻi. Keep date seeds stable when revising descriptive copy. The tests reconstruct answers from the actual evidence.
+
+After generation, use `npm test` and `npm run build`. Check a fresh browser profile, file turns, a wrong filing, a different valid proof, reloading a sealed envelope and the closing report. Review both portrait and landscape.

@@ -1,1 +1,17 @@
-{"name":"island-task-force","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},"dependencies":{"phaser":"^3.90.0","playwright-core":"^1.66.0","typescript":"^5.9.3","vite":"^6.4.6","zod":"^4.6.7"}}
+{
+  "name": "island-task-force",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "cases": "node scripts/compile.mjs",
+    "test": "node scripts/compile.mjs --check && node scripts/check-proof.mjs box/cases/black.json box/cases/winds.json box/cases/tide.json box/cases/lava.json && node scripts/check-art.mjs && node scripts/check-daily.mjs && node scripts/check-recaps.mjs",
+    "build": "node scripts/compile.mjs --check && tsc --noEmit && vite build --base ./ --assetsDir .",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  }
+}

@@ -1,8 +1,0 @@
-.hub .episode{padding-top:58px}
-.episode .tabs{display:flex;flex-wrap:wrap;gap:4px;margin:15px 0}
-.episode button:not(.close){width:100%;justify-content:center;height:auto;min-height:44px;padding:10px;font:13px monospace}
-.episode .tabs button{flex:1}
-.episode section{margin:10px 0;padding:14px;background:#ffffff09;border-left:2px solid coral;animation:none}
-.episode select{width:100%;padding:12px;background:#082c39;color:#fff;border:1px solid teal;margin:8px 0 18px}
-.episode small{letter-spacing:.04em}
-.episode h3{font-size:clamp(24px,4vw,52px)}

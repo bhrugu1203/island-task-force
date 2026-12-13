@@ -1,7 +1,0 @@
-.reference{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.reference p{font-size:15px}
-.coach{position:relative;z-index:4;flex:none;background:#052637f5;border-left:4px solid #ff9355;padding:10px 14px;color:#fff;font:15px/1.35 Arial;width:min(100%,740px);margin:0 auto 8px}
-.coach b{color:#ffb084;font:700 13px monospace;display:block}
-.coach>div{display:flex;gap:8px}
-.coach button{font:11px monospace;height:28px;padding:4px 9px;width:auto;margin:6px 0 0}
-@media(max-width:600px){.reference{display:block}}

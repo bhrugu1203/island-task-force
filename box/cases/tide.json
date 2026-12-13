@@ -1,0 +1,749 @@
+{
+  "id": "tide",
+  "name": "Red Tide",
+  "island": "Molokaʻi",
+  "date": "03 NOV 2019",
+  "number": "KK-19-1103",
+  "accused": 15,
+  "stages": [
+    {
+      "partner": 2,
+      "hunt": "Which boat left berth E2 under another name?",
+      "brief": "Show the declared name, hull mark and real vessel.",
+      "fields": [
+        {
+          "label": "Vessel that sailed",
+          "options": [
+            "Fair Return",
+            "Night Orchid",
+            "Blue Kettle",
+            "Reef Light"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Name on the log",
+          "options": [
+            "Blue Kettle",
+            "Reef Light",
+            "Night Orchid",
+            "Fair Return"
+          ],
+          "correct": 3
+        }
+      ],
+      "routes": [
+        [
+          [
+            1,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            10
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 1,
+          "kind": "log",
+          "title": "Return register",
+          "source": "Kaunakakai • wharf",
+          "body": "Community water pumps listed for return to Maui. The E2 entry was amended after close.",
+          "back": "The office sent a certified export. Times refer to release from the berth, not arrival at the channel marker.",
+          "rows": [
+            [
+              "17:15 • W1",
+              "Reef Light"
+            ],
+            [
+              "17:24 • E1",
+              "Blue Kettle"
+            ],
+            [
+              "17:50 • E2",
+              "Fair Return"
+            ],
+            [
+              "Cargo",
+              "Q52 • pumps"
+            ],
+            [
+              "Filed",
+              "18:07"
+            ]
+          ],
+          "sign": "Port office"
+        },
+        {
+          "id": 2,
+          "kind": "interview",
+          "title": "Asha Day",
+          "source": "Deckhand",
+          "body": "“One copy goes with the freight. We keep the red one under the scale. When the office called I thought I’d lost it.”",
+          "back": "Asha found her duplicate in a clear sleeve under the ice cart. The crew turned it over dry.",
+          "portrait": 18,
+          "stamp": "04 NOV • 07:15"
+        },
+        {
+          "id": 3,
+          "kind": "map",
+          "title": "Wharf layout",
+          "source": "Kaunakakai • sketch",
+          "body": "The outer camera sees E2. The waiting room across the lot sees the doors but faces glare off the water.",
+          "back": "No scheduled passenger service is shown. Berth letters refer to this fictional co-op wharf only.",
+          "image": "wharfMap"
+        },
+        {
+          "id": 4,
+          "kind": "photo",
+          "title": "Last line off",
+          "source": "Harbor club • east",
+          "body": "The final line drops from E2. The hull under the lifebuoy reads D82. The name is covered by canvas.",
+          "back": "Fishing club submitted the full clip. View matches the pier edge and the number painted on the mooring block.",
+          "image": "hull",
+          "caption": "17:50:11   E2"
+        },
+        {
+          "id": 5,
+          "kind": "press",
+          "title": "A familiar boat",
+          "source": "Harbor Ledger",
+          "body": "Fair Return at the east berth in a photograph printed this morning. The caption was corrected at noon. The picture was taken during Friday’s blessing.",
+          "back": "The old print predates this Sunday sailing. The paper used it because the new departure was after press time.",
+          "image": "oldBoat"
+        },
+        {
+          "id": 6,
+          "kind": "log",
+          "title": "Fleet register",
+          "source": "Island workboats",
+          "body": "White letters under the safety ring are permanent fleet marks. Master list in force throughout November.",
+          "back": "The club records paint colors separately. Two boats were repainted together in September.",
+          "rows": [
+            [
+              "D28",
+              "Fair Return"
+            ],
+            [
+              "D82",
+              "Night Orchid"
+            ],
+            [
+              "D48",
+              "Blue Kettle"
+            ],
+            [
+              "D84",
+              "Reef Light"
+            ]
+          ],
+          "sign": "Fleet manager"
+        },
+        {
+          "id": 7,
+          "kind": "ticket",
+          "title": "Port clearance",
+          "source": "Channel Freight",
+          "body": "Printed office declaration. Valid for one outbound movement. Reissued after the sailing.",
+          "back": "The receiver kept this carbon with the disputed repair invoice. It identifies only the declared boat.",
+          "rows": [
+            [
+              "Registered",
+              "Fair Return"
+            ],
+            [
+              "Sail time",
+              "17:50"
+            ],
+            [
+              "From",
+              "E2 • Kaunakakai"
+            ],
+            [
+              "Load",
+              "Q52"
+            ],
+            [
+              "Issued",
+              "18:09"
+            ]
+          ],
+          "image": "cargo"
+        },
+        {
+          "id": 8,
+          "kind": "interview",
+          "title": "Noel Reed",
+          "source": "Port liaison",
+          "body": "“I locked up at six. My kid had a concert. They must’ve called the watch desk for that edit.”",
+          "back": "The hall recorded a late arrival but no seat number. The singer’s family ticket covered four people.",
+          "portrait": 15,
+          "stamp": "04 NOV • 10:05"
+        },
+        {
+          "id": 9,
+          "kind": "letter",
+          "title": "Pilot’s book",
+          "source": "Harbor pilot",
+          "body": "I watched D82 leave E2 at ten to six. Wrote the number on my palm. The green tarp covered the name. One crate cage on deck.",
+          "back": "The pilot photographed the penciled note at 18:01. The two eights in the tide line are written the same way.",
+          "sign": "J. Kanoa"
+        },
+        {
+          "id": 10,
+          "kind": "receipt",
+          "title": "Hull service",
+          "source": "Sounding Yard",
+          "body": "Current fleet mark photographed and verified against owner’s copy. No renumbering.",
+          "back": "The shipyard uses its own maintenance records. The new ring and canvas were fitted together.",
+          "rows": [
+            [
+              "Order",
+              "574"
+            ],
+            [
+              "Boat",
+              "Night Orchid"
+            ],
+            [
+              "Mark",
+              "D82"
+            ],
+            [
+              "Work",
+              "Ring • canvas"
+            ],
+            [
+              "Closed",
+              "02 NOV"
+            ]
+          ],
+          "sign": "Yard lead"
+        }
+      ],
+      "recap": "A pump shipment left Kaunakakai Wharf. Someone changed the boat name in the register.",
+      "seek": "A hull mark and its registered name.",
+      "hints": [
+        "Boats change paint faster than the fleet changes numbers.",
+        "Compare E2 in 01 and 04. Check the roster in 06.",
+        "Night Orchid sailed as Fair Return. Attach 01, 04 and 06."
+      ],
+      "misses": [
+        "Show me both names and the mark on the hull.",
+        "Watch the order of the digits on that hull."
+      ],
+      "reveal": "D82 is Night Orchid. Someone entered Fair Return against the same departure."
+    },
+    {
+      "partner": 1,
+      "hunt": "How many pumps vanished before Q52 sailed?",
+      "brief": "Show the original count, sailing weight and packing rule.",
+      "fields": [
+        {
+          "label": "Missing from Q52",
+          "options": [
+            "Two",
+            "Five",
+            "Three",
+            "Eight"
+          ],
+          "correct": 2
+        }
+      ],
+      "routes": [
+        [
+          [
+            11,
+            19
+          ],
+          [
+            13,
+            18
+          ],
+          [
+            15,
+            21
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 11,
+          "kind": "log",
+          "title": "Intake count",
+          "source": "Relief depot",
+          "body": "Volunteers inspected every carton before storage. Identical water pumps. No loose hardware in this cage.",
+          "back": "The serial list was sent to the trust. Ink smudges on the second page do not affect the count.",
+          "rows": [
+            [
+              "Lot",
+              "Q52"
+            ],
+            [
+              "01 NOV",
+              "Received"
+            ],
+            [
+              "Serials",
+              "301–308"
+            ],
+            [
+              "Count",
+              "8 packed units"
+            ],
+            [
+              "Container",
+              "Steel cage"
+            ]
+          ],
+          "sign": "J. Moa"
+        },
+        {
+          "id": 12,
+          "kind": "interview",
+          "title": "Tom Lau",
+          "source": "Fish buyer",
+          "body": "“Sure, that red ink’s mine. I sign for ice every afternoon. It bleeds right through my apron.”",
+          "back": "Tom worried the cooperative would discover his second job. He delivers meals to two private boats.",
+          "portrait": 17,
+          "stamp": "04 NOV • 09:05"
+        },
+        {
+          "id": 13,
+          "kind": "receipt",
+          "title": "Dock scale",
+          "source": "Pier Scale 02",
+          "body": "Cargo unchanged between scale and deck. Pump cartons only, including steel cage in gross.",
+          "back": "Seal witness initials AD. Scale check against the reference mass passed before and after the shift.",
+          "rows": [
+            [
+              "Lot",
+              "Q52"
+            ],
+            [
+              "Time",
+              "17:43"
+            ],
+            [
+              "Gross",
+              "560 kg"
+            ],
+            [
+              "Contents",
+              "Pumps"
+            ],
+            [
+              "Zero",
+              "Verified"
+            ]
+          ]
+        },
+        {
+          "id": 14,
+          "kind": "receipt",
+          "title": "Other load",
+          "source": "Pier Scale 01",
+          "body": "Small hand tools on a wooden pallet. The torn corner stops just short of the lot number.",
+          "back": "The ticket was clipped to the pump file because both lots came from relief stores.",
+          "rows": [
+            [
+              "Lot",
+              "Q25"
+            ],
+            [
+              "Time",
+              "16:31"
+            ],
+            [
+              "Gross",
+              "860 kg"
+            ],
+            [
+              "Load",
+              "Tools"
+            ],
+            [
+              "Boat",
+              "Blue Kettle"
+            ]
+          ]
+        },
+        {
+          "id": 15,
+          "kind": "report",
+          "title": "Packing rule",
+          "source": "Supply engineer",
+          "body": "One packed pump weighs 100 kg including its fittings. A Q52 steel cage alone weighs 60 kg. The dock printer records both together. No other goods may share this cage.",
+          "back": "The engineer used the maker’s packed weight and an independent empty-cage measurement. Bench scale readings varied by less than a kilogram.",
+          "stamp": "CHECKED",
+          "sign": "H. Arai"
+        },
+        {
+          "id": 16,
+          "kind": "photo",
+          "title": "Ice receipt",
+          "source": "Buyer counter",
+          "body": "Tom’s red signature crosses an ice order at 17:42. The number starts with I, for ice. No pump lot listed.",
+          "back": "The pad lives beside the ice hopper, open to every licensed buyer. Red ink alone identifies no writer.",
+          "image": "iceSlip",
+          "caption": "17:42   ICE WINDOW"
+        },
+        {
+          "id": 17,
+          "kind": "chart",
+          "title": "Channel level",
+          "source": "East gauge • observed",
+          "body": "The channel stayed open throughout the loading window. An early note blaming a tide delay has no matching closure.",
+          "back": "The observer logged free passage at both markers. This sketch is local to the case.",
+          "image": "channel"
+        },
+        {
+          "id": 18,
+          "kind": "photo",
+          "title": "Crane scale",
+          "source": "Deck supervisor",
+          "body": "The crane display settles at 560 kg. Sling zeroed. Q52 goes straight aboard with only a steel cage and packed pumps.",
+          "back": "The crane has a separate load display from the pier scale. The supervisor watched the cage cross the rail.",
+          "image": "crane",
+          "caption": "17:46   CRANE B"
+        },
+        {
+          "id": 19,
+          "kind": "letter",
+          "title": "Volunteer tally",
+          "source": "Warehouse check",
+          "body": "I counted each Q52 pump on the way in. Two rows of four. We wrapped the cartons in place and held them for the Maui repair run.",
+          "back": "The volunteer recorded the count before hearing of any discrepancy. Empty packaging was removed at intake.",
+          "sign": "Nan Yap"
+        },
+        {
+          "id": 20,
+          "kind": "interview",
+          "title": "Pia Chan",
+          "source": "Booking agent",
+          "body": "“I thought Noel crossed to the counters before six. But I was inside. From there everybody’s just a shape.”",
+          "back": "Pia picked out a yellow jacket. The wharf had issued the same color to its entire maintenance crew.",
+          "portrait": 20,
+          "stamp": "05 NOV • 11:55"
+        },
+        {
+          "id": 21,
+          "kind": "log",
+          "title": "Packing invoice",
+          "source": "Ocean Supply",
+          "body": "Verified against the shipping labels. The tare line is the weight of the empty cage.",
+          "back": "Attached to the supplier’s accounts, separate from the port dispatch folder. All weights include reusable packing.",
+          "rows": [
+            [
+              "Lot",
+              "Q52"
+            ],
+            [
+              "Pump boxed",
+              "100 kg each"
+            ],
+            [
+              "Cage tare",
+              "60 kg"
+            ],
+            [
+              "Loose goods",
+              "None"
+            ]
+          ],
+          "sign": "Factory audit"
+        },
+        {
+          "id": 22,
+          "kind": "ticket",
+          "title": "Training card",
+          "source": "Channel Freight",
+          "body": "Keep the red carbon on the wharf. The white sheet travels with the goods.",
+          "back": "Issued after two duplicate receipts were sent to the same receiver in error.",
+          "rows": [
+            [
+              "Copy 1",
+              "White • ship"
+            ],
+            [
+              "Copy 2",
+              "Red • wharf"
+            ],
+            [
+              "Copy 3",
+              "Office"
+            ],
+            [
+              "Supervisor",
+              "Duty lead"
+            ]
+          ],
+          "image": "cargo"
+        }
+      ],
+      "recap": "Night Orchid sailed under a false name. The load on order Q52 looks light.",
+      "seek": "How many pumps went in and how many sailed.",
+      "hints": [
+        "The scale weighed more than the pumps.",
+        "Start at 11. Subtract the cage in 15 from the reading in 13.",
+        "Three missing. Five packed pumps plus cage weigh 560 kg. Attach 11, 13, 15."
+      ],
+      "misses": [
+        "Bring the count, the scale and the packing weights.",
+        "Take the empty cage off the scale first."
+      ],
+      "reveal": "Eight went into storage. Only five sailed. The missing three turned up on a private release."
+    },
+    {
+      "partner": 0,
+      "hunt": "Who changed the boat name, and where did the pumps go?",
+      "brief": "Prove the change, the writer and the destination.",
+      "fields": [
+        {
+          "label": "Writer",
+          "options": [
+            "Pia Chan",
+            "Noel Reed",
+            "Tom Lau",
+            "Asha Day"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Destination",
+          "options": [
+            "Cold shed",
+            "Repair yard",
+            "Old ice plant",
+            "West store"
+          ],
+          "correct": 2
+        }
+      ],
+      "routes": [
+        [
+          [
+            23,
+            30
+          ],
+          [
+            26,
+            31
+          ],
+          [
+            25,
+            33
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 23,
+          "kind": "log",
+          "title": "Amendment W9",
+          "source": "Port office • duplicate",
+          "body": "Boat correction filed on the same counterfoil as the private release of three Q52 pumps.",
+          "back": "The release and amended movement have matching ragged edges. The cashier retained both halves.",
+          "rows": [
+            [
+              "Form",
+              "W9 • 18:07"
+            ],
+            [
+              "Remove",
+              "Night Orchid"
+            ],
+            [
+              "Enter",
+              "Fair Return"
+            ],
+            [
+              "Serials",
+              "306–308"
+            ],
+            [
+              "Deliver",
+              "2C"
+            ]
+          ]
+        },
+        {
+          "id": 24,
+          "kind": "interview",
+          "title": "Miki Stone",
+          "source": "Watch lead",
+          "body": "“The phone rang once. Nobody asked me to fix a boat name. We were out looking for a loose dog.”",
+          "back": "The kennel volunteer later returned a borrowed leash to the watch office. A call was logged, lasting four seconds.",
+          "portrait": 22,
+          "stamp": "05 NOV • 12:10"
+        },
+        {
+          "id": 25,
+          "kind": "map",
+          "title": "Delivery grid",
+          "source": "Depot zoning copy",
+          "body": "Route keys refer to buildings. Swapping the order changes the destination. Use the two-character label on the release.",
+          "back": "A map was rolled inside each delivery van in October. Both divisions shared the same depot.",
+          "image": "depotMap",
+          "alt": "2C old ice plant. C2 cold shed. 3C west store. C3 repair yard."
+        },
+        {
+          "id": 26,
+          "kind": "photo",
+          "title": "Cashier camera",
+          "source": "Inside counter • video",
+          "body": "Noel Reed fills in both panels and signs. W9 is the next sheet he hands to the cashier. The original stays on the spike.",
+          "back": "The office clock was five minutes slow. The image shows the writer continuously until he leaves the window.",
+          "image": "counterfoil",
+          "caption": "18:02   COUNTER"
+        },
+        {
+          "id": 27,
+          "kind": "letter",
+          "title": "Concert stub",
+          "source": "Hall volunteer",
+          "body": "Mr. Reed came in halfway through the first song. His boy saw him from the stage. They both waved.",
+          "back": "The performance started at 18:25. Staff did not track the family’s arrival by the minute. The hall was a short walk from the port.",
+          "sign": "M. Hart"
+        },
+        {
+          "id": 28,
+          "kind": "receipt",
+          "title": "Cold shed",
+          "source": "Bay refrigeration",
+          "body": "Delivery was for ice. No machinery or pumps. C2 is on the west service road.",
+          "back": "A carbon went to Tom’s ice desk. The driver returned for a missing bucket the following morning.",
+          "rows": [
+            [
+              "Depot",
+              "C2"
+            ],
+            [
+              "Item",
+              "Ice"
+            ],
+            [
+              "Buyer",
+              "T. Lau"
+            ],
+            [
+              "Ticket",
+              "I-211"
+            ],
+            [
+              "Price",
+              "$18.00"
+            ]
+          ]
+        },
+        {
+          "id": 29,
+          "kind": "photo",
+          "title": "Crate stencil",
+          "source": "Recovery team",
+          "body": "Three boxes numbered 306 through 308. A second stencil underneath reads M-4. Recovered seal intact.",
+          "back": "Meridian’s regional grant paid for the pumps. The serials were checked at the property desk.",
+          "image": "crates",
+          "caption": "04 NOV   INTAKE"
+        },
+        {
+          "id": 30,
+          "kind": "letter",
+          "title": "Runner’s receipt",
+          "source": "Delivery captain",
+          "body": "I carried W9. They changed Night Orchid to Fair Return, then released Q52 pumps 306, 307 and 308 to 2C on the same slip. I never saw who wrote it.",
+          "back": "His delivery note was dated at the wharf and filed inland. He retained the signed stub for mileage.",
+          "sign": "Eli Hoon"
+        },
+        {
+          "id": 31,
+          "kind": "interview",
+          "title": "Cal Doi",
+          "source": "Cashier",
+          "body": "“I gave Noel Reed the W9 sheet. Watched him write both changes. He used the back of my ruler to tear it off.”",
+          "back": "Cal has known Noel since the old market opened. Their desks were two meters apart. Interview obtained before showing any images.",
+          "portrait": 19,
+          "stamp": "05 NOV • 09:35"
+        },
+        {
+          "id": 32,
+          "kind": "log",
+          "title": "Hold receipt",
+          "source": "Property room • task force",
+          "body": "Pumps held pending return to the cooperative. The funding packet went to a Meridian archive in Hilo.",
+          "back": "A packet marked M-4 contains a March resignation and two conflicting instructions for payments.",
+          "rows": [
+            [
+              "Count",
+              "Three"
+            ],
+            [
+              "Lot",
+              "Q52"
+            ],
+            [
+              "Tag",
+              "306–308"
+            ],
+            [
+              "Funding",
+              "M-4"
+            ],
+            [
+              "Archive",
+              "Hilo"
+            ]
+          ]
+        },
+        {
+          "id": 33,
+          "kind": "ticket",
+          "title": "Route card",
+          "source": "Coastal Delivery",
+          "body": "Depot key issued with vehicles on the November run. For inland deliveries only.",
+          "back": "The original paint on the old ice plant reads 2C above both shutters. It no longer produces ice.",
+          "rows": [
+            [
+              "2C",
+              "Old ice plant"
+            ],
+            [
+              "3C",
+              "West store"
+            ],
+            [
+              "C2",
+              "Cold shed"
+            ],
+            [
+              "C3",
+              "Repair yard"
+            ]
+          ],
+          "image": "van"
+        }
+      ],
+      "recap": "Three pumps disappeared before sailing. A private sale turns up in the amended paperwork.",
+      "seek": "Who made the change and the delivery site.",
+      "hints": [
+        "Follow the carbon number and the destination code separately.",
+        "Use 23 for the change, 26 for the writer and 25 for delivery.",
+        "Noel Reed, old ice plant. Attach 23, 26 and 25."
+      ],
+      "misses": [
+        "I need a named writer and a place linked to that change.",
+        "Check the counterfoil and the order of the letters."
+      ],
+      "reveal": "Noel Reed changed the name and sent three pumps to the old ice plant on release W9."
+    }
+  ],
+  "background": "A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.",
+  "finale": "Noel Reed was arrested. The five pumps aboard were accounted for. The other three were recovered before resale.",
+  "teaser": "A Hilo archivist calls about M-4. One copy of the accounts is already on the move."
+}

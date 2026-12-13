@@ -1,11 +1,30 @@
-# Island Task Force / art direction
-Use a location reporter’s field sketchbook as the visual reference. New art stays in Canvas or SVG, with silhouettes readable without color. Anchor ink #202c2d, newsprint #eee6cf, oxidized red #983d29 and uniform green #325854. Flat local color, no airbrushing. Reserve brighter red for decisions and evidence thread. Judge legibility on a narrow screen first.
+# Island Task Force • Ink and paper
 
-People have individual proportions, profiles, expressions and work clothing. Draw features from observation, never infer ancestry from a face. Keep directional shadows and uneven contours. Record changes of expression with eyes and posture. Use imperfect signage, worn paint, uneven curbs and the objects people leave at work. Weather alters visibility. Time determines sky and window light. Locations are illustrative, never survey plans.
+Draw the cold case unit through the eyes of a local field illustrator. Art belongs to this fictional world. Keep the setting specific, the leads legible and the people individual.
 
-Use serif headlines, restrained sans-serif controls and monospaced evidence tags. Paper edges and tab position distinguish sections. Always retain the objective, next action, current page, back path and explain the source of a lock. Show uncertainty and distinguish a witness claim from an established finding. Limit animation to short transitions and significant findings.
+## Materials and type
 
-## Motion and mobile
-Draw film plates separately from the interactive scenes. Cut between opaque panels. Use a static halftone screen and move the camera, rain, subject and surf independently. Keep eyes, hands and clues near the central 60% for portrait crops. Every opening uses eight cuts, including four team cards and one title hit. Endings and travel use four. Keep Skip outside the framing. A short speech balloon or corner slug can give context without repeating the image.
+Use dark blue-green ink, warm newsprint, oxidized red, uniform green and a small amount of ocher. Flat fills, hatched shadows and irregular contours carry the scene. Reserve vivid thread red for connections and stamped decisions. A worn edge, a paper clip or a coffee ring can distinguish records. Keep wear off the clue. Use a soft contact shadow so papers sit on the wood.
 
-Use one warm primary action or a pulsing target. Equal-weight choices stay neutral so color cannot give away the answer. Keep the main investigation near 25 words or fewer, including labels. Reserve long text for opened exhibits and reports.
+Use a serif headline, a sans-serif action label and monospaced times, incident numbers and evidence tags. A handwritten margin note can add a second voice. Draw in local SVG and Canvas. Reuse the seeded paper, wood and cork textures. Design for a small phone first, with clear contrast and shapes that remain distinct without color.
+
+## People and places
+
+Keep each person recognizable across statements, background photographs and the final panels. Vary jaw, expression, nose, age, natural hair, eyewear, movement and work clothing. Give people ordinary motives and individual voices. Never infer ancestry or guilt from someone’s appearance.
+
+Use the details of a working island community. Show the service court, dispatch window, hand-painted berth numbers, weathered railings and the things people leave at a job. Use light and weather appropriate to the record’s stated time. Maps and charts are clues within the fiction.
+
+## The desk
+
+- Open directly onto evidence. In one sentence, keep the current question above it.
+- A typed slip summarizes what happened and highlights what to look for. Keep the two lines of copy to 25 words together. A longer recap can show the incident and confirmed findings at any time.
+- The only required actions are looking, picking an answer and attaching proof. Never gate a solve behind an optional tool, tutorial or clock.
+- Use one warm primary action and at most three visible action controls on a phone. Secondary tools fit in one small menu. Use paper labels for choices and checkboxes for evidence. Aim for a 44-pixel tap area or larger.
+- Preserve a stable back path and a reason on every locked spine. State what a witness claims separately from what the player has established. Match the official time to the clock actually shown.
+- Keep a clear margin for zoom and a visible clue when a sheet can scroll. Show the evidence number on the desk, the picked-up paper and the final report.
+
+## Motion and sound
+
+Keep the illustrated cover, a shelf of four physical spines and an immediate opening. Use a short scatter of papers, a stamped finding and a torn envelope. The final arrest has four separately illustrated shots, full opaque backgrounds, a corner location and time, at most one short line per panel and a persistent Skip button. Keep faces and clues central enough for the portrait crop. Animate the camera, subject, rain and reflections independently. Respect reduced motion.
+
+Use original synthesized paper, tack, thread, seal, weather and reveal sounds. Every cue has a visible counterpart. Keep mute available and save the preference.

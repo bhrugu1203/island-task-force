@@ -1,0 +1,760 @@
+{
+  "id": "black",
+  "name": "Black Sand",
+  "island": "Oʻahu",
+  "date": "18 APR 2019",
+  "number": "NS-19-0418",
+  "accused": 5,
+  "stages": [
+    {
+      "partner": 1,
+      "hunt": "Why couldn’t Adrian have drowned on the steps?",
+      "brief": "Pick what the times prove.",
+      "fields": [
+        {
+          "label": "The contradiction",
+          "options": [
+            "The tide had already gone out",
+            "He died before the water reached him",
+            "He left the steps alive"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 1,
+          "kind": "log",
+          "title": "Medic’s log",
+          "source": "North Shore • Unit 6",
+          "body": "Adrian Bell stayed on the lower steps throughout. The first report called it a drowning.",
+          "back": "The ambulance carbon stayed in the run folder. Unit time agreed with dispatch.",
+          "rows": [
+            [
+              "06:36",
+              "Reached steps"
+            ],
+            [
+              "06:37",
+              "Care continues"
+            ],
+            [
+              "06:58",
+              "Death confirmed"
+            ],
+            [
+              "07:04",
+              "Moved off steps"
+            ]
+          ],
+          "sign": "R. Solis, medic",
+          "circle": 2
+        },
+        {
+          "id": 2,
+          "kind": "chart",
+          "title": "Tide chart",
+          "source": "Reef steps • wet sensor",
+          "body": "First seawater on the bottom step at 07:12. Sensor dry since midnight.",
+          "back": "Recorded contact includes spray and wave wash. Station R was checked at 04:00 and 08:00.",
+          "image": "reefTide"
+        },
+        {
+          "id": 3,
+          "kind": "medical",
+          "title": "Death notice",
+          "source": "Medical examiner • intake",
+          "body": "Adrian Bell, 38. Death pronounced at 06:58 on the reef steps. Two rescuers remained with him until removal at 07:04. Cause pending review.",
+          "back": "Intake call from Dr. V. Shin recorded at 07:01. Compare the separate medic’s copy.",
+          "sign": "Dr. June Reyes",
+          "stamp": "PENDING"
+        },
+        {
+          "id": 4,
+          "kind": "photo",
+          "title": "Shore camera",
+          "source": "Coast survey • camera 2",
+          "body": "Continuous shore footage from 04:00. The steps stay dry until the first wave reaches them at 07:12.",
+          "back": "The rail hides the upper landing. This camera was trained on the bottom tread. Clock synchronized to the weather station.",
+          "image": "steps",
+          "caption": "07:11:58   CAM 02"
+        }
+      ],
+      "recap": "Adrian Bell died on the reef steps. The first report called it an accidental drowning.",
+      "seek": "Time of death and first wave.",
+      "hints": [
+        "Which came first, the water or the call?",
+        "Read the times on the medic’s log and the tide chart.",
+        "He died before water arrived. Attach 01 and 02."
+      ],
+      "misses": [
+        "I need both times. Check the records again.",
+        "Put those two events in order."
+      ],
+      "reveal": "Adrian was dead by 06:58. Water first touched the steps at 07:12."
+    },
+    {
+      "partner": 2,
+      "hunt": "Who changed Adrian’s shuttle stop, and why?",
+      "brief": "Prove the edit, the operator’s name and the reason.",
+      "fields": [
+        {
+          "label": "Dispatcher",
+          "options": [
+            "Nora Pike",
+            "Lena Cruz",
+            "Iris Shaw",
+            "Ben Park"
+          ],
+          "correct": 2
+        },
+        {
+          "label": "Reason",
+          "options": [
+            "A $45 guest refund",
+            "A $450 private fee",
+            "A road closure",
+            "A room change"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            5,
+            18
+          ],
+          [
+            11,
+            14,
+            17
+          ],
+          [
+            16,
+            19,
+            20
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 5,
+          "kind": "ticket",
+          "title": "Shuttle edit",
+          "source": "Daybreak Shuttle",
+          "body": "Change 6J cleared. The van driver acknowledged the revision.",
+          "back": "Yellow carbon recovered inside Adrian’s phone case. Fare unchanged. The green passenger copy went to the driver.",
+          "rows": [
+            [
+              "Passenger",
+              "Adrian Bell"
+            ],
+            [
+              "Ticket",
+              "31 • 05:08"
+            ],
+            [
+              "Was",
+              "Haleʻiwa town"
+            ],
+            [
+              "Now",
+              "Reef Gate"
+            ],
+            [
+              "Desk",
+              "S4"
+            ]
+          ],
+          "image": "van"
+        },
+        {
+          "id": 6,
+          "kind": "interview",
+          "title": "Iris Shaw",
+          "source": "Dispatch clerk",
+          "body": "“I punched out at four thirty. Thirty was my last ticket. Ask the relief. I waited outside for my ride.”",
+          "back": "Iris kept rubbing her wrist where the time badge normally hangs. She asked when payroll would see the notes.",
+          "portrait": 4,
+          "stamp": "18 APR • 14:20"
+        },
+        {
+          "id": 7,
+          "kind": "receipt",
+          "title": "Original ride",
+          "source": "Beach House Desk",
+          "body": "Passenger asked for the first town run. No private pickup.",
+          "back": "Booked the night before. The folded corner fits the wallet found with Adrian.",
+          "rows": [
+            [
+              "17 APR",
+              "19:43"
+            ],
+            [
+              "Name",
+              "A. Bell"
+            ],
+            [
+              "Ticket",
+              "31"
+            ],
+            [
+              "Stop",
+              "Haleʻiwa"
+            ],
+            [
+              "Paid",
+              "$29.00"
+            ]
+          ],
+          "sign": "L. Cruz"
+        },
+        {
+          "id": 8,
+          "kind": "receipt",
+          "title": "Service call",
+          "source": "Makai Cooling",
+          "body": "Compressor seized. Guest moved pending repairs.",
+          "back": "The mechanic left a clean filter beside the ice machine. A linen receipt later turned up on the same spike.",
+          "rows": [
+            [
+              "Room",
+              "511"
+            ],
+            [
+              "Arrived",
+              "04:32"
+            ],
+            [
+              "Noise",
+              "Confirmed"
+            ],
+            [
+              "Closed",
+              "04:49"
+            ],
+            [
+              "Guest",
+              "Moved • 204"
+            ]
+          ],
+          "sign": "L. Cruz"
+        },
+        {
+          "id": 9,
+          "kind": "interview",
+          "title": "Nora Pike",
+          "source": "Notary",
+          "body": "“Adrian called about the lot. He said, ‘You sold my aunt the ocean.’ I stamped that deed. I never booked his ride.”",
+          "back": "Nora admits accepting a copied survey. The ink on her stamp is soluble. The shuttle edits are thermal prints.",
+          "portrait": 8,
+          "stamp": "19 APR • 09:10"
+        },
+        {
+          "id": 10,
+          "kind": "map",
+          "title": "Reef Gate",
+          "source": "Field sketch • Koa Nakoa",
+          "body": "The stand overlooks the gate. A concrete wall hides the steps. Town is 2 km west.",
+          "back": "The van’s turn took two minutes. The public footpath stayed open through sunrise. Distances on the inset are approximate.",
+          "image": "reefMap"
+        },
+        {
+          "id": 11,
+          "kind": "photo",
+          "title": "Counter still",
+          "source": "Hotel lobby • camera 4",
+          "body": "The counter mirror catches a staff badge. IRIS SHAW, S4. She is inside the dispatch booth.",
+          "back": "Clock matched against the lobby wall display within three seconds. Ticket details are below the frame.",
+          "image": "counter",
+          "caption": "05:08:14   WEST DESK"
+        },
+        {
+          "id": 12,
+          "kind": "receipt",
+          "title": "Camera sale",
+          "source": "Boardwalk Photo",
+          "body": "Includes used strap marked PARK. The buyer declined a new one.",
+          "back": "Duplicate supplied by the buyer’s family. A parking stub and two little shells were in the same envelope.",
+          "rows": [
+            [
+              "17 APR",
+              "16:12"
+            ],
+            [
+              "Buyer",
+              "A. Bell"
+            ],
+            [
+              "Camera",
+              "B9 • sealed"
+            ],
+            [
+              "Paid",
+              "$86 cash"
+            ]
+          ],
+          "sign": "Ben Park"
+        },
+        {
+          "id": 13,
+          "kind": "interview",
+          "title": "Lena Cruz",
+          "source": "Hotel clerk",
+          "body": "“Yes, I moved him. Room 511 sounded like a lawn mower. I carried his bags to 204 myself.”",
+          "back": "She first said nothing changed. A guest had complained that she used a reserved suite without asking.",
+          "portrait": 6,
+          "stamp": "18 APR • 12:45"
+        },
+        {
+          "id": 14,
+          "kind": "log",
+          "title": "Staff roster",
+          "source": "Daybreak Shuttle",
+          "body": "No station ran empty. First shift stayed until relief actually signed in.",
+          "back": "Counterclockwise from the entrance. Dispatch sits opposite luggage. Signed off by the duty supervisor.",
+          "rows": [
+            [
+              "04:00",
+              "S4 • Iris Shaw"
+            ],
+            [
+              "04:30",
+              "Relief due"
+            ],
+            [
+              "04:31",
+              "Bus delay"
+            ],
+            [
+              "05:18",
+              "S4 • Luis Ito"
+            ],
+            [
+              "05:24",
+              "S2 • Lena Cruz"
+            ]
+          ],
+          "sign": "F. Diniz"
+        },
+        {
+          "id": 15,
+          "kind": "interview",
+          "title": "Ben Park",
+          "source": "Photographer",
+          "body": "“That strap’s got my name on it. I sold him the camera yesterday. Cash. I didn’t want my partner seeing the sale.”",
+          "back": "Ben’s business partner confirms that they split print revenue. Equipment sales were a sore point.",
+          "portrait": 7,
+          "stamp": "18 APR • 15:00"
+        },
+        {
+          "id": 16,
+          "kind": "log",
+          "title": "Transfer stub",
+          "source": "Island Mutual • return",
+          "body": "Private credits paid. Desk fees go to the dispatcher who made the change.",
+          "back": "Account holder supplied this certified extract. Original amount and destination matched the bank return.",
+          "rows": [
+            [
+              "Batch",
+              "Meridian M-4"
+            ],
+            [
+              "J6",
+              "Guest refund $45"
+            ],
+            [
+              "6J",
+              "Desk fee $450"
+            ],
+            [
+              "6K",
+              "Toll $4.50"
+            ],
+            [
+              "Settled",
+              "18 APR • 05:21"
+            ]
+          ]
+        },
+        {
+          "id": 17,
+          "kind": "letter",
+          "title": "Late relief",
+          "source": "Shift exception • Luis Ito",
+          "body": "My bus broke down. Iris Shaw kept the S4 desk until I got there at 05:18. She was mad because she’d already clocked out.",
+          "back": "The city route notice and his arrival swipe agree within two minutes. He requested his pay be adjusted.",
+          "sign": "Luis Ito"
+        },
+        {
+          "id": 18,
+          "kind": "log",
+          "title": "Driver’s copy",
+          "source": "Van 3 • radio book",
+          "body": "Desk S4 confirmed revision 6J. I took Bell past town to the gate.",
+          "back": "The driver kept his own log in pencil because the dashboard printer ran out of paper.",
+          "rows": [
+            [
+              "05:09",
+              "31 • Bell"
+            ],
+            [
+              "S4",
+              "Town → Gate"
+            ],
+            [
+              "05:14",
+              "Left Waikīkī"
+            ],
+            [
+              "06:20",
+              "Town drop"
+            ],
+            [
+              "06:26",
+              "Reef Gate"
+            ]
+          ],
+          "sign": "R. Loke"
+        },
+        {
+          "id": 19,
+          "kind": "receipt",
+          "title": "Bonus voucher",
+          "source": "Meridian Desk",
+          "body": "Paid in full to the dispatcher for the stop change. Off payroll.",
+          "back": "Payer’s file held at the Hilo office. Receipt book numbered in green wax pencil. No passenger signature required.",
+          "rows": [
+            [
+              "Batch",
+              "M-4"
+            ],
+            [
+              "Job",
+              "6J • reroute"
+            ],
+            [
+              "Recipient",
+              "Desk operator"
+            ],
+            [
+              "Credit",
+              "$450.00"
+            ],
+            [
+              "Date",
+              "18 APR"
+            ]
+          ],
+          "sign": "Accounts"
+        },
+        {
+          "id": 20,
+          "kind": "letter",
+          "title": "Cashbook note",
+          "source": "Meridian • bookkeeper",
+          "body": "J6 was a guest refund. For 6J I paid the dispatcher four hundred fifty dollars to move a stop. The boss called it a bonus. I never got the passenger list.",
+          "back": "Voluntary account from the payer, taken apart from the evidence on the hotel and bank systems.",
+          "sign": "Joell Tan"
+        }
+      ],
+      "recap": "Adrian died before the water arrived. His shuttle took him to Reef Gate instead of town.",
+      "seek": "Shift times and matching change numbers.",
+      "hints": [
+        "A desk and a change number tell different stories.",
+        "Find the desk in 14 and the change reference in 16.",
+        "Iris Shaw took a $450 fee. Attach 05, 14 and 16."
+      ],
+      "misses": [
+        "Link the edit to a name and a reason.",
+        "Check the person and the payment reference."
+      ],
+      "reveal": "Iris Shaw took $450 to divert ticket 31. Someone wanted Adrian at Reef Gate."
+    },
+    {
+      "partner": 0,
+      "hunt": "Who killed Adrian, and when was the push?",
+      "brief": "Prove the push, its local time and who wore the jacket.",
+      "fields": [
+        {
+          "label": "Name",
+          "options": [
+            "Ben Park",
+            "Nora Pike",
+            "Iris Shaw",
+            "Dean Orr"
+          ],
+          "correct": 3
+        },
+        {
+          "label": "Push time • HST",
+          "options": [
+            "06:25",
+            "06:29",
+            "06:33",
+            "06:58"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            34,
+            36
+          ],
+          [
+            27,
+            33
+          ],
+          [
+            30,
+            35
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 21,
+          "kind": "medical",
+          "title": "Final opinion",
+          "source": "Examiner • J. Reyes",
+          "body": "Adrian Bell. Fatal head injury from the fall down the reef steps. Injury pattern fits the landing edge. No competing cause found. The injury alone cannot distinguish a push from a slip.",
+          "back": "Exam at 09:40. Partly blanching lividity and early jaw stiffness fit a recent death. Those signs cannot give a precise minute.",
+          "sign": "Dr. J. Reyes",
+          "stamp": "AMENDED"
+        },
+        {
+          "id": 22,
+          "kind": "photo",
+          "title": "Camera B9",
+          "source": "Recovery • lower rocks",
+          "body": "B9 was wedged below the landing. PARK is scratched on its strap. The card kept a short burst of moving images.",
+          "back": "Camera recovered in its clear outer shell. The strap snagged on a fishing swivel. File set 014 was intact.",
+          "image": "camera",
+          "caption": "07:46   ITEM B9"
+        },
+        {
+          "id": 23,
+          "kind": "interview",
+          "title": "Dean Orr",
+          "source": "Rental manager",
+          "body": "“I watched him slip from the stand. Didn’t go near the steps. Yeah, my brother took my gate key. He returns boards for me.”",
+          "back": "Dean also collects rent on the disputed parcel. His brother confirmed borrowing a key but denied borrowing clothes.",
+          "portrait": 5,
+          "stamp": "18 APR • 17:40"
+        },
+        {
+          "id": 24,
+          "kind": "log",
+          "title": "Key register",
+          "source": "Reef Gear",
+          "body": "D7 opens the vehicle gate. Three staff can sign it out. No clothing is issued here.",
+          "back": "Dean’s brother signed for the van key last winter as well. Key ledgers use a D prefix for driveway.",
+          "rows": [
+            [
+              "05:58",
+              "D7 • Dean Orr"
+            ],
+            [
+              "06:12",
+              "To Cal Orr"
+            ],
+            [
+              "06:29",
+              "Cal on lot duty"
+            ],
+            [
+              "06:44",
+              "Returned D7"
+            ]
+          ]
+        },
+        {
+          "id": 25,
+          "kind": "letter",
+          "title": "Wallet deed",
+          "source": "Copy • Parcel 8",
+          "body": "The north line runs sixty paces seaward of the old steps. Rent payable to Dean Orr. Transfer witnessed by Nora Pike. Attachment missing.",
+          "back": "Adrian underlined “seaward” twice. Under violet light an earlier shoreline appears inland of the new line. No date survives.",
+          "sign": "Nora Pike"
+        },
+        {
+          "id": 26,
+          "kind": "photo",
+          "title": "Returns bay",
+          "source": "Reef Gear • lot",
+          "body": "Cal Orr, Dean’s brother, checks in a longboard while wearing a striped tank. Gate key D7 hangs from his belt.",
+          "back": "Continuous recording covers 06:15 to 06:41. Three customers confirmed Cal helped with their boards.",
+          "image": "boards",
+          "caption": "06:29:03   LOT"
+        },
+        {
+          "id": 27,
+          "kind": "photo",
+          "title": "Last frames",
+          "source": "B9 • continuous burst",
+          "body": "Two hands shove Adrian down the steps. The face is out of frame. The jacket bears a wave over P16.",
+          "back": "Local clock runs four minutes fast. The stitched wave sits above both digits in every frame.",
+          "image": "push",
+          "caption": "B9   06:33:08"
+        },
+        {
+          "id": 28,
+          "kind": "press",
+          "title": "A blue cap at dawn",
+          "source": "Shoreline Weekly",
+          "body": "A delivery driver saw a blue cap near the steps. Manager Dean Orr and photographer Ben Park both have one. The surf shop gave out eighty at its opening.",
+          "back": "Reporter’s correction. The first radio bulletin used an old photograph of Ben on the same beach.",
+          "image": "cap"
+        },
+        {
+          "id": 29,
+          "kind": "map",
+          "title": "Parcel 8",
+          "source": "Trust survey • overlay",
+          "body": "The rental lot on the wallet deed lies in the sea. Adrian was due to challenge Dean’s lease that morning.",
+          "back": "Surveyor’s sketch uses the original concrete stairs as a control point. The official boundary stayed on land.",
+          "image": "parcelMap"
+        },
+        {
+          "id": 30,
+          "kind": "photo",
+          "title": "Gate footage",
+          "source": "Surf school • east rail",
+          "body": "Dean Orr wears P16 from 06:25 until he hands it to Ben Park at 06:31. The wall hides the steps.",
+          "back": "Two staff independently identified Dean. This camera points down the long access ramp and stops at the bend.",
+          "image": "gate",
+          "caption": "06:28:59   RAMP"
+        },
+        {
+          "id": 31,
+          "kind": "ticket",
+          "title": "Boarding pass",
+          "source": "Channel Air",
+          "body": "Found folded around a Meridian reimbursement. The stub alone cannot prove travel.",
+          "back": "A handwritten Wailea guest list was tucked into the same archive folder. June Aki’s name is boxed.",
+          "rows": [
+            [
+              "Guest",
+              "M. Vale"
+            ],
+            [
+              "Flight",
+              "CA 402"
+            ],
+            [
+              "Route",
+              "HNL → OGG"
+            ],
+            [
+              "Board",
+              "19 APR • 09:15"
+            ],
+            [
+              "Seat",
+              "4A"
+            ]
+          ]
+        },
+        {
+          "id": 32,
+          "kind": "photo",
+          "title": "Stand sightline",
+          "source": "Task force • reconstruction",
+          "body": "View from Dean’s register. The stairway disappears behind a wall. Anyone here could see the van, but nobody on the lower steps.",
+          "back": "Photographed next morning in similar light. The barrier predates the rental company’s lease.",
+          "image": "wall",
+          "caption": "06:29   19 APR"
+        },
+        {
+          "id": 33,
+          "kind": "interview",
+          "title": "Keoni West",
+          "source": "Beach cleaner",
+          "body": "“I was below them. Saw P16 on the back. Both hands went out and pushed that man down the stairs. I couldn’t see a face.”",
+          "back": "Keoni told the operator about the number before police recovered the camera. Mist initially obscured the color of the jacket.",
+          "portrait": 9,
+          "stamp": "18 APR • 07:25"
+        },
+        {
+          "id": 34,
+          "kind": "log",
+          "title": "Clock check",
+          "source": "Lab • time comparison",
+          "body": "B9 captured the fatal fall. The clock ran steadily. Compare its time to the station feed.",
+          "back": "Flash from the crossing signal visible in both gate recordings. No reset appears in the image sequence.",
+          "rows": [
+            [
+              "Gate clock",
+              "06:26 HST"
+            ],
+            [
+              "B9 at gate",
+              "06:30"
+            ],
+            [
+              "B9 fall",
+              "06:33"
+            ],
+            [
+              "Unit clock",
+              "07:50 HST"
+            ],
+            [
+              "B9 test",
+              "07:54"
+            ]
+          ]
+        },
+        {
+          "id": 35,
+          "kind": "letter",
+          "title": "Coach’s note",
+          "source": "Surf school • instructor",
+          "body": "I zipped Dean Orr into P16 at six twenty-five. Followed him to the steps. He kept it until six thirty-one. Then Ben took it to keep warm. I couldn’t see below the rail.",
+          "back": "The coach stayed with Adrian until the medics arrived. She knew Dean for six years and recognized him by face and voice.",
+          "sign": "Sal Miki"
+        },
+        {
+          "id": 36,
+          "kind": "report",
+          "title": "Second review",
+          "source": "Independent review",
+          "body": "The fall down the concrete steps was fatal. A visitor’s continuous recording catches the impact at 06:29 HST. The rail hides both people. Clock checked against the harbor service.",
+          "back": "Independent review requested after the family challenged the drowning notice. No witness statements supplied to reviewer.",
+          "sign": "Dr. N. Field",
+          "stamp": "REVIEWED"
+        }
+      ],
+      "recap": "Iris took $450 to reroute Adrian. The examiner says a fall killed him.",
+      "seek": "A jacket marking and the local time of the fall.",
+      "hints": [
+        "The same jacket appears on two people. Check the clocks.",
+        "Compare the patch in 27 to 30. Correct the time with 34.",
+        "Dean Orr at 06:29. Attach 27, 30 and 34."
+      ],
+      "misses": [
+        "I need the act, local time and a name.",
+        "Check who had the jacket at that minute."
+      ],
+      "reveal": "Dean Orr pushed Adrian at 06:29. Ben wore P16 two minutes later. The fall killed Adrian."
+    }
+  ],
+  "background": "Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.",
+  "finale": "Dean Orr was arrested. The original drowning notice was withdrawn. The paid diversion went to a separate review.",
+  "teaser": "The M-4 trail leads to Maui. Four months later, a speaker disappears in Wailea."
+}

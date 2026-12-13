@@ -1,0 +1,100 @@
+
+/* The original beach cover, printed on warm stock. */
+.front-cover{background:radial-gradient(ellipse at center,#31504d,#0c1b21);display:grid;place-items:center;color:var(--paper)}
+.poster-wrap{height:100%;min-height:0;width:min(100%,max(480px,71dvh));display:flex;flex-direction:column;box-shadow:0 0 28px #081417a8;border-inline:1px solid #524932}
+.edition{min-height:46px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:var(--bg);display:flex;align-items:center;gap:13px;justify-content:center;text-transform:uppercase;font:700 15px var(--type);letter-spacing:.13em}
+.edition .seal{width:29px;height:29px;color:var(--paper)}
+.poster{position:relative;isolation:isolate;flex:1;overflow:hidden;min-height:0;font-size:min(20vw,16dvh)}
+.poster>.land{height:100%;width:100%;position:absolute;inset:0}
+.poster:after,.arrest-panel:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:2;background:radial-gradient(#20242660 .59px,transparent .86px) 0 0/3px 3px;opacity:.73;mix-blend-mode:multiply}
+.poster .wash{animation:swash 5s alternate ease-in-out infinite}
+@keyframes swash{to{translate:0 6px}}
+.masthead{position:absolute;margin:0;top:8%;left:4%;right:4%;padding:10px 0;background:#172d32;color:#f7e8c9;font:1000 1em/.85 Arial;text-align:center;letter-spacing:-.062em;rotate:-4deg;box-shadow:0 6px #9b402e}
+.masthead span{display:block;font-size:.55em;color:#ffb348;letter-spacing:-.06em;margin-top:6px}
+.cast{display:flex;position:absolute;bottom:5%;left:4%;width:92%;align-items:end}
+.cast svg{border:3px solid #132b32;width:26%;margin-left:-1%;rotate:-4deg;box-shadow:0 6px #122329}
+.cast svg:nth-child(even){rotate:4deg;translate:0 -13px}
+.title-actions{background:var(--paper);border-top:4px solid var(--ink);padding:10px 14px calc(11px + env(safe-area-inset-bottom));display:grid;gap:10px}
+.title-actions button{font-size:18px;min-height:51px;background:#183033;color:var(--paper);border:2px solid #263431;border-radius:3px}
+.title-actions .gold{font-size:21px;min-height:58px;box-shadow:0 3px var(--ink);background:var(--gold);color:var(--ink)}
+.title-actions>div{display:flex;gap:9px}
+.title-actions>div button:first-child{flex:1}
+.title-actions>.gold .glyph{width:27px;height:27px}
+.title-actions .solo{min-width:55px}
+@media(max-width:355px){
+ .edition{font-size:13px}
+ .title-actions button{font-size:16px}
+ .title-actions .gold{font-size:19px;min-height:50px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .poster-wrap{width:min(100%,960px);display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 2.4fr;background:var(--bg)}
+ .poster{grid-column:1;grid-row:1/3;height:100%;font-size:min(11.4vw,19dvh)}
+ .edition{grid-column:2;font-size:13px;letter-spacing:0;align-self:end}
+ .title-actions{align-self:start;margin:8px;padding:7px}
+ .title-actions button{font-size:15px;gap:4px;padding:5px}
+ .cast{width:min(84%,120dvh);left:8%}
+}
+
+/* Four physical spines with printed contact sheets and a single release control. */
+.archive-head,.shelf-actions{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--bg);flex-shrink:0;box-shadow:0 1px 0 #d5b583;z-index:1}
+.archive-head{padding:calc(13px + env(safe-area-inset-top)) 14px 12px}
+.archive-head h1{font:700 30px/1.1 var(--serif);margin:0}
+.archive-head .seal{height:38px;width:38px}
+.archive-head>div{font:bold 16px var(--type);color:var(--gold);padding:5px 10px;border:1px solid #d2b8866b}
+.archive-scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:25px 20px}
+.shelving{margin:auto;display:grid;gap:20px;width:min(100%,720px)}
+.spine{--box:#c79657;--tint:#7f4d2d;position:relative;isolation:isolate;display:flex;align-items:center;gap:19px;cursor:pointer;color:var(--ink);padding:10px 6% 10px 5%;background:var(--box);box-shadow:inset 0 -3px #57312060,inset 0 5px #ffe8a957,0 6px 0 var(--tint),2px 11px 10px #190d09af;border-radius:2px;touch-action:manipulation;transition:transform .18s}
+.spine:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain) center/240px;mix-blend-mode:multiply;opacity:.25}
+.spine:after{content:'';position:absolute;inset:12% 0 auto;height:4px;background:#1b1b1b56;box-shadow:0 -2px #fae7b548;z-index:-1;pointer-events:none}
+.box-1{--box:#819686;--tint:#405652}
+.box-2{--box:#bf7052;--tint:#863f2d}
+.box-3{--box:#7c8586;--tint:#3e4648}
+.spine input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:inherit;margin:0;z-index:3}
+.spine:has(:checked){outline:3px solid var(--gold);outline-offset:4px;transform:rotate(-.6deg)}
+.spine:has(:focus-visible){outline:4px solid white}
+.spine.closed{cursor:default;filter:saturate(.65)}
+.spine.closed .print{filter:sepia(.7);opacity:.77}
+.spine .print{position:relative;display:block;rotate:-3deg;width:26%;height:clamp(90px,12dvh,141px);background:var(--paper);padding:5px 5px 10px;box-shadow:1px 4px 3px #381f1670}
+.spine .print svg{width:100%;height:100%}
+.spine .print:before{content:'';position:absolute;top:-4px;left:32%;width:39%;height:14px;rotate:5deg;background:#ecd9abc9;box-shadow:0 1px #4b2d1c3b}
+.lid{position:relative;display:block;flex:1;min-width:0;background:#efe3c6;padding:11px 17px 9px;outline:1px solid #887655;outline-offset:-5px;box-shadow:-1px 2px 1px #70472b49;font-family:var(--type)}
+.lid small{font:bold 14px var(--type);color:#8b331f;letter-spacing:.06em;text-transform:uppercase}
+.lid strong{display:block;font:bold clamp(22px,4vw,32px)/1.15 var(--serif);margin-bottom:4px}
+.box-state{display:flex;align-items:center;gap:5px;font:700 15px Arial}
+.box-state .glyph{height:16px;width:16px}
+.clasp{color:#663622;width:56px;height:64px;display:grid;place-content:center;background:#eac992;border:4px double #4e3828;box-shadow:0 2px #42251977;rotate:3deg}
+.clasp .seal{width:39px;color:var(--brick)}
+.clasp b{font:700 34px var(--serif)}
+.clasp .glyph{width:32px;height:32px}
+.shelf-actions{padding:12px 14px calc(16px + env(safe-area-inset-bottom));border-top:1px solid #d7b073}
+.shelf-actions button{border:1px solid #d6ae7060;min-width:90px}
+.shelf-actions button.gold{width:min(60%,270px)}
+@media(max-width:570px){
+ .archive-head h1{font-size:25px}
+ .archive-head .seal{width:33px;height:33px}
+ .archive-scroll{padding:18px 14px 24px}
+ .shelving{gap:clamp(14px,2.4dvh,22px)}
+ .spine{gap:11px;padding:9px 4%}
+ .spine .print{width:26%;height:clamp(85px,12.8dvh,110px);padding:4px 4px 8px}
+ .lid{padding:10px 10px 9px}
+ .lid small{font-size:12px;letter-spacing:0}
+ .lid strong{font-size:clamp(19px,5vw,25px);margin:2px 0 5px}
+ .box-state{font-size:13px;gap:3px}
+ .clasp{width:38px;height:53px}
+ .clasp .seal,.clasp .glyph{width:26px}
+ .clasp b{font-size:26px}
+ .shelf-actions{gap:9px;padding:9px 10px calc(13px + env(safe-area-inset-bottom))}
+ .shelf-actions button{padding:6px;gap:5px;min-width:75px}
+ .shelf-actions .glyph{width:20px}
+ .shelf-actions button.gold{width:auto;flex:1}
+ .shelf-actions button[data-action=again] .glyph{display:none}
+}
+@media(max-width:368px),(max-height:675px){
+ .archive-head{padding-block:8px}
+ .shelving{gap:14px}
+ .spine{gap:8px;padding:7px 10px}
+ .spine .print{width:22%;height:80px}
+ .lid strong{font-size:20px}
+ .shelf-actions button{font-size:15px}
+ .shelf-actions button.gold .glyph{display:none}
+}

@@ -1,6 +1,18 @@
 [
-{"name":"Mara Voss","role":"Commander","skill":"Intimidate","line":"We get one shot at the first interview. Let them tell their version before we show our hand.","bio":"Former Navy officer. Takes the lead in high-pressure interviews.","skin":"#e39165","shadow":"#a1473d","hair":"#381e2a","coat":"#203653","rim":"#ff9057"},
-{"name":"Koa Nakoa","role":"Senior detective","skill":"Informant network","line":"I surfed that break for years. If anything washed up there, the dawn crew saw it first.","bio":"Former pro surfer from Haleʻiwa. Can call in leads from the community.","skin":"#bf7045","shadow":"#743535","hair":"#211a26","coat":"#116469","rim":"#46dfcb"},
-{"name":"Emi Lau","role":"Forensics specialist","skill":"Digital analysis","line":"Give me the original photo. A screenshot won’t tell us when it was taken.","bio":"Digital examiner. Recovers phone records and speeds up lab analysis.","skin":"#f5ae82","shadow":"#be5950","hair":"#161e34","coat":"#81394d","rim":"#fa729a"},
-{"name":"Ellis Grant","role":"Tactical officer","skill":"Pursuit","line":"I’ll drive. Somebody grab the musubi before Koa eats the whole bag.","bio":"Former HPD SWAT officer. Handles pursuits and coordinates the arrest team.","skin":"#935038","shadow":"#512739","hair":"#171623","coat":"#34404c","rim":"#ffc65a"}
+  {
+    "name": "Mara Voss",
+    "role": "Commander"
+  },
+  {
+    "name": "Koa Nakoa",
+    "role": "Senior detective"
+  },
+  {
+    "name": "Emi Lau",
+    "role": "Forensics specialist"
+  },
+  {
+    "name": "Ellis Grant",
+    "role": "Tactical officer"
+  }
 ]
