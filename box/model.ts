@@ -26,6 +26,7 @@ export type Stage = {
   hints: string[]
   misses: string[]
   reveal: string
+  link: {title:string, reason:string, tags:string[]}
   partner: number
   exhibits: Exhibit[]
 }
@@ -44,7 +45,17 @@ export type CaseFile = {
 export type Side = 'front' | 'back'
 export type Point = {x:number, y:number}
 export type Stroke = Point[]
+// Optional so players can return to a pre-bookmark season without a migration.
+export type Bookmark={
+  stage:number
+  view:'desk'|'read'|'answer'|'attach'
+  file?:number
+  back?:boolean
+  proof?:boolean
+  offset?:number
+}
 export type Desk = {
+  place?: Bookmark
   seen: number[]
   turned: number[]
   pins: number[]

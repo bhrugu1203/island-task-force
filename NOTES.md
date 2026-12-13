@@ -6,6 +6,11 @@
 
 The printed title and four partners remain. Each box opens directly onto a desk with an incident recap and a search target. The free recap is also in Tools. There are no tutorial screens. The old sandbox, procedures, travel screens and separate save slots belong to the tagged game.
 
+## Returning and filing
+- The title can resume the last active season case in one tap. It keeps a half-finished answer, a paper turned over, selected evidence and the pending envelope, including older drafts.
+- Check the corner of a file to attach it or tap its face to read first. Uncheck a paper slip at the top of the proof screen to remove it. A rejected theory keeps its papers and cannot be charged twice without a change.
+- The optional recap and final report show exactly what the player proved and how their chosen exhibits connect. Each paper opens from the report. See [the updated phone recap](VisualCaseRecap.jpg).
+
 ## Preservation
 
 - `v1-task-force` points at the checkpoint before work on `casefiles`. The old release and its original progress keys remain separate from the cold cases.

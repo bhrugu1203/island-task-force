@@ -7,7 +7,7 @@ import {beginCase,grade,guardSave,type Progress} from './proof'
 
 export const boxes:CaseFile[]=[black,winds,tide,lava]
 export type ShelfEntry={run:Progress,best?:Progress}
-export type Season={cases:Record<string,ShelfEntry>}
+export type Season={cases:Record<string,ShelfEntry>,current?:string}
 const key='itf.coldcase.season.1'
 export function loadSeason():Season{
  const season=read<Season>(key,{cases:{}})
@@ -16,6 +16,11 @@ export function loadSeason():Season{
 export const cleared=(file:CaseFile,p?:Progress)=>p?.proved.length===file.stages.length&&!p.pending
 export function available(season:Season,index:number){
   return index===0||!!season.cases[boxes[index-1].id]?.best
+}
+export function unfinished(season:Season){
+ const active=boxes.map((f,i)=>({f,i,run:season.cases[f.id]?.run})).filter(({f,i,run})=>
+   run&&available(season,i)&&!cleared(f,run))
+ return (active.find(({f})=>f.id===season.current)??active.at(-1))?.i
 }
 export function defaultBox(season:Season){
  const next=boxes.findIndex(f=>!season.cases[f.id]?.best)
@@ -29,7 +34,7 @@ export function session(season:Season,file:CaseFile,replay=false){
  const before=slot.run
  if(replay&&cleared(file,slot.run))slot.run=beginCase()
  const progress=slot.run
- let other:Season
+ let other:Season,opening=true
  const save=guardSave(before,progress,()=>{
     other=loadSeason()
     return other.cases[id]?.run
@@ -38,6 +43,9 @@ export function session(season:Season,file:CaseFile,replay=false){
       slot.best=structuredClone(progress)
     // Another tab can work on a different box without losing either run.
     Object.assign(season.cases,other.cases,{[id]:slot})
+    // Periodic saves in a background box must not steal the resume button.
+    season.current=opening&&!cleared(file,progress)?id:other.current
+    opening=false
     return write(key,season)
  })
  save()

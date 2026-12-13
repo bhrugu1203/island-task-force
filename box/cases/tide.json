@@ -238,7 +238,16 @@
         "Show me both names and the mark on the hull.",
         "Watch the order of the digits on that hull."
       ],
-      "reveal": "D82 is Night Orchid. Someone entered Fair Return against the same departure."
+      "reveal": "Night Orchid sailed from E2. The register named Fair Return.",
+      "link": {
+        "title": "The covered name",
+        "reason": "At 17:50 the hull leaving E2 bore D82. The fleet records assign that mark to Night Orchid.",
+        "tags": [
+          "Fair Return",
+          "D82 at E2",
+          "Night Orchid"
+        ]
+      }
     },
     {
       "partner": 1,
@@ -498,7 +507,16 @@
         "Bring the count, the scale and the packing weights.",
         "Take the empty cage off the scale first."
       ],
-      "reveal": "Eight went into storage. Only five sailed. The missing three turned up on a private release."
+      "reveal": "Eight pumps came in. Five sailed. Three went missing before departure.",
+      "link": {
+        "title": "The missing weight",
+        "reason": "Subtract the 60 kg cage from 560 kg. That leaves 500 kg, exactly five boxed pumps.",
+        "tags": [
+          "8 received",
+          "560 kg gross",
+          "60 kg cage"
+        ]
+      }
     },
     {
       "partner": 0,
@@ -740,7 +758,16 @@
         "I need a named writer and a place linked to that change.",
         "Check the counterfoil and the order of the letters."
       ],
-      "reveal": "Noel Reed changed the name and sent three pumps to the old ice plant on release W9."
+      "reveal": "Noel Reed changed the boat name and directed three pumps to the old ice plant.",
+      "link": {
+        "title": "One slip, two changes",
+        "reason": "W9 ties the edit to the release. The address reads 2C. Reversing it leads elsewhere.",
+        "tags": [
+          "W9 • 2C",
+          "Noel wrote it",
+          "Old ice plant"
+        ]
+      }
     }
   ],
   "background": "A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.",

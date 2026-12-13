@@ -1,5 +1,5 @@
 import {deskApp} from './desk'
-import {boxes,session,loadSeason,defaultBox,available} from './library'
+import {boxes,session,loadSeason,defaultBox,available,unfinished} from './library'
 import {title,caseShelf} from './hq'
 import {button} from './icons'
 import {materials} from './textures'
@@ -13,7 +13,13 @@ const season=loadSeason()
 materials()
 function home(){
  if(location.search)history.replaceState(null,'',location.pathname)
- title(ui,()=>shelf(),()=>daily(hawaiiDay()))
+ const saved=loadSeason()
+ Object.assign(season.cases,saved.cases)
+ if(saved.current)season.current=saved.current
+ const resume=unfinished(season)
+ title(ui,()=>shelf(resume),()=>daily(hawaiiDay()),resume===undefined?undefined:{
+   file:boxes[resume],progress:season.cases[boxes[resume].id].run,open:()=>open(resume)
+ })
 }
 function shelf(focus?:number){
  Object.assign(season.cases,loadSeason().cases)

@@ -11,11 +11,13 @@ Open a box from the Hawaiʻi cold case unit. Look through the files, pick an ans
 | Red Tide | Molokaʻi | 33 |
 | Kīlauea | Hawaiʻi Island | 36 |
 
-The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Use **Tools → Case recap** whenever you want to catch up. It costs no points. Reading the fronts is enough to solve every case.
+The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Use **Tools → Case recap** whenever you want to catch up. It costs no points. Tap a pinned exhibit in the recap or report to see the original. Reading the fronts is enough to solve every case.
+
+When filing, **tap a paper to read it** or **check its corner to attach it**. The slips at the top show your proof. Tap one to remove it. Under Tools, Find a file looks for names, numbers and words in the open packet and earlier ones. Use a number such as `#05` for a single exhibit.
 
 **Daily Mini-Case** gives everyone the same ten-file mystery for the day in Hawaiʻi. After closing it, use **Share result** to copy your score with a dated puzzle link or save a spoiler-free image.
 
-Progress lives in the browser and device where you play. Friends can use the same link for their own investigations. Replaying a solved box keeps its best grade and later unlocks. No account, purchases or server-side save required.
+**Resume** on the cover returns to the active case, including an open exhibit or a half-filed answer. Progress lives in the browser and device where you play. Friends can use the same link for their own investigations. Replaying a solved box keeps its best grade and later unlocks. No account, purchases or server-side save required.
 
 ![The four case boxes](NewCaseShelf.jpg)
 

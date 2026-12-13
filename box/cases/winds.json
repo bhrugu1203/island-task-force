@@ -238,7 +238,16 @@
         "Tie the passenger to both the exit and the ride.",
         "Check the door code and the vehicle together."
       ],
-      "reveal": "June got into the co-op van at the service court. It headed toward Maʻalaea."
+      "reveal": "June Aki left through the service court in the co-op van.",
+      "link": {
+        "title": "The silver sail",
+        "reason": "Only June wore that sail. Her driver waited at a different entrance.",
+        "tags": [
+          "June’s pin",
+          "K27 at C",
+          "Co-op van"
+        ]
+      }
     },
     {
       "partner": 1,
@@ -510,7 +519,16 @@
         "I need the call and two independent building checks.",
         "Only one room fits both details at once."
       ],
-      "reveal": "The double chime and blue fan place June in the Net Loft. She was safe."
+      "reveal": "June called from the Net Loft. It was the only room with both clues.",
+      "link": {
+        "title": "Two notes, blue blades",
+        "reason": "The Print Shed clock also chimed twice. Its fan was white.",
+        "tags": [
+          "20:15 call",
+          "Two notes",
+          "Blue fan"
+        ]
+      }
     },
     {
       "partner": 0,
@@ -706,7 +724,7 @@
           "caption": "20:54   ANNEX"
         }
       ],
-      "recap": "June is safe. Someone still demanded money from her family for her return.",
+      "recap": "Staff found June safe. Her family then received a demand for her return.",
       "seek": "The sender and who would receive the money.",
       "hints": [
         "Track the outgoing slip and the payment number separately.",
@@ -717,7 +735,16 @@
         "Trace both numbers back to people.",
         "Check the sender and the beneficiary separately."
       ],
-      "reveal": "Owen Moss sent the false demand to cover his loan. June had already checked in."
+      "reveal": "Owen Moss wrote the demand. Paying it would have reduced his own debt.",
+      "link": {
+        "title": "The demand",
+        "reason": "D37 identifies the letter. The number 418 identifies whose loan would benefit.",
+        "tags": [
+          "D37 • 418",
+          "Owen wrote it",
+          "Owen’s loan"
+        ]
+      }
     }
   ],
   "background": "June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.",

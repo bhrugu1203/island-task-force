@@ -39,6 +39,11 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
    }else if(label==='HINT')stage.hints=cells
    else if(label==='MISS')stage.misses=cells
    else if(label==='OPEN')stage.reveal=cells[0]
+   else if(label==='LINK'){
+     const [title,reason,...tags]=cells
+     assert.ok(title.length<=26&&reason.split(/\s+/).length<=22&&tags.every(t=>t.length>0&&t.length<=16),row)
+     stage.link={title,reason,tags}
+   }
    else if(label==='FINAL')file.finale=cells[0]
    else if(label==='NEXT')file.teaser=cells[0]
    else {
@@ -74,6 +79,7 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
     assert.ok(s.recap&&s.seek&&s.fields.length&&s.routes.length&&s.reveal&&s.hints.length===3&&s.misses.length===2)
     for(const r of s.routes){
       assert.ok([2,3].includes(r.length))
+      assert.equal(s.link.tags.length,r.length,s.hunt)
       for(const sources of r)assert.ok(new Set(sources).size>=2,'Needs a second source in '+s.hunt)
     }
  }

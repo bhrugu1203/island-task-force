@@ -10,7 +10,7 @@ export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
 export function focusPoint(center:Point,scale:number,old:Point,now:Point,ratio:number) {
   return {x:now.x+(center.x-old.x)*ratio/scale,y:now.y+(center.y-old.y)*ratio/scale}
 }
-export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void,turn?:(delta:number)=>void){
+export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void,turn?:(delta:number)=>void,onFlip?:(back:boolean)=>void,reverse=false){
   const view=root.querySelector<HTMLElement>('.viewport')!
   const item=view.querySelector<HTMLElement>('.piece')!
   const rail=view.querySelector<HTMLElement>('.pan-rail')!
@@ -18,7 +18,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
   const under=glass.firstElementChild as HTMLElement
   if(d.kind==='receipt')item.classList.add('receipt')
   const indicator=root.querySelector<HTMLElement>('.side-indicator')!
-  let mode:Mode='move',side:Side='front',scale=1,x=0,y=0,w=0,h=0,sw=0
+  let mode:Mode='move',side:Side=reverse?'back':'front',scale=1,x=0,y=0,w=0,h=0,sw=0
   let drawing:Stroke|null=null,lastTap=0,down:Point|null=null
   const pointers=new Map<number,Point>()
   const key=()=>d.id+'-'+side
@@ -92,7 +92,8 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     if(which==='fit')fit(true)
     if(which==='flip'){
       side=side==='front'?'back':'front'
-      if(side==='back'&&!memo.turned.includes(d.id)){memo.turned.push(d.id);save()}
+      if(side==='back'&&!memo.turned.includes(d.id))memo.turned.push(d.id)
+      onFlip?.(side==='back');save()
       drawPage()
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)item.animate([{scale:'0.06 1'},{scale:'1 1'}],{duration:240,easing:'ease-out'})
     }

@@ -5,15 +5,25 @@ import {shore} from './shore'
 import {wailea} from './wailea'
 import {wharf} from './wharf'
 import {hilo} from './hilo'
-import {num} from './model'
+import {num,type CaseFile} from './model'
 import {boxes,available,cleared,defaultBox,type Season} from './library'
-import {grade,letter} from './proof'
+import {grade,letter,type Progress} from './proof'
 import {fx,soundOn,toggleSound} from './sound'
 import './hq.css'
 
 const command=(e:MouseEvent)=>(e.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action
 const speaker=()=>solo('sound',soundOn()?'Mute sound':'Enable sound',soundOn()?'sound':'mute')
-export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void){
+type Continue={file:CaseFile,progress:Progress,open:()=>void}
+function bookmark({file,progress:p}:Continue){
+  const number=letter(p.proved.length-Number(p.pending))
+  const place=p.desk.place
+  const detail=p.pending?'Verified':place?.view==='read'&&place.file?'File '+num(place.file):
+    p.attached.length?p.attached.length+' attached':p.answers.length?'Draft':'In progress'
+  return `<button class="gold continue" data-action="resume" aria-label="Resume ${file.name}">
+   ${icon('play')}<span>Resume ${file.name}<small>Envelope ${number}　·　${detail}</small></span>
+   <i aria-hidden="true">${number}</i></button>`
+}
+export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void,resume?:Continue){
   ui.className='front-cover'
   ui.onchange=null
   ui.innerHTML=`<div class="poster-wrap">
@@ -22,8 +32,8 @@ export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void){
       <h1 class="masthead">ISLAND<span>TASK FORCE</span></h1>
       <div class="cast">${[0,1,2,3].map(n=>likeness(n)).join('')}</div>
     </div>
-    <div class="title-actions">${button('shelf','Case shelf','desk','gold')}
-      <div>${button('daily','Daily Mini-Case','clock')}${speaker()}</div>
+    <div class="title-actions">${resume?bookmark(resume):button('shelf','Case shelf','desk','gold')}
+      <div>${resume?button('shelf','Case shelf','desk')+button('daily','Daily case','clock'):button('daily','Daily Mini-Case','clock')+speaker()}</div>
     </div>
   </div>`
   ui.onclick=e=>{
@@ -31,6 +41,7 @@ export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void){
     if(action==='sound'){toggleSound();ui.querySelector('.solo')!.outerHTML=speaker()}
     if(action==='shelf'){fx('paper');shelf()}
     if(action==='daily')daily()
+    if(action==='resume')resume?.open()
   }
 }
 const prints=[shore.steps,wailea.shoes,wharf.oldBoat,hilo.ash]
@@ -47,7 +58,7 @@ export function caseShelf(ui:HTMLElement,season:Season,back:()=>void,start:(i:nu
  ${boxes.map((f,i)=>{
     const slot=season.cases[f.id],locked=!available(season,i)
     const state=locked?'Finish '+boxes[i-1].name:slot?.best&&cleared(f,slot.run)?'Solved':
-       slot?.run?'Envelope '+letter(Math.min(slot.run.proved.length,2)):'Sealed'
+       slot?.run?'Envelope '+letter(slot.run.proved.length-Number(slot.run.pending))+(slot.run.pending?' • Verified':''):'Sealed'
     const mark=slot?.best?grade(slot.best).letter:''
     return `<label class="spine box-${i}${locked?' closed':''}">
      <input type="radio" name="box" value="${i}" aria-label="${f.name} • ${state}${mark?' • '+mark:''}" ${locked?'disabled':''} ${chosen===i?'checked':''}>

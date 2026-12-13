@@ -1,6 +1,7 @@
 import {likeness} from '../ink'
 import team from '../team.json'
-import {type CaseFile,type Stage,esc,num} from './model'
+import {connections} from './connections'
+import {type CaseFile,type Stage,esc} from './model'
 import {type Progress, costs,grade,letter,elapsed} from './proof'
 import {icon,button,seal} from './icons'
 import './envelopes.css'
@@ -12,10 +13,14 @@ export function caseSlip(file:CaseFile,stage:Stage){
  <p>${esc(stage.recap)}</p><p><strong>Look for</strong> ${esc(stage.seek)}</p></aside>`
 }
 
-function timeline(file:CaseFile,p:Progress,showSources=false){
- return `<ol class="findings">${p.proved.map((_,i)=>
-  `<li><b>${letter(i)}</b><div>${esc(file.stages[i].reveal)}
-   ${showSources?`<div class="evidence-links">${p.proved[i].map(k=>`<a href="#file-${k}" aria-label="Open file ${num(k)}" data-action="source:${k}">${icon('attach')}${num(k)}</a>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`
+function timeline(file:CaseFile,p:Progress){
+ return `<ol class="findings">${p.proved.map((_,i)=>{
+   const stage=file.stages[i]
+   return `<li><h3><b>${letter(i)}</b>${esc(stage.link.title)}</h3>
+     ${connections(file,p,i,true)}
+     <p>${esc(stage.reveal)}</p>
+     <p class="reason">${esc(stage.link.reason)}</p></li>`
+ }).join('')}</ol>`
 }
 
 export function caseSummary(file:CaseFile,p:Progress){
@@ -24,9 +29,9 @@ export function caseSummary(file:CaseFile,p:Progress){
    <div class="letterhead">${seal}<b>Case recap</b></div>
    <small>${esc(file.number)}　·　${esc(file.date)}　·　${esc(file.island)}</small>
    <h2>What happened</h2><p>${esc(file.background)}</p>
-   ${p.proved.length?'<h2>What you proved</h2>'+timeline(file,p):''}
    ${stage?`<div class="assignment"><b>What to look for</b><p>${esc(stage.seek)}</p></div>`:
     (file.finale?`<p>${esc(file.finale)}</p>`:'')}
+   ${p.proved.length?'<h2>What you proved</h2>'+timeline(file,p):''}
  </article></div>`
 }
 
@@ -48,20 +53,21 @@ export function hintSheet(stage:Stage,count:number){
 export function resultView(file:CaseFile,p:Progress,actions:string){
  const {letter:mark,points,delay,help,missed}=grade(p,file.id.startsWith('daily'))
  const hints=p.hints.reduce((a,n)=>a+n,0)
+ const deductions=[delay?'Time −'+delay:'',help?'Hints −'+help:'',missed?'Guesses −'+missed:''].filter(Boolean)
  return `<header class="bar">${button('leave','Shelf','back')}<b>Case report</b></header><div class="envelope-scroll"><div class="paper-pad results">
- <div class="closed-stamp">CASE CLOSED</div><div class="grade-row"><div><small>${file.number}　/　${esc(file.island)}</small><h1>${esc(file.name)}</h1></div><div class="grade">${mark}</div></div>
- <div class="score"><div>${icon('clock')}${elapsed(p.elapsed)}</div><div>${hints} hints</div><div>${p.wrong} wrong</div></div>
- <section class="recap"><h2>What happened</h2>${timeline(file,p,true)}</section>
+ <div class="disposition"><div class="closed-stamp">CASE CLOSED</div><b>${points} / 100</b></div><div class="grade-row"><div><small>${file.number}　/　${esc(file.island)}</small><h1>${esc(file.name)}</h1></div><div class="grade">${mark}</div></div>
+ <div class="score"><div>${icon('clock')}${elapsed(p.elapsed)}</div><div>${hints} hint${hints===1?'':'s'}</div><div>${p.wrong} wrong</div></div>
+ ${deductions.length?`<div class="deductions">${deductions.map(item=>`<span>${item}</span>`).join('')}</div>`:''}
+ <section class="recap"><h2>What happened</h2><p>${esc(file.stages[0].recap)}</p>${timeline(file,p)}</section>
  ${file.finale?`<p>${esc(file.finale)}</p>`:''}
  ${file.teaser?`<div class="teaser">${esc(file.teaser)}</div>`:''}
- <div class="deductions"><b>${points} / 100</b><span>Time −${delay}　Hints −${help}　Guesses −${missed}</span></div>
  </div></div><div class="report-actions">${actions}</div>`
 }
 export function reveal(file:CaseFile,p:Progress){
  const i=p.proved.length-1,stage=file.stages[i],next=file.stages[i+1]
  return `<div class="envelope-scroll"><div class="verdict"><div class="envelope">
    <div class="insert"></div><div class="flap"></div><div class="tear-line"></div><div class="wax">${seal}</div><div class="mail-id">UNSEAL  /  ${letter(i)}</div><div class="approved">VERIFIED</div>
- </div><div class="reveal-note"><b>Finding ${letter(i)}</b><p>${esc(stage.reveal)}</p></div>
+ </div><div class="reveal-note"><b>${letter(i)}　/　${esc(stage.link.title)}</b>${connections(file,p,i,false)}<p>${esc(stage.reveal)}</p></div>
  ${button('openSeal',next?'Open '+letter(i)+'　·　'+next.exhibits.length+' new file'+(next.exhibits.length===1?'':'s'):'Open '+letter(i)+'　·　Close case','envelope','gold')}
  </div></div>`
 }

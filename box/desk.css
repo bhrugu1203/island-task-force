@@ -182,3 +182,26 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
  .dock .feedback:not(:empty) .likeness{width:35px}
  .reader-name,.proof-caption{min-height:28px;padding:3px 10px}
 }
+
+/* Printed dividers keep earlier packets distinct without a second navigation bar. */
+.packet{max-width:1390px;margin:0 auto;padding-top:22px}
+.packet h2{display:flex;gap:12px;align-items:center;margin:0 24px;text-transform:uppercase;color:#fae7c0;font:700 14px var(--type);letter-spacing:.05em}
+.packet h2 span{color:#182e2d;background:#eaba61;box-shadow:1px 2px 2px #361c1099;padding:5px 11px;clip-path:polygon(0 0,93% 0,100% 100%,0 100%)}
+.packet+.packet h2 span{background:#e0cba6}
+.packet h2:after{content:'';flex:1;order:1;border-top:2px solid #e5c485a6}
+.packet h2 b{order:2;font-size:13px;background:#331b1080;border-radius:2px;padding:4px 6px}
+.packet .spread{padding-block:26px 18px}
+.packet:last-child .spread{padding-bottom:40px}
+.index-marks{display:flex;gap:3px;background:#233b39;padding:1px 12px 6px;justify-content:center}
+.index-marks i{height:4px;flex:1;max-width:86px;background:#ffffff35}
+.index-marks .seen{background:#83b59d}
+.index-marks .here{background:#ffbe54;transform:scaleY(1.6)}
+@media(max-width:600px){
+ .packet{padding-top:16px}
+ .packet h2{font-size:13px;margin:0 13px;letter-spacing:0;gap:8px}
+ .packet .spread{padding-block:24px 15px}
+}
+@media(orientation:landscape) and (max-height:480px){
+ .index-marks{display:none}
+}
+.index-marks .divider:not(:first-child){margin-left:6px}
