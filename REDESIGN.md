@@ -1,5 +1,5 @@
 # Island Task Force • Cold Case Unit
-**Released • M1–M12 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
+**Released • M1–M14 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
 
 ## Checkpoint and release
 - Original commit 4ac186f. Clean checkpoint c3c8eb3, tagged v1-task-force on main before editing. Work on casefiles. The previous release is c3b9c51 on gh-pages. Remote origin is the player's GitHub repository bhrugu1203/island-task-force.
@@ -534,3 +534,9 @@ In each new set the ten items below are in author order. Shuffle file numbers wi
 - At 390 × 844 verified #03 and #10 appear in Trade Winds for “Service court”, with the matching marks on the actual map. Repeated inside proof, marked #03 by hand, attached it in the reader, changed to “sail”, attached #01 and #04, detached the now filtered #03 and picked it up again. The original pen stroke remained when the underline cleared. Submitted, refreshed and opened B at 320 × 640. The pen stroke survived. A search for D37 and #28 could not leak C. Black Sand “0712” found #02 and #04. A reverse-only word found no matches. No console errors.
 - Tests check 156 labels, visible wording, normalization, clean underlines, stable earlier saves and all prior release checks.
 - **Next** • Rebuild from the commit. Confirm the Pages game and both Git refs match the tested release.
+
+### M13–M14 • Published and checked
+- Clean archive of afe1a00, locked offline install, full npm test, strict TypeScript check and production build passed. A byte comparison found no differences between the two dist folders. GitHub Pages published 0c4b970. On 13 December 2026 at 03:39 UTC all five public files returned 200 and matched the built HTML, script, style, cover and seal.
+- On the exact production build, a new 360 × 740 browser profile opened Black Sand with one tap. The free briefing, first two records, answer, two attachments and seal led straight to the 16 new B records. The objective and three-action limit held. No optional tools or hints were required.
+- **Current scope** • Four cases with 137 exhibits, twelve objectives and seven rotating Daily formats. A single browser-local save for the season and a separate local result per Hawaiʻi date. No analytics or accounts. The historical game is preserved at v1-task-force.
+- **Next evidence to collect** • Fresh, uncoached human sessions on phones. Record the first hesitation over five seconds, first seal time, number reaching the last envelope and proportion who solve without the answer hint. Compare with the two-minute opening and 45–90 minute whole-case goals. Report sample size and completion count alongside the 70–80% target. Test multi-touch on real hardware. Keep these targets separate from developer walkthroughs and scripted proof validation.
