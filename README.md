@@ -1,13 +1,35 @@
 # Island Task Force
 
-A single-player detective game set in Hawaiʻi. Follow leads, compare testimony with evidence, and build a referral across four episodes.
+**[Play in your browser](https://bhrugu1203.github.io/island-task-force/)**
 
-**[Play Island Task Force](https://bhrugu1203.github.io/island-task-force/)**
+Open a box from the Hawaiʻi cold case unit. Look through the files, pick an answer and attach the records that prove it. Each finding opens another envelope.
 
-Choose **Start season** for Black Sand or **Daily Case** to compare spoiler-free results with friends. Each browser keeps its own local progress. Use the same browser and site address to continue.
+| Box | Location | Files |
+| --- | --- | ---: |
+| Black Sand | Oʻahu | 36 |
+| Trade Winds | Maui | 32 |
+| Red Tide | Molokaʻi | 33 |
+| Kīlauea | Hawaiʻi Island | 36 |
 
-## Development
+The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Use **Tools → Case recap** whenever you want to catch up. It costs no points. Reading the fronts is enough to solve every case.
 
-Use Node.js 22.12 or newer. Run `npm ci` and `npm run dev` to play locally. Run `node checks.mjs` for the investigation checks. The Pages release is the contents of `dist/` after `npm run build -- --base ./ --assetsDir .`, published at the root of the `gh-pages` branch.
+**Daily Mini-Case** gives everyone the same ten-file mystery for the day in Hawaiʻi. After closing it, use **Share result** to copy your score with a dated puzzle link or save a spoiler-free image.
 
-Development notes and case data contain spoilers.
+Progress lives in the browser and device where you play. Friends can use the same link for their own investigations. Replaying a solved box keeps its best grade and later unlocks. No account, purchases or server-side save required.
+
+![The four case boxes](NewCaseShelf.jpg)
+
+## Local development
+
+Use a recent Node.js release, tested with Node 26. Run the commands from this directory.
+
+```sh
+npm ci
+npm run dev
+```
+
+- `npm test` checks the manuscript, proofs, scoring, paper rendering, progress, Daily variants and recap boundaries.
+- `npm run build` checks the case files and TypeScript, then creates a relative-path static site in `dist/`.
+- `npm run preview` serves that build locally. GitHub Pages serves the contents of `dist/` from the root of `gh-pages`.
+
+Read [the style guide](STYLE.md) and [authoring guide](CASE_SCHEMA.md) to add material. [REDESIGN.md](REDESIGN.md) contains the complete stories and **spoilers**. The original game is tagged `v1-task-force`.

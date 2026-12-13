@@ -66,7 +66,7 @@ function site(parcel=false){
 }
 
 
-const photoID=(n:number,x:number,y:number,w:number,clear=false)=>likeness(n,0,false,false,clear).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*184/150}" `)
+const photoID=(n:number,x:number,y:number,w:number,clear=false)=>likeness(n,clear).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*184/150}" `)
 const booth=r(0,0,400,300,'#708483')+r(0,0,400,40,I)+t(94,28,'DAYBREAK  /  DISPATCH',21,W)+
    l('M67 0V249M124 0V249M342 0V249M0 61H400',I,8)+p('M0 0L100 0 0 128ZM164 30L244 30 67 263 0 265Z','#ffe9c254')+
    r(18,96,147,84,'#415256')+r(26,102,131,71,'#1b312f')+r(86,172,15,30,I)+r(35,199,130,9,I)+

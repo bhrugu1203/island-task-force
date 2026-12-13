@@ -1,5 +1,0 @@
-[
- {"question":"Which purchase appears to back Dean’s alibi, and which record puts him elsewhere?","chain":["receipt","dean","exit"],"result":"A card was at the hotel. Dean himself signed in on the North Shore."},
- {"question":"Connect the suspect document to the company that issued it, then to the beneficiary.","chain":["paper","ink","wbank"],"result":"The false title generated a private payment. The filing can now support a financial motive."},
- {"question":"Trace the company from the lobby footage through its registration to the departing director.","chain":["frame","ink","wtransit"],"result":"The folder, the register and the passenger list point to Pacific Title’s director on Maui."}
-]

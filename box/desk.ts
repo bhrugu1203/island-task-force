@@ -98,6 +98,14 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    return `<header class="hunt-bar">${seal}<div><small>${esc(file.name)}　/　${done()?'CLOSED':'ENVELOPE '+letter(phase())}</small>
     <h1>${esc(done()?'Review your findings.':stage().hunt)}</h1></div>${menu()}</header>`
  }
+ // Reuse unchanged exhibit art when navigating through a large packet.
+ const thumbs=new Map<number,string>()
+ function miniature(e:Exhibit){
+   const marks=d.highlights[e.id+'-front']
+   if(marks?.length)return paper(file,e,'front',marks,true)
+   if(!thumbs.has(e.id))thumbs.set(e.id,paper(file,e,'front',[],true))
+   return thumbs.get(e.id)!
+ }
  function tile(e:Exhibit){
    const k=e.id,tilt=[-3,2,-1,4,-3,2,3,-4,1,-2,3,-1][(k-1)%12]
    const pin=d.pins.includes(k),read=d.seen.includes(k),attaching=page==='attach'
@@ -108,7 +116,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     ${selecting?'':'href="#file-'+k+'" data-action="card:'+k+'" aria-label="'+desc+'"'}>
      ${selecting?`<input type="checkbox" data-source="${k}" aria-label="${desc}" ${checked?'checked':''}>`:''}
      <span class="miniature">
-      <span class="artifact">${paper(file,e,'front',d.highlights[k+'-front'],true)}</span>
+      <span class="artifact">${miniature(e)}</span>
       ${pin?'<i class="tack"></i>':k%3===1?'<i class="tape"></i>':k%3===2?'<i class="clip"></i>':''}
      </span>
      <span class="caption"><b>${num(k)}</b>${esc(e.title)}${read&&!selecting?icon('check'):''}</span>
@@ -174,9 +182,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const instruction=()=>p.attached.length>=minProof()?p.attached.length+' attached':'Tap '+(minProof()===3?'3':'2–3')+' files'
  const answered=()=>stage().fields.every((f,i)=>!!f.options[p.answers[i]])
  const proofCount=()=>p.attached.length<minProof()?'Submit · '+p.attached.length+'/'+minProof():'Submit · '+p.attached.map(num).join(' ')
+ const browseList=()=>from==='board'?d.pins:from==='desk'?all().filter(e=>e.id===id||filterDocs(e)).map(e=>e.id):[]
  function turn(delta:number){
-   if(from!=='desk'&&from!=='board')return
-   const list=from==='board'?d.pins:all().filter(e=>e.id===id||filterDocs(e)).map(e=>e.id)
+   const list=browseList()
+   if(!list.length)return
    const n=list.indexOf(id)+delta
    if(n<0||n>=list.length){toast(delta<0?'First file':'Last file');return}
    turnFrom=delta;action('card:'+list[n])
@@ -219,6 +228,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    return top()+body+`<div class="dock"><div class="feedback">${feedback?partner(stage().partner,feedback):''}</div><div class="dock-buttons">${bottom}</div></div>`
  }
  function show(mode:Mode=page,slide=false){
+   const returnTo=page==='read'&&mode===from?id:0
    tidy()
    if(mode!==page)feedback=''
    page=mode
@@ -232,7 +242,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    }
    if(page==='read'){
      const el=ui.querySelector<HTMLElement>('.reader')!
-     opened.push(reader(el,file,find(id),d,save,turn))
+     opened.push(reader(el,file,find(id),d,save,browseList().length>1?turn:undefined))
      if(turnFrom&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelector('.piece')!.animate(
        [{translate:(turnFrom*85)+'px 0',opacity:.5},{translate:'0 0',opacity:1}],{duration:170,easing:'ease-out'})
      turnFrom=0
@@ -258,6 +268,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      // Reopening a box starts at the briefing. Returning from a file keeps your place.
      if(slide&&page==='desk')d.scroll=0
      area.scrollTop=page==='desk'?d.scroll:page==='board'?boardScroll:attachScroll
+     if(returnTo){
+       const previous=area.querySelector<HTMLElement>('[data-card="'+returnTo+'"]')
+       previous?.scrollIntoView({block:'nearest',inline:'nearest'})
+     }
      area.onscroll=()=>{
        if(!area.isConnected)return
        if(page==='desk')d.scroll=area.scrollTop
@@ -330,7 +344,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'desk':case 'board':case 'compare':show(cmd);return
     case 'return':show(from);return
     case 'filter':choosing=true;show('desk');return
-    case 'clear':search='';filter='all';choosing=false;show('desk');return
+    case 'clear':search='';filter='all';choosing=false;d.scroll=0;show('desk');return
     case 'file0':case 'file1':fileTool(+cmd.slice(-1),val);return
     case 'pair':d.compare=[id];save();show('compare');return
     case 'swap':d.compare[k]=0;save();show('compare');return

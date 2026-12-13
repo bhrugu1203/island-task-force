@@ -36,7 +36,10 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     x=clamp(x,w/2-ix,w/2+ix);y=clamp(y,h/2-iy,h/2+iy)
     item.style.width=under.style.width=sw+'px'
     item.style.transform=`translate3d(${x-sw/2}px,${y-sw*2/3}px,0) scale(${scale})`
-    indicator.textContent=[side==='back'?'Reverse':'Front',Math.round(scale*100)+'%',mode==='move'?'':mode==='lens'?'Lens':'Marker'].filter(Boolean).join(' · ')
+    const browsing=turn&&side==='front'&&mode==='move'&&scale===1
+    const browseText=matchMedia('(pointer:coarse), (max-width:760px)').matches?'← Swipe →':'← → Browse'
+    const status=browsing?browseText:[side==='back'?'Reverse':'Front',Math.round(scale*100)+'%',mode==='move'?'':mode==='lens'?'Lens':'Marker'].filter(Boolean).join(' · ')
+    if(indicator.textContent!==status)indicator.textContent=status
     view.dataset.mode=mode
     rail.hidden=iy<1
     if(iy>=1){
@@ -154,6 +157,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     if(k==='0')fit()
     if(k.startsWith('Arrow')){
       e.preventDefault()
+      if(turn&&mode==='move'&&scale===1&&(k==='ArrowLeft'||k==='ArrowRight')){turn(k==='ArrowLeft'?-1:1);return}
       x+=k==='ArrowLeft'?45:k==='ArrowRight'?-45:0;y+=k==='ArrowUp'?45:k==='ArrowDown'?-45:0;update()
     }
   }

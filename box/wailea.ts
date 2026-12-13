@@ -1,7 +1,7 @@
 import {circle as c,rect as r,path as p,strokeFill as s,line as l,many,group as g,print as f,txt as t,ink as I,ivory as W,coral as R,hatched,sky,ridge,palm,opacity} from './draw'
 import {likeness} from '../ink'
 const gold='#d9a64e',sea='#396963',cream='#f1ddb7',slate='#435967'
-export const bust=(n:number,x:number,y:number,w:number,upset=false)=>likeness(n,0,false,upset,true)
+export const bust=(n:number,x:number,y:number,w:number,upset=false)=>likeness(n,true,upset)
  .replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*184/150}" `)
 const sail=(x:number,y:number,k=1)=>g(`translate(${x} ${y}) scale(${k})`,
   s('M0 32L21 0V32ZM25 5L38 32H25ZM0 36H40L32 43H8Z','#dbdfd4',I,1.8)+l('M18 10L12 28M8 38h17','white',2))

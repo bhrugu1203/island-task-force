@@ -1,7 +1,7 @@
 import {ink as I,coral as R,ivory as W,group as g,circle as c,rect as r,path as p,strokeFill as s,line as l,txt as t,print as f,many,sky,ridge,hatched,palm,opacity} from './draw'
 import {bust} from './wailea'
 
-const rust='#ad5a39',earth='#956745',moss='#496b59',steel='#68736d',tan='#ddc296'
+const earth='#956745',moss='#496b59',steel='#68736d',tan='#ddc296'
 const office=sky('#98afb0','#dac9a5')+ridge(128)+
    s('M0 101H52L117 63 262 70 304 109 406 109V247H0Z','#ad9c78')+
    p('M0 96H43L102 54 266 60 320 99H403V119L0 114Z')+

@@ -1,13 +1,13 @@
 import {type CaseFile,esc} from './model'
 import {button} from './icons'
 import {group as g,ink as I,ivory as W,coral as R,path as p,line as l,rect as r,circle as c,
-       strokeFill as s,print as f,many,sky,ridge,ripples,palm,opacity,hatched,grainPlate} from './draw'
+       strokeFill as s,print as f,many,sky,ridge,ripples,palm,hatched,grainPlate} from './draw'
 import {bust} from './wailea'
 import {fx} from './sound'
 import './arrest.css'
 
 const layer=(cls:string,art:string)=>`<g class="${cls}">${art}</g>`
-const slate='#334953',amber='#df9646',tan='#c29e72',paper='#ecd7ab'
+const slate='#334953',tan='#c29e72',paper='#ecd7ab'
 const scenes=[
  {location:'Haleʻiwa',time:'06:42',officer:1,sky:['#74898c','#d7bc93'],rain:true,sign:'REEF GEAR',item:'B9',line:'You got the camera working?',parting:'The tide turns.'},
  {location:'Wailea',time:'19:18',officer:0,sky:['#434563','#ca765c'],rain:false,sign:'MESSENGER',item:'D37',line:'Tell June I’m sorry.',parting:'The last guests leave.'},
