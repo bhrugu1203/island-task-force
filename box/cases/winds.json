@@ -227,6 +227,8 @@
           ]
         }
       ],
+      "recap": "June Aki vanished before her speech in Wailea. Her driver waited at the main entrance.",
+      "seek": "A sighting, an exit and a vehicle.",
       "hints": [
         "Start with what June wore, then look past her shoes.",
         "Match 01 with the passenger in 04. Read the key on 03.",
@@ -497,6 +499,8 @@
           "sign": "Ika Hale"
         }
       ],
+      "recap": "June left in the co-op van. A short voicemail is her family’s last contact.",
+      "seek": "Two details that place her in one building.",
       "hints": [
         "One observation leaves two buildings. Use the other one.",
         "Pair the voicemail in 11 with 13 and 15.",
@@ -702,6 +706,8 @@
           "caption": "20:54   ANNEX"
         }
       ],
+      "recap": "June is safe. Someone still demanded money from her family for her return.",
+      "seek": "The sender and who would receive the money.",
       "hints": [
         "Track the outgoing slip and the payment number separately.",
         "Compare 23 with the operator in 26 and destination in 24.",
@@ -714,6 +720,7 @@
       "reveal": "Owen Moss sent the false demand to cover his loan. June had already checked in."
     }
   ],
+  "background": "June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.",
   "finale": "Owen Moss was arrested over the demand. June delivered the missing trust records herself. No family money changed hands.",
-  "teaser": "An invoice from June’s audit lists water pumps that never reached Molokaʻi."
+  "teaser": "June’s audit flags a disputed pump shipment at Kaunakakai Wharf."
 }

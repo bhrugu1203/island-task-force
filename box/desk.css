@@ -17,7 +17,7 @@ button:active:not(:disabled){scale:.98}
 button.gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #906027;min-height:48px}
 .workspace{display:flex;flex-direction:column;isolation:isolate;position:relative;background:linear-gradient(100deg,#1a171980,transparent 26%,transparent 75%,#1a171982),var(--wood) center top/1072px 600px,#73452f}
 .workspace:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(121deg,#ffcb6e0a 0 98px,#24100818 100px 111px);mask-image:linear-gradient(to bottom left,#000,transparent 72%)}
-.bar,.swapbar,.filters{display:flex;align-items:center;flex-shrink:0}
+.bar,.filters{display:flex;align-items:center;flex-shrink:0}
 .bar{background:var(--bg);color:var(--paper)}
 .bar{padding:calc(7px + env(safe-area-inset-top)) max(18px,calc((100% - 1380px)/2)) 7px;min-height:64px;border-bottom:1px solid #e7c08680;gap:10px;position:relative;z-index:2}
 .seal{width:46px;height:46px;color:var(--gold);flex:none}
@@ -53,7 +53,7 @@ button.gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #906027;m
 @keyframes scatter{from{opacity:0;transform:translate(20px,50px) rotate(-14deg) scale(.75)}}
 button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);border-color:#f1dcac}
 .page-board .surface{background:linear-gradient(#30190c25,#30190c25),var(--cork);border:9px solid #62331c;box-shadow:inset 0 3px 14px #2d100d7a}
-.filters,.swapbar{background:#283d3b;justify-content:center;padding:5px 10px;gap:12px}
+.filters{background:#283d3b;justify-content:center;padding:5px 10px;gap:12px}
 .thread-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#c62f1f;stroke-width:3;filter:drop-shadow(1px 2px 1px #47080275);z-index:2}
 .empty,.placeholder{margin:6vh auto;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:#fff4d7;padding:32px 20px;max-width:min(94%,380px);background:#172b2cdf;text-align:center;rotate:-2deg}
 .empty :is(h2,p){margin:0}
@@ -68,6 +68,7 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
 .reader,.pairview{flex:1;min-width:0;min-height:0;display:flex}
 .reader{flex-direction:column;overflow:hidden}
 .viewport{flex:1;min-height:0;min-width:0;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate}
+.pan-rail{position:absolute;right:4px;width:5px;background:#fad386;border:1px solid #6a442a;border-radius:4px;pointer-events:none}
 .viewport[data-mode=lens]{cursor:zoom-in}
 .viewport[data-mode=highlight]{cursor:crosshair}
 .piece,.glass>div{position:absolute;top:0;left:0;aspect-ratio:3/4;transform-origin:center;will-change:transform;pointer-events:none}
@@ -94,7 +95,6 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
  .spread{grid-template-columns:repeat(3,minmax(0,1fr));padding:28px 18px;gap:26px 14px}
  .pairview{flex-direction:column}
  .pairview .reader+.reader{border:0;border-top:2px solid #ecc37c}
- .swapbar{padding:2px 6px;gap:3px}
  .placeholder{padding:10px}
  .filters{gap:6px;padding:5px}
  .workpad{padding:9px}
@@ -112,7 +112,6 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
 @media(orientation:landscape) and (max-height:550px){
  .pairview{flex-direction:row}
  .bar{min-height:45px;padding:0 6px}
- .swapbar{padding:0}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 
@@ -124,7 +123,7 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
 .hunt-bar small{display:block;font:700 13px/1.3 var(--type);color:#993d27;letter-spacing:.09em;text-transform:uppercase}
 .hunt-bar h1{font:700 clamp(20px,2.2vw,28px)/1.14 var(--serif);margin:3px 0 0}
 .tool-select{display:flex;flex:none;align-items:center;justify-content:center;gap:5px;position:relative;border:1px solid #766a55;border-radius:3px;padding:7px 13px;font:bold 15px Arial;min-height:44px}
-.tool-select select{width:100%;height:100%;inset:0;position:absolute;opacity:0;font-size:16px}
+.tool-select select{width:100%;height:100%;min-height:44px;inset:0;position:absolute;opacity:0;font-size:16px}
 .tool-select:hover,.tool-select:focus-within{background:#d7c5a0;outline:1px solid var(--ink)}
 .dock{flex-shrink:0;position:relative;z-index:2;padding:10px 14px calc(13px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid #c4ab77;box-shadow:0 -4px 16px #1a090951}
 .dock-buttons>button{border:1px solid #e7d0a041;width:min(34%,162px)}
@@ -134,8 +133,8 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
 .side-indicator{font:700 14px var(--type);color:#f1c27a}
 .proof-caption b{color:#ffcc73;flex-shrink:0}
 .proof-caption span{font-size:15px;font-weight:400}
-.swapbar select{font-size:16px;min-width:0;max-width:76%;height:44px;border:0;border-radius:2px;padding:4px 8px;background:var(--paper);color:var(--ink)}
-.compare-blank{flex:1;margin:20px;display:grid;place-content:center;background:#1729296c;border:2px dashed var(--paper)}
+.compare-blank select{min-width:0;max-width:100%;font:700 16px Arial;border:0;border-radius:4px;height:48px;padding:6px 16px;color:var(--ink);background:var(--gold);box-shadow:0 3px 0 #94632b}
+.compare-blank{flex:1;min-height:0;margin:15px;display:grid;gap:12px;place-content:center;justify-items:center;background:#1729296c;border:2px dashed var(--paper)}
 .compare-blank .glyph{width:56px;height:56px}
 .paper-card{display:flex;align-items:center;justify-content:center;cursor:pointer;color:inherit;text-decoration:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .paper-card:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
@@ -156,7 +155,6 @@ button[aria-pressed=true]:not(.paper-card){background:#f0deae;color:var(--ink);b
  .dock{padding:8px 12px calc(11px + env(safe-area-inset-bottom))}
  .dock-buttons{gap:10px}
  .dock-buttons>button{padding:6px;gap:5px;font-size:16px}
- .swapbar .side-indicator{font-size:12px;text-align:center}
 }
 @media(max-width:550px){
  .hunt-bar .seal{display:none}

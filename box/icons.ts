@@ -26,6 +26,7 @@ const paths:Record<string,string>={
   sound:'M3 8h4l5-5v18l-5-5H3ZM15 8q5 4 0 8M18 5q8 7 0 14',
   mute:'M3 8h4l5-5v18l-5-5H3ZM16 9l6 6m0-6-6 6',
   lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
   copy:'M8 8h13v13H8zM5 16H3V3h13v2',
   more:'M5 12h1m5 0h1m5 0h1',
   play:'M6 3l14 9-14 9z',

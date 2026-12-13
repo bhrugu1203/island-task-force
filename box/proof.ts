@@ -52,3 +52,19 @@ export const elapsed=(ms:number)=>{
   const sec=Math.floor(ms/1000)
   return [Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')
 }
+
+export type SaveStatus=boolean|'changed'
+// Timer ticks and scroll position may differ across tabs viewing the same file.
+// A new theory, hint, seal or mark takes precedence over a stale tab's autosave.
+export function guardSave(before:Progress,progress:Progress,latest:()=>Progress|undefined,commit:()=>boolean){
+ const state=(p:Progress)=>JSON.stringify({...p,elapsed:0,desk:{...p.desk,scroll:0}})
+ let saved=state(before)
+ return ():SaveStatus=>{
+   const other=latest()
+   if(other&&state(other)!==saved)return 'changed'
+   if(other&&before===progress)progress.elapsed=Math.max(progress.elapsed,other.elapsed)
+   const result=commit()
+   if(result)saved=state(progress)
+   return result
+ }
+}

@@ -30,7 +30,7 @@ Every milestone gets an updated record here, a browser check and a commit.
 | 02 Trade Winds | Maui | A vanished guest, a disputed pickup and a hidden trust payment | 32 items • full author sheet below |
 | 03 Red Tide | Molokaʻi | A suspicious shipment with conflicting records | 33 items • full author sheet below |
 | 04 Kīlauea | Hawaiʻi Island | Recover the foundation trail and name the controller | 36 items • full author sheet below |
-| Daily | Rotating | A single fair contradiction with two independent routes | Due in M6 |
+| Daily | Rotating | A single fair contradiction with independent source pairs | 10 items • three templates below |
 
 ## Milestone log
 - Checkpoint complete. No game files changed yet. Initial shell DNS lookup for GitHub unavailable. Recheck with network access before publishing. The local repo contains the expected main and gh-pages commits.
@@ -58,7 +58,7 @@ Every milestone gets an updated record here, a browser check and a commit.
 - **Next • M3.** Record the full Black Sand author sheet here, then compile it, draw the exhibits and replace the sample packet.
 
 ## Author sheets • canonical copy and solutions
-The following is also the source for the case JSON. A BOX line holds the identifier, title, place, incident date, reference and concluding portrait. HUNT starts a packet with a team index, question and filing instruction. PICK marks the correct answer with an asterisk. PROOF lists groups separated by vertical bars. Choose one independent item from each group. Alternate PROOF lines are alternatives. HINT runs from nudge to direct solution. MISS distinguishes inadequate exhibits from a false conclusion. OPEN is the verified finding. FINAL and NEXT go on the report.
+The following is also the source for the case JSON. A BOX line holds the identifier, title, place, incident date, reference and concluding portrait. CASE records the background available from the first file. RECAP gives each envelope a visible account of events and a search target. HUNT starts a packet with a team index, question and filing instruction. PICK marks the correct answer with an asterisk. PROOF lists groups separated by vertical bars. Choose one independent item from each group. Alternate PROOF lines are alternatives. HINT runs from nudge to direct solution. MISS distinguishes inadequate exhibits from a false conclusion. OPEN is the verified finding. FINAL and NEXT go on the report.
 Numbered rows give the format, desk label, issuing source, front, optional reverse annotation and production notes. A greater-than sign separates cells and a slash with spaces separates rows. All times are HST unless a document says otherwise. Illustrations must communicate details in the front text or table as well. Reverses add texture only.
 
 ### 01 • Black Sand • 36 exhibits
@@ -70,7 +70,9 @@ Adrian Bell went to check an implausible shoreline deed before the reserve vote.
 - Difficulty. A teaches by doing. B and C add sixteen items each. A player can solve entirely from fronts without any tools. Case numbering finalized in M4 before public release.
 ```case
 BOX|black|Black Sand|Oʻahu|18 APR 2019|NS-19-0418|5
+CASE|Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.
 HUNT|1|Why couldn’t Adrian have drowned on the steps?|Pick what the times prove.
+RECAP|Adrian Bell died on the reef steps. The first report called it an accidental drowning.|Time of death and first wave.
 PICK|The contradiction|The tide had already gone out|*He died before the water reached him|He left the steps alive
 PROOF|1,3|2,4
 HINT|Which came first, the water or the call?|Read the times on the medic’s log and the tide chart.|He died before water arrived. Attach 01 and 02.
@@ -81,6 +83,7 @@ OPEN|Adrian was dead by 06:58. Water first touched the steps at 07:12.
 03|medical|Death notice|Medical examiner • intake|Adrian Bell, 38. Death pronounced at 06:58 on the reef steps. Two rescuers remained with him until removal at 07:04. Cause pending review.|Intake call from Dr. V. Shin recorded at 07:01. Compare the separate medic’s copy.|sign=Dr. June Reyes~stamp=PENDING
 04|photo|Shore camera|Coast survey • camera 2|Continuous shore footage from 04:00. The steps stay dry until the first wave reaches them at 07:12.|The rail hides the upper landing. This camera was trained on the bottom tread. Clock synchronized to the weather station.|image=steps~caption=07:11:58   CAM 02
 HUNT|2|Who changed Adrian’s shuttle stop, and why?|Prove the edit, the operator’s name and the reason.
+RECAP|Adrian died before the water arrived. His shuttle took him to Reef Gate instead of town.|Shift times and matching change numbers.
 PICK|Dispatcher|Nora Pike|Lena Cruz|*Iris Shaw|Ben Park
 PICK|Reason|A $45 guest refund|*A $450 private fee|A road closure|A room change
 PROOF|5,18|11,14,17|16,19,20
@@ -105,6 +108,7 @@ OPEN|Iris Shaw took $450 to divert ticket 31. Someone wanted Adrian at Reef Gate
 20|letter|Cashbook note|Meridian • bookkeeper|J6 was a guest refund. For 6J I paid the dispatcher four hundred fifty dollars to move a stop. The boss called it a bonus. I never got the passenger list.|Voluntary account from the payer, taken apart from the evidence on the hotel and bank systems.|sign=Joell Tan
 
 HUNT|0|Who killed Adrian, and when was the push?|Prove the push, its local time and who wore the jacket.
+RECAP|Iris took $450 to reroute Adrian. The examiner says a fall killed him.|A jacket marking and the local time of the fall.
 PICK|Name|Ben Park|Nora Pike|Iris Shaw|*Dean Orr
 PICK|Push time • HST|06:25|*06:29|06:33|06:58
 PROOF|34,36|27,33|30,35
@@ -128,7 +132,7 @@ OPEN|Dean Orr pushed Adrian at 06:29. Ben wore P16 two minutes later. The fall k
 35|letter|Coach’s note|Surf school • instructor|I zipped Dean Orr into P16 at six twenty-five. Followed him to the steps. He kept it until six thirty-one. Then Ben took it to keep warm. I couldn’t see below the rail.|The coach stayed with Adrian until the medics arrived. She knew Dean for six years and recognized him by face and voice.|sign=Sal Miki
 36|report|Second review|Independent review|The fall down the concrete steps was fatal. A visitor’s continuous recording catches the impact at 06:29 HST. The rail hides both people. Clock checked against the harbor service.|Independent review requested after the family challenged the drowning notice. No witness statements supplied to reviewer.|sign=Dr. N. Field~stamp=REVIEWED
 FINAL|Dean Orr was arrested. The original drowning notice was withdrawn. The paid diversion went to a separate review.
-NEXT|A boarding pass tucked into the M-4 file leads to a benefit in Wailea.
+NEXT|The M-4 trail leads to Maui. Four months later, a speaker disappears in Wailea.
 ```
 
 
@@ -165,7 +169,9 @@ Wailea, Maui. June Aki goes missing during her family’s benefit. The trust rec
 
 ```case
 BOX|winds|Trade Winds|Maui|17 AUG 2019|WA-19-0817|11
+CASE|June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.
 HUNT|3|How did June leave the Wailea benefit?|Link June to a vehicle and decode the exit.
+RECAP|June Aki vanished before her speech in Wailea. Her driver waited at the main entrance.|A sighting, an exit and a vehicle.
 PICK|Exit|Garden steps|*Service court|Main drive|Beach path
 PICK|Ride|Town taxi|Blue sedan|*Co-op van|Hotel bus
 PROOF|1,6|4,8|3,10
@@ -183,6 +189,7 @@ OPEN|June got into the co-op van at the service court. It headed toward Maʻalae
 09|ticket|Revised program|Windward Benefit|Blue edition. Stage order only. Transport arranged separately.|Printer proof. The first edition put the speech before dessert. Both editions give the same closing time.|rows=19:00>Doors / 19:15>Piano / 19:35>Dessert / 19:55>June Aki / 20:10>Trust vote~image=event
 10|log|Fleet sheet|Wailea dispatch|Permits valid for one doorway. Drivers must use the assigned entrance.|Commercial plates recorded in the original book. The kitchen keeps door letters on white enamel signs.|rows=Door A>Main • T7 taxi / Door B>Garden • sedan / Door C>Service court / C • K27>Co-op van / A • H27>Hotel bus
 HUNT|1|Where was June when she called home?|Match both things June noticed to one building.
+RECAP|June left in the co-op van. A short voicemail is her family’s last contact.|Two details that place her in one building.
 PICK|Maʻalaea co-op|Ice Store|Print Shed|Old Ticket Hall|*Net Loft
 PROOF|11,17|13,20|15,22
 HINT|One observation leaves two buildings. Use the other one.|Pair the voicemail in 11 with 13 and 15.|The Net Loft fits both. Attach 11, 13 and 15.
@@ -201,6 +208,7 @@ OPEN|The double chime and blue fan place June in the Net Loft. She was safe.
 21|receipt|Wardrobe slip|Quick Change Wardrobe|Unused pair. We left them behind the piano so our dancer could change after the vote.|Both soles were clean. June had worn brown flats when she stopped at the jeweler’s counter.|rows=Tag>8 • red / Item>Gold heels / Role>Dance duo / Return>20:30~sign=Rae Holt
 22|letter|Paint order|Co-op painter|I took apart all three fans. Did the Net Loft and Ice Store blades in harbor blue. Print Shed wanted white again. No fan in Ticket Hall.|All fixtures reinstalled on 15 August. Color names match the receipt, even if the two blue tins came from different batches.|sign=Ika Hale
 HUNT|0|Who sent the false demand, and who stood to gain?|Link the demand, its sender and its destination.
+RECAP|June is safe. Someone still demanded money from her family for her return.|The sender and who would receive the money.
 PICK|Sender|Rae Holt|Kai Bell|*Owen Moss|Nia Park
 PICK|Destination|A relief fund|*Owen’s loan|Kai’s account|Hotel till
 PROOF|23,30|26,32|24,29
@@ -218,7 +226,7 @@ OPEN|Owen Moss sent the false demand to cover his loan. June had already checked
 31|log|Co-op invoice|Meridian Trust|K27 carried June to her audit meeting. M-4 paid for another trip to inspect pump crates.|The old pump invoices had been missing for months. June sent the co-op’s copy to her attorney.|rows=19:42>Wailea / 20:09>Maʻalaea / Next trip>Kaunakakai / Fund>M-4
 32|photo|Annex camera|Messenger desk • video|Owen Moss writes the letter, then hands it over. Counter strip D37 appears before the next customer steps up.|The clerk stands to the right, away from the counter strip. A hotel supervisor independently identified Owen.|image=annex~caption=20:54   ANNEX
 FINAL|Owen Moss was arrested over the demand. June delivered the missing trust records herself. No family money changed hands.
-NEXT|An invoice from June’s audit lists water pumps that never reached Molokaʻi.
+NEXT|June’s audit flags a disputed pump shipment at Kaunakakai Wharf.
 ```
 
 ### 03 • Red Tide • 33 exhibits
@@ -230,7 +238,9 @@ Kaunakakai, Molokaʻi. The equipment from June's audit supposedly went back to a
 
 ```case
 BOX|tide|Red Tide|Molokaʻi|03 NOV 2019|KK-19-1103|15
+CASE|A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.
 HUNT|2|Which boat left berth E2 under another name?|Show the declared name, hull mark and real vessel.
+RECAP|A pump shipment left Kaunakakai Wharf. Someone changed the boat name in the register.|A hull mark and its registered name.
 PICK|Vessel that sailed|Fair Return|*Night Orchid|Blue Kettle|Reef Light
 PICK|Name on the log|Blue Kettle|Reef Light|Night Orchid|*Fair Return
 PROOF|1,7|4,9|6,10
@@ -248,6 +258,7 @@ OPEN|D82 is Night Orchid. Someone entered Fair Return against the same departure
 09|letter|Pilot’s book|Harbor pilot|I watched D82 leave E2 at ten to six. Wrote the number on my palm. The green tarp covered the name. One crate cage on deck.|The pilot photographed the penciled note at 18:01. The two eights in the tide line are written the same way.|sign=J. Kanoa
 10|receipt|Hull service|Sounding Yard|Current fleet mark photographed and verified against owner’s copy. No renumbering.|The shipyard uses its own maintenance records. The new ring and canvas were fitted together.|rows=Order>574 / Boat>Night Orchid / Mark>D82 / Work>Ring • canvas / Closed>02 NOV~sign=Yard lead
 HUNT|1|How many pumps vanished before Q52 sailed?|Show the original count, sailing weight and packing rule.
+RECAP|Night Orchid sailed under a false name. The load on order Q52 looks light.|How many pumps went in and how many sailed.
 PICK|Missing from Q52|Two|Five|*Three|Eight
 PROOF|11,19|13,18|15,21
 HINT|The scale weighed more than the pumps.|Start at 11. Subtract the cage in 15 from the reading in 13.|Three missing. Five packed pumps plus cage weigh 560 kg. Attach 11, 13, 15.
@@ -266,6 +277,7 @@ OPEN|Eight went into storage. Only five sailed. The missing three turned up on a
 21|log|Packing invoice|Ocean Supply|Verified against the shipping labels. The tare line is the weight of the empty cage.|Attached to the supplier’s accounts, separate from the port dispatch folder. All weights include reusable packing.|rows=Lot>Q52 / Pump boxed>100 kg each / Cage tare>60 kg / Loose goods>None~sign=Factory audit
 22|ticket|Training card|Channel Freight|Keep the red carbon on the wharf. The white sheet travels with the goods.|Issued after two duplicate receipts were sent to the same receiver in error.|rows=Copy 1>White • ship / Copy 2>Red • wharf / Copy 3>Office / Supervisor>Duty lead~image=cargo
 HUNT|0|Who changed the boat name, and where did the pumps go?|Prove the change, the writer and the destination.
+RECAP|Three pumps disappeared before sailing. A private sale turns up in the amended paperwork.|Who made the change and the delivery site.
 PICK|Writer|Pia Chan|*Noel Reed|Tom Lau|Asha Day
 PICK|Destination|Cold shed|Repair yard|*Old ice plant|West store
 PROOF|23,30|26,31|25,33
@@ -295,7 +307,9 @@ Hawaiʻi Island. A fictional precautionary closure near a foundation storage bui
 
 ```case
 BOX|lava|Kīlauea|Hawaiʻi Island|14 NOV 2019|HI-19-1114|24
+CASE|The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.
 HUNT|3|Where did the complete Meridian archive end up?|Trace the seal to a pouch and receiving office.
+RECAP|A closure in Puna scattered Meridian’s records. Just one copy contains the bank papers.|The complete file’s seal, vehicle and destination.
 PICK|Pouch|40|14|*04|44
 PICK|Office|Public annex|*Hilo Records|Trust office|School hall
 PROOF|1,7|4,9|6,11
@@ -315,6 +329,7 @@ OPEN|Pouch 04 reached Hilo Records unopened. Inside is the original M-4 mandate.
 11|ticket|Receiving run|County courier|Outbound and receiving signatures complete. No intermediate drops.|The relay captain collected these stubs from each receiver at 10:40. The pouch seals remained intact.|rows=R • 04 + 14>Hilo Records / P • 40>Public annex / T • 44>Trust office / Last drop>09:56~image=van
 12|interview|Silas Vale|Courier|“I deliver whatever’s tied up and ready. My sister handles the meetings. We’ve got the same last name. Read the first one.”|Silas’s badge permits collections. He carried packets to Maui in April, where one was mistakenly logged to M. Vale.|portrait=25~stamp=14 NOV • 16:05
 HUNT|2|Who still controlled M-4 after the March resignation?|Check what ended, what the bank required and who signed.
+RECAP|Hilo received the original records. A resignation letter appears to clear the former chair.|Who could still sign for the account.
 PICK|Person|Jo Kim|Silas Vale|Eli Stone|*Mira Vale
 PICK|Power that remained|Board chair|*Bank signer|Courier role|Archive access
 PROOF|13,19|15,21|17,23
@@ -334,6 +349,7 @@ OPEN|Mira left the chair in March. The bank still accepted her signature on M-4 
 23|interview|Luz Maile|Bank officer|“I checked Mira Vale’s ID on November fourth. She signed for M-4 in front of me. Hers was the only signing authority. Silas just waited outside.”|Luz supervised the transaction from the adjoining station. A separate employee signed the bank’s return.|portrait=28~stamp=15 NOV • 13:15
 24|log|Board key book|Meridian Foundation|The board meeting key does not open the financial archive. Old brass sets were destroyed in July.|Two staff witnessed the destruction of the old brass keys. The courier retained only the delivery bell code.|rows=03 APR>2 keys in / 04 APR>Lane issued / 11 JUL>Lock replaced / 12 JUL>Old keys retired
 HUNT|0|Who moved the M-4 balance, and where did it land?|Link all three earlier jobs to a transfer and beneficiary.
+RECAP|Mira Vale kept signing authority. The last of the trust money left account M-4.|Who sent the transfer and who received it.
 PICK|Ordered the move|Silas Vale|*Mira Vale|Jo Kim|David Lane
 PICK|Final beneficiary|Relief depot|Maui co-op|Silas Vale|*Mira personally
 PROOF|25,32|28,34|30,36
@@ -353,7 +369,7 @@ OPEN|Mira moved the $82,400 balance from the fund behind all three cases into he
 35|map|Grant trail|Task force • island desk|Four places, one review. Map labels give offices only. A line here records travel of documents, not proof of a bank transfer.|Routing sketch copied into the task force report. No inference about who ordered violence follows from a funding line alone.|image=grantMap
 36|letter|Deposit advice|Personal mail • 05 NOV|Dear Mira Vale, your individual account ending 715 received $82,400 yesterday. This credit is final. It is separate from the Meridian business facilities.|Retrieved with the archived personal statement. Postmark reads Hilo, 5 November. The address has been withheld from this copy.|sign=Client services
 FINAL|Mira Vale was arrested over the diversion of trust funds. The audit supports a financial case. It does not establish who ordered Adrian’s death.
-NEXT|Four boxes closed. A smaller unsorted packet arrives on the daily shelf.
+NEXT|Four boxes closed. The Daily Mini-Case awaits on the title screen.
 ```
 
 ### M5 • All four boxes complete
@@ -362,3 +378,25 @@ NEXT|Four boxes closed. A smaller unsorted packet arrives on the daily shelf.
 - Added original drawings for hotel exits, two camera views of the gala, the ceiling-fan proof sheet, pier fleet marks, two different weighing records, a split-leaf audit pouch and more. Added distinct witness cuts and clothing. Changed the decorative voicemail play triangle to a transcript symbol so a non-interactive paper copy does not resemble a working audio control.
 - Ran all twelve objectives in sequence on a 390 × 844 local session. All four reports opened, all boxes became available, and the objective and controls remained present. Used mixed source routes, including the independent crane reading and volunteer count. scripts/check-proof.mjs covers all 102 minimum proof sets and rejection of wrong choices. scripts/check-art.mjs renders all 274 faces with marks and tests sequential unlock, sealed saves and replay isolation.
 - **Next • M6.** Keep the painted title, build the physical shelf and original short arrest scenes, polish sound and the report, and add a 10-document date-seeded Daily with a spoiler-free share card. No tutorial.
+
+### M6 • Daily author sheet and closing direction
+- Preserve the sunset masthead and the original four ink portraits. The shelf uses printed photos and kraft spines. A single radio selection and Open case box open the four-file start in one act. Solved runs can be viewed or replayed. Locked spines say which box to finish. Verified phone and desktop opening, checked previous grades after starting a replay.
+- Mini-cases switch at midnight in Pacific/Honolulu. A stable date seed chooses one of three original one-objective files, island, cast, times, target, amounts, options and order. A shared date URL reopens the same puzzle after midnight too. Each packet contains ten objects. In each list, pairs 1/6, 4/9 and 3/8 are the three independently provable facts before shuffling. The other four records invite a plausible error which a time, date, lot or location resolves. Generate hint numbers from the actual shuffled sheet, not the original index.
+- **After Hours.** 1 shop camera, 2 early volunteer interview, 3 current counter rota, 4 clock test, 5 old schedule, 6 till duplicate, 7 false sighting, 8 supervisor’s copy, 9 maintenance comparison, 10 receipt from a second shop. Adjust the stamp by the signed offset. Only one volunteer was at the desk at the corrected minute. The game asks who collected a returned archive parcel.
+- **Lost Lei.** 1 customer’s ticket, 2 mistaken driver, 3 pin register, 4 ribbon register, 5 second order, 6 florist’s recollection, 7 rehearsal photograph, 8 dresser’s check, 9 ribbon receipt, 10 empty cabinet. Only one performer matches both observed design features. Either feature alone leaves two candidates.
+- **Short Stack.** 1 dispatch manifest, 2 other consignment, 3 weight table, 4 scale photo, 5 volunteer interview, 6 initial tally, 7 later cart, 8 packing instructions, 9 second scale, 10 deposit receipt. Subtract reusable crate weight, divide by each bundle’s weight, then compare to the original shipment. All quantities are integers. A packing deposit and unrelated crates must not enter the arithmetic.
+- Daily cases end in a recovery, no arrest. The share card exposes only the date, rating, time and counts of hints and guesses. No identities, answers, attachment numbers or user notes. Players can copy a dated result with a link, or save the image. There’s no automatic sharing.
+- Main cases each close with four original opaque shots, location audio, one short line per panel and a skip action. Silence and reduced-motion settings carry through the ending. A report records the result and a short stinger on the next lead.
+
+### M6 addition • Brief every investigation
+- A playtester could see a question but had no account of what happened or what to search for. At the top of each packet, put a short case recap and a distinct “Look for” line. Make it visible on the first tap without adding a screen, a button or a requirement to visit Tools. Keep the active question in view throughout the file.
+- The CASE and RECAP rows above are the approved working copy. Only show events from the setup and envelopes already opened. Tools → Case recap brings back the opening account, all verified findings and the present search target from anywhere. Free recaps do not reveal solutions, exhaust hints or lower the score. Closed reports show the whole sequence without requiring three separate expansions.
+- Daily intake cards follow the same rule. After Hours asks for the volunteer who received a parcel without signing. Lost Lei asks who is missing a delivery at a theater. Short Stack asks about a short shipment of students’ drawings. These are framing records separate from the ten evidence pieces.
+
+### M6 • Shelf, briefings, endings and Daily complete
+- Every case opens onto a short recap slip plus one search target. Reopening at the last scroll offset initially hid that slip. A return from the shelf now starts at the recap. Back from a document still keeps the desk position. Tools → Case recap shows a longer account, then only verified events and the current hunt. Closing reports show each finding with links to the exact proof used. Each of the 12 season briefs and three Daily briefs fits within 25 words of copy.
+- The title keeps the original ink cover and four portraits. The shelf has four illustrated spines and a single primary opening action. The player gets the real four-document case instead of a tutorial. Case report actions stay in reach while reading. The comparison tool now asks for one file at a time, and the notebook and hint pages share a return path. Rekeyed the Daily prototype before release. Preserved the stored season.
+- Checked all 12 objectives in order again at 390 × 844 and 320 × 640, with alternate proof sets for the last three boxes. The recap was available during an active hunt and did not consume a hint. Verified ratings, report citations, returning from a report exhibit, skips, replays and the jump to Daily. No console errors. At 568 × 320 the original fit shrank text to roughly six pixels. Wide, short screens now use a readable width and pan vertically. A landscape envelope now puts the button alongside the seal. Verified with swipes and a full filing.
+- Synthesized paper, seal, rip, pin, string, rain, ocean, sting and door effects. Played all 16 ending shots in the browser. Fixed an SVG rotation bug that displaced the badge seal. No previous scene remains under the cuts. A reduced-motion preference disables motion. Tested the optional board and saved two real links. Multi-tab saves preserve independent boxes and reject stale conflicting changes. Background time no longer counts on tab return.
+- scripts/check-daily.mjs independently reconstructs 1,461 puzzles, checks the Hawaiʻi midnight boundary and verifies the exact text shared. scripts/check-recaps.mjs verifies that recaps are free, retain confirmed findings and exclude later reveals. The browser rendered the 1200 × 900 PNG, the save link points at those same pixels and Copy result confirmed. The automated browser stalled when waiting for an OS download. A visible press-and-hold image also works as a save target. Actual native download completion remains unverified.
+- **Next • M7.** Retire the previous game from the working tree, finish project docs and the release build, recheck the public live link and dated Daily URL, then record release evidence.

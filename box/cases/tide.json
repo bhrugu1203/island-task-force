@@ -227,6 +227,8 @@
           "sign": "Yard lead"
         }
       ],
+      "recap": "A pump shipment left Kaunakakai Wharf. Someone changed the boat name in the register.",
+      "seek": "A hull mark and its registered name.",
       "hints": [
         "Boats change paint faster than the fleet changes numbers.",
         "Compare E2 in 01 and 04. Check the roster in 06.",
@@ -485,6 +487,8 @@
           "image": "cargo"
         }
       ],
+      "recap": "Night Orchid sailed under a false name. The load on order Q52 looks light.",
+      "seek": "How many pumps went in and how many sailed.",
       "hints": [
         "The scale weighed more than the pumps.",
         "Start at 11. Subtract the cage in 15 from the reading in 13.",
@@ -725,6 +729,8 @@
           "image": "van"
         }
       ],
+      "recap": "Three pumps disappeared before sailing. A private sale turns up in the amended paperwork.",
+      "seek": "Who made the change and the delivery site.",
       "hints": [
         "Follow the carbon number and the destination code separately.",
         "Use 23 for the change, 26 for the writer and 25 for delivery.",
@@ -737,6 +743,7 @@
       "reveal": "Noel Reed changed the name and sent three pumps to the old ice plant on release W9."
     }
   ],
+  "background": "A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.",
   "finale": "Noel Reed was arrested. The five pumps aboard were accounted for. The other three were recovered before resale.",
   "teaser": "A Hilo archivist calls about M-4. One copy of the accounts is already on the move."
 }

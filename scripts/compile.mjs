@@ -17,11 +17,17 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
      assert.ok(!file&&!known.has(id)&&/^[a-z]+$/.test(id))
      known.add(id)
      file={id,name,island,date,number,accused:+portrait,stages}
+   }else if(label==='CASE'){
+     assert.ok(file&&!stages.length&&cells.length===1&&cells[0].split(/\s+/).length<=65)
+     file.background=cells[0]
    }else if(label==='HUNT'){
      const [index,hunt,brief]=cells
      assert.ok(+index>=0&&+index<=3&&hunt.split(/\s+/).length<15)
      stage={partner:+index,hunt,brief,fields:[],routes:[],exhibits:[]}
      stages.push(stage)
+   }else if(label==='RECAP'){
+     assert.ok(stage&&cells.length===2&&cells.join(' ').split(/\s+/).length<=25,row)
+     ;[stage.recap,stage.seek]=cells
    }else if(label==='PICK'){
      const [label,...options]=cells,correct=options.findIndex(s=>s.startsWith('*'))
      assert.equal(options.filter(t=>t.startsWith('*')).length,1)
@@ -63,9 +69,9 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
  const bios=all.filter(e=>e.kind==='interview')
  assert.ok(bios.length>=4&&bios.length<=6)
  assert.ok(bios.some(b=>b.portrait===file.accused))
- assert.ok(file.teaser&&file.finale&&stages.length===3&&count>=30&&count<=40)
+ assert.ok(file.background&&file.teaser&&file.finale&&stages.length===3&&count>=30&&count<=40)
  for(const s of stages){
-    assert.ok(s.fields.length&&s.routes.length&&s.reveal&&s.hints.length===3&&s.misses.length===2)
+    assert.ok(s.recap&&s.seek&&s.fields.length&&s.routes.length&&s.reveal&&s.hints.length===3&&s.misses.length===2)
     for(const r of s.routes){
       assert.ok([2,3].includes(r.length))
       for(const sources of r)assert.ok(new Set(sources).size>=2,'Needs a second source in '+s.hunt)

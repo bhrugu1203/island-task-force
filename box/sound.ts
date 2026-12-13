@@ -3,7 +3,7 @@ let audio:AudioContext|undefined
 let enabled=read('itf.boxes.audio',true)
 export const soundOn=()=>enabled
 export function toggleSound(){enabled=!enabled;write('itf.boxes.audio',enabled);if(!enabled)void audio?.suspend();else fx('paper')}
-export function fx(event:'paper'|'stamp'|'tear'|'pin'|'thread'|'miss'|'chime'|'box'){
+export function fx(event:'paper'|'stamp'|'tear'|'pin'|'thread'|'miss'|'chime'|'rain'|'wash'|'sting'|'door'|'box'){
  if(!enabled)return
  try {
   const a=audio??=new AudioContext()
@@ -28,6 +28,10 @@ export function fx(event:'paper'|'stamp'|'tear'|'pin'|'thread'|'miss'|'chime'|'b
   }
   switch(event){
     case 'paper':rasp(3800,.1,.08);rasp(2900,.13,.056,.07);break
+    case 'rain':rasp(2800,1.85,.12);rasp(6100,1.4,.056,.15);tone(94,59,1.8,.05);break
+    case 'wash':rasp(720,1.7,.148);rasp(1300,1.45,.09,.25);tone(111,77,1.9,.052);break
+    case 'sting':tone(110,73,1.4,.13);tone(165,147,1.2,.072,.04);tone(391,369,.75,.065,.1);break
+    case 'door':rasp(420,.22,.38,.44);tone(148,42,.3,.25,.5);tone(879,440,.064,.07,.81);break
     case 'stamp':tone(158,48,.26,.25);rasp(900,.095,.54);tone(229,88,.09,.08,.08);break
     case 'tear':for(let j=0;j<16;j++)rasp(1900+600*Math.sin(j*4),.032,.25,.022*j);break
     case 'pin':tone(740,280,.085,.09);rasp(1350,.052,.11);break

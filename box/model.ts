@@ -16,6 +16,8 @@ export type Exhibit = {
 }
 export type Question = { label:string, options:string[], correct:number }
 export type Stage = {
+  recap: string
+  seek: string
   hunt: string
   brief: string
   fields: Question[]
@@ -31,6 +33,7 @@ export type CaseFile = {
   id: string
   name: string
   island: string
+  background: string
   date: string
   number: string
   stages: Stage[]

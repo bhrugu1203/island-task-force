@@ -92,6 +92,8 @@
           "caption": "07:11:58   CAM 02"
         }
       ],
+      "recap": "Adrian Bell died on the reef steps. The first report called it an accidental drowning.",
+      "seek": "Time of death and first wave.",
       "hints": [
         "Which came first, the water or the call?",
         "Read the times on the medic’s log and the tide chart.",
@@ -469,6 +471,8 @@
           "sign": "Joell Tan"
         }
       ],
+      "recap": "Adrian died before the water arrived. His shuttle took him to Reef Gate instead of town.",
+      "seek": "Shift times and matching change numbers.",
       "hints": [
         "A desk and a change number tell different stories.",
         "Find the desk in 14 and the change reference in 16.",
@@ -736,6 +740,8 @@
           "stamp": "REVIEWED"
         }
       ],
+      "recap": "Iris took $450 to reroute Adrian. The examiner says a fall killed him.",
+      "seek": "A jacket marking and the local time of the fall.",
       "hints": [
         "The same jacket appears on two people. Check the clocks.",
         "Compare the patch in 27 to 30. Correct the time with 34.",
@@ -748,6 +754,7 @@
       "reveal": "Dean Orr pushed Adrian at 06:29. Ben wore P16 two minutes later. The fall killed Adrian."
     }
   ],
+  "background": "Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.",
   "finale": "Dean Orr was arrested. The original drowning notice was withdrawn. The paid diversion went to a separate review.",
-  "teaser": "A boarding pass tucked into the M-4 file leads to a benefit in Wailea."
+  "teaser": "The M-4 trail leads to Maui. Four months later, a speaker disappears in Wailea."
 }

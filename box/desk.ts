@@ -3,15 +3,15 @@ import {button,icon,seal} from './icons'
 import {paper} from './paper'
 import {reader,viewport} from './reader'
 import './desk.css'
-import {type Progress,submit,letter} from './proof'
-import {partner,answerSheet,hintSheet,resultView,reveal} from './envelopes'
+import {type Progress,type SaveStatus,submit,letter} from './proof'
+import {partner,caseSlip,caseSummary,answerSheet,hintSheet,resultView,reveal} from './envelopes'
 import {fx,toggleSound,soundOn} from './sound'
 
-type Mode='desk'|'board'|'compare'|'notes'|'read'|'answer'|'hint'|'attach'|'sealed'|'report'
+type Mode='desk'|'board'|'compare'|'notes'|'read'|'answer'|'hint'|'attach'|'sealed'|'report'|'recap'
 export interface DeskHost {
   file:CaseFile
   progress:Progress
-  save:()=>void
+  save:()=>SaveStatus
   leave:()=>void
   ending?:(done:()=>void)=>void
   reportButtons?:()=>string
@@ -19,7 +19,7 @@ export interface DeskHost {
 }
 
 export function deskApp(ui:HTMLElement,host:DeskHost){
- const {file,progress:p,save}=host,d=p.desk
+ const {file,progress:p}=host,d=p.desk
  const phase=()=>Math.min(p.proved.length,file.stages.length-1)
  const stage=()=>file.stages[phase()]
  const done=()=>p.proved.length===file.stages.length
@@ -28,25 +28,32 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const find=(id:number)=>all().find(e=>e.id===id)!
  const title=(e:Exhibit)=>num(e.id)+' · '+e.title
  let feedback='',busy=false,transition=0,elapsedFrom=performance.now()
- let page:Mode='desk',from:Mode='desk',hintFrom:Mode='desk',notesFrom:Mode='desk'
+ let page:Mode='desk',from:Mode='desk',toolFrom:Mode='desk'
+ let active=!document.hidden,warning=''
  let turnFrom=0
  let id=0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=0
  let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
  let opened:ReturnType<typeof reader>[]=[]
  function tick(){
    const now=performance.now()
-   if(!done()&&!p.pending&&!document.hidden)p.elapsed+=Math.min(30000,now-elapsedFrom)
-   elapsedFrom=now
+   if(!done()&&!p.pending&&active)p.elapsed+=Math.min(30000,now-elapsedFrom)
+   elapsedFrom=now;active=!document.hidden
  }
- const auto=window.setInterval(()=>{tick();save()},15000)
+ function save(){
+   const status=host.save()
+   const note=status==='changed'?'Another tab saved changes. Reopen from the shelf.':!status?'Storage unavailable. Keep this tab open.':''
+   if(note&&warning!==note&&!disposing&&ui.querySelector('.toast'))toast(note,5300)
+   warning=note
+ }
+ const auto=window.setInterval(()=>{if(active){tick();save()}},15000)
  const pause=()=>{tick();save()}
  document.addEventListener('visibilitychange',pause)
  window.addEventListener('pagehide',pause)
  function tidy(){for(const f of clean)f();clean=[];opened.forEach(r=>r.dispose());opened=[]}
- function toast(message:string){
+ function toast(message:string,ms=2500){
    const box=ui.querySelector('.toast')!
    box.textContent=message
-   clearTimeout(timer);timer=window.setTimeout(()=>box.textContent='',2500)
+   clearTimeout(timer);timer=window.setTimeout(()=>box.textContent='',ms)
  }
  const actionLabel=()=>done()?'Case report':p.answers.length?'My theory':'Pick answer'
  function go(){
@@ -76,11 +83,12 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  function menu(){
    let tools=''
    if(page==='read')tools=`<optgroup label="Document">${fileTools('file0:',id)+opt('pair','Compare with…')}</optgroup>`
-   if(page==='compare')tools=[0,1].map(j=>d.compare[j]?`<optgroup label="${esc(find(d.compare[j]).title)}">${fileTools('file'+j+':',d.compare[j])}</optgroup>`:'').join('')
+   if(page==='compare')tools=[0,1].map(j=>d.compare[j]?`<optgroup label="${esc(find(d.compare[j]).title)}">${opt('swap:'+j,'Change this file')+fileTools('file'+j+':',d.compare[j])}</optgroup>`:'').join('')
    if(page==='board')tools+=opt('undoLink','Remove last string')
    return `<label class="tool-select">${icon('more')}<span>Tools</span>
    <select aria-label="Tools"><option value="" selected disabled>Tools</option>
-   ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):''}
+   ${page!=='recap'?opt('recap','Case recap'):''}
+   ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):done()&&host.ending?opt('reel','Replay ending'):''}
    ${tools}
    <optgroup label="Workspace">${opt('filter','Find a file')+opt('board','Corkboard')+opt('compare','Compare')+opt('notes','Notebook')}</optgroup>
    ${opt('audio',soundOn()?'Mute sound':'Enable sound')+opt('leave','Case shelf')}
@@ -151,11 +159,13 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    return `<div class="reader"><div class="reader-name">${esc(title(find(id)))}<span class="side-indicator"></span></div>${viewport()}</div>`
  }
  function compare(){
+   const choosingSide=d.compare[0]?1:0
    return `<div class="pairview">${[0,1].map(n=>{
     const doc=find(d.compare[n])
-    return `<div class="reader"><div class="swapbar"><select aria-label="Compare file ${n+1}" data-pair="${n}"><option value="0">Choose file ${n+1}</option>
-    ${all().map(e=>`<option value="${e.id}" ${doc===e?'selected':''} ${d.compare[1-n]===e.id?'disabled':''}>${esc(title(e))}</option>`).join('')}</select><span class="side-indicator"></span></div>
-    ${doc?viewport():'<div class="compare-blank">'+icon('compare')+'</div>'}</div>`
+    if(doc)return `<div class="reader"><div class="reader-name">${esc(title(doc))}<span class="side-indicator"></span></div>${viewport()}</div>`
+    const select=`<select aria-label="Compare file ${n+1}" data-pair="${n}"><option value="0" disabled selected>Choose file ${n+1}</option>
+     ${all().filter(e=>e.id!==d.compare[1-n]).map(e=>`<option value="${e.id}">${esc(title(e))}</option>`).join('')}</select>`
+    return `<div class="reader"><div class="compare-blank">${icon('compare')}${n===choosingSide?select:''}</div></div>`
    }).join('')}</div>`
  }
  function readMark(k:number){if(!d.seen.includes(k)){d.seen.push(k);save()}}
@@ -166,7 +176,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const proofCount=()=>p.attached.length<minProof()?'Submit · '+p.attached.length+'/'+minProof():'Submit · '+p.attached.map(num).join(' ')
  function turn(delta:number){
    if(from!=='desk'&&from!=='board')return
-   const list=from==='board'?d.pins:all().filter(filterDocs).map(e=>e.id)
+   const list=from==='board'?d.pins:all().filter(e=>e.id===id||filterDocs(e)).map(e=>e.id)
    const n=list.indexOf(id)+delta
    if(n<0||n>=list.length){toast(delta<0?'First file':'Last file');return}
    turnFrom=delta;action('card:'+list[n])
@@ -177,25 +187,31 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    let body='',bottom=toDesk()+go()
    switch(page){
     case 'desk':
-      body=(choosing?filters():'')+'<div class="surface">'+spread()+'</div>'
-      bottom=(choosing?button('clear','Show all','back'):button('leave','Shelf','back'))+go()
+      body=(choosing?filters():'')+'<div class="surface">'+(!choosing&&!done()?caseSlip(file,stage()):'')+spread()+'</div>'
+      bottom=choosing?button('clear','Back to desk','back'):button('leave','Shelf','back')+go()
       break
     case 'read':
       body=inspect()
-      bottom=button('return',from==='board'?'Board':from==='report'?'Report':'Desk','back')+go()
+      bottom=from==='report'?button('return','Back to report','back','gold'):button('return',from==='board'?'Board':'Desk','back')+go()
       break
     case 'board':
       body=`<div class="boardstatus">${thread?(anchor?'Choose another pin to link or unlink.':'Choose the first pin.'):d.threads.length+' links'}</div><div class="surface">${spread()}</div>`
       bottom=toDesk()+button('thread',thread?'Done':'Red string','thread','gold',d.pins.length<2?'disabled':'')
       break
-    case 'notes':body=notes();bottom=button('notesReturn','Return','back')+go();break
-    case 'compare':body=compare();break
+    case 'notes':body=notes();bottom=button('toolBack','Return','back')+go();break
+    case 'compare':
+      body=compare()
+      if(!d.compare[0]||!d.compare[1])bottom=toDesk()
+      break
     case 'answer':
       body=answerSheet(stage(),p)
       bottom=toDesk()+button('attach','Attach proof','attach','gold',answered()?'':'disabled');break
+    case 'recap':
+      body=caseSummary(file,p)
+      bottom=button('toolBack','Return','back','gold');break
     case 'hint':
       body=hintSheet(stage(),p.hints[phase()]||0)
-      bottom=button('hintReturn','Back','back');break
+      bottom=button('toolBack','Back','back');break
     case 'attach':
       body=`<div class="proof-caption"><b>${instruction()}</b><span>${stage().fields.map((f,n)=>esc(f.options[p.answers[n]])).join('　·　')}</span></div><div class="surface">${spread()}</div>`
       bottom=button('answer','Answer','back')+button('submit',proofCount(),'envelope','gold',p.attached.length<minProof()?'disabled':'');break
@@ -209,6 +225,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(page!=='board'){thread=false;anchor=0}
    ui.className='workspace page-'+page
    ui.innerHTML=content()+'<div class="toast" role="status"></div>'
+   if(warning)toast(warning,5300)
    if(page==='notes'){
      const text=ui.querySelector('textarea')!;text.value=d.notes
      text.oninput=()=>{d.notes=text.value;save()}
@@ -238,6 +255,8 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    const area=ui.querySelector<HTMLElement>('.surface')
    if(area){
      if(slide)area.classList.add('deal')
+     // Reopening a box starts at the briefing. Returning from a file keeps your place.
+     if(slide&&page==='desk')d.scroll=0
      area.scrollTop=page==='desk'?d.scroll:page==='board'?boardScroll:attachScroll
      area.onscroll=()=>{
        if(!area.isConnected)return
@@ -282,9 +301,12 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    switch(cmd){
     case 'leave':dispose();host.leave();return
     case 'report':show('report');return
+    case 'reel':if(host.ending){dispose();host.ending(()=>deskApp(ui,host))}return
     case 'answer':feedback='';show(done()?'report':'answer');return
-    case 'hint':hintFrom=page;show('hint');return
-    case 'hintReturn':show(hintFrom);return
+    case 'hint':case 'notes':case 'recap':
+      if(page!=='hint'&&page!=='notes'&&page!=='recap')toolFrom=page
+      show(cmd);return
+    case 'toolBack':show(toolFrom);return
     case 'takeHint':p.hints[phase()]=Math.min(3,(p.hints[phase()]||0)+1);save();show();return
     case 'attach':
       if(!stage().fields.every((f,i)=>f.options[p.answers[i]])){feedback='Choose one answer for each part.';show();return}
@@ -299,21 +321,19 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       transition=window.setTimeout(()=>{
         busy=false;tick();p.pending=false;choosing=false;filter='all';search='';d.scroll=0;attachScroll=0;save()
         if(done()){
-          fx('chime')
           if(host.ending){dispose();host.ending(()=>deskApp(ui,host));return}
-          show('report')
+          fx('chime');show('report')
         }else {fx('paper');show('desk',true)}
       },matchMedia('(prefers-reduced-motion: reduce)').matches?15:490)
       return
     }
     case 'desk':case 'board':case 'compare':show(cmd);return
-    case 'notes':if(page!=='notes')notesFrom=page;show('notes');return
-    case 'notesReturn':show(notesFrom);return
     case 'return':show(from);return
     case 'filter':choosing=true;show('desk');return
     case 'clear':search='';filter='all';choosing=false;show('desk');return
     case 'file0':case 'file1':fileTool(+cmd.slice(-1),val);return
     case 'pair':d.compare=[id];save();show('compare');return
+    case 'swap':d.compare[k]=0;save();show('compare');return
     case 'audio':toggleSound();ui.querySelector('.tool-select')!.outerHTML=menu();toast(soundOn()?'Sound on':'Sound off');return
     case 'thread':thread=!thread;anchor=0;show();return
     case 'undoLink':d.threads.pop();save();show();return
@@ -345,7 +365,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      if(e.key==='ArrowLeft')turn(-1)
      if(e.key==='ArrowRight')turn(1)
    }
-   if(e.key==='Escape'&&!p.pending)action(page==='read'?'return':page==='attach'?'answer':page==='hint'?'hintReturn':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
+   if(e.key==='Escape'&&!p.pending)action(page==='read'?'return':page==='attach'?'answer':['hint','notes','recap'].includes(page)?'toolBack':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
  }
  window.addEventListener('keydown',keydown)
  function dispose(){
@@ -358,5 +378,6 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    clearTimeout(timer);tidy();ui.onclick=null;ui.onchange=null;save()
  }
  show(p.pending?'sealed':done()?'report':'desk',true)
+ save()
  return dispose
 }

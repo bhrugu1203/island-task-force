@@ -242,6 +242,8 @@
           "stamp": "14 NOV • 16:05"
         }
       ],
+      "recap": "A closure in Puna scattered Meridian’s records. Just one copy contains the bank papers.",
+      "seek": "The complete file’s seal, vehicle and destination.",
       "hints": [
         "A full copy and an index have different seals.",
         "Use the seal on 01, dispatch in 04 and intake in 06.",
@@ -487,6 +489,8 @@
           ]
         }
       ],
+      "recap": "Hilo received the original records. A resignation letter appears to clear the former chair.",
+      "seek": "Who could still sign for the account.",
       "hints": [
         "Leaving one job needn’t end another.",
         "Read 13 beside the rule in 15. Check the November entry in 17.",
@@ -734,6 +738,8 @@
           "sign": "Client services"
         }
       ],
+      "recap": "Mira Vale kept signing authority. The last of the trust money left account M-4.",
+      "seek": "Who sent the transfer and who received it.",
       "hints": [
         "Two almost identical destination numbers lead to different owners.",
         "Trace 25 into the final order in 28 and the credit in 30.",
@@ -746,6 +752,7 @@
       "reveal": "Mira moved the $82,400 balance from the fund behind all three cases into her own account."
     }
   ],
+  "background": "The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.",
   "finale": "Mira Vale was arrested over the diversion of trust funds. The audit supports a financial case. It does not establish who ordered Adrian’s death.",
-  "teaser": "Four boxes closed. A smaller unsorted packet arrives on the daily shelf."
+  "teaser": "Four boxes closed. The Daily Mini-Case awaits on the title screen."
 }

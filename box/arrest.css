@@ -1,0 +1,57 @@
+
+.cinema{background:#101b20;display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate}
+.film-wrap{width:min(100%,110dvh,1120px);background:#0b1419;box-shadow:0 0 28px #0a1016}
+.film-bar,.frames{display:flex;align-items:center;justify-content:space-between;font-family:var(--type);padding:7px 16px;gap:8px}
+.film-bar b{text-transform:uppercase;letter-spacing:.12em}
+.film-bar button{border:1px solid #c4b4977d}
+.projection{overflow:hidden;width:100%;isolation:isolate;background:#202e31}
+.arrest-panel{position:relative;overflow:hidden;aspect-ratio:1.6;background:#202e31}
+.arrest-panel .film{position:absolute;inset:0}
+.slug,.dialogue{position:absolute;background:var(--paper);padding:8px 12px;left:5%;box-shadow:2px 4px #19282b;color:var(--ink);border:2px solid var(--ink);z-index:3}
+.slug{top:5%;font:700 clamp(14px,2.4vw,19px) var(--type);text-transform:uppercase;rotate:-2deg}
+.dialogue{bottom:4%;max-width:89%;font:700 clamp(17px,3.2vw,26px) var(--serif);animation:talk .22s .11s backwards}
+.angle-2 .dialogue{left:auto;right:4%}
+.angle-3 .dialogue{background:var(--ink);color:var(--paper);font-style:italic;right:5%;left:auto;box-shadow:none}
+.frames{min-height:49px}
+.frames i{height:3px;flex:1;background:#767d7261}
+.frames i.passed{background:#e0b363}
+.film :is(.dolly,.arrival,.post,.rain,.roof-light,.door,.show-badge,.suspect-close,.breathe,.eyes,.reflected){transform-box:fill-box;transform-origin:50% 50%}
+.film .dolly{transform-box:view-box;animation:approach 2.6s linear both}
+.angle-2 .dolly{animation:reaction 2.45s ease-out both}
+.angle-3 .dolly{animation:approach 2.4s ease-in-out reverse both}
+.arrival{animation:brake 1.5s cubic-bezier(.2,.66,.24,.95) both}
+.post{animation:near-post 2.5s linear both}
+.rain{animation:wet .86s linear infinite}
+.roof-light{animation:siren .86s alternate infinite}
+.door{animation:shut .54s cubic-bezier(.58,0,.8,.4) both}
+.show-badge{animation:identify .6s ease-out both}
+.suspect-close{animation:turn 2.3s ease-in-out both}
+.cinema .breathe{animation:inhale 1.7s ease-out alternate infinite}
+.cinema .eyes{animation:blink 2s ease-in-out both}
+.reflected{animation:lightpass 2.2s ease-out both}
+@keyframes talk{from{opacity:.1;translate:0 10px}}
+@keyframes approach{from{scale:1.01}to{scale:1.13}}
+@keyframes reaction{from{scale:1}25%{scale:1.14}to{scale:1.24}}
+@keyframes brake{from{translate:-355px 8px}to{translate:0}}
+@keyframes near-post{to{translate:80px}}
+@keyframes wet{to{translate:-45px 135px}}
+@keyframes siren{from{opacity:.3}to{opacity:1}}
+@keyframes shut{from{translate:385px 10px;rotate:12deg}to{translate:0;rotate:0deg}}
+@keyframes identify{from{translate:0 145px;rotate:14deg}to{translate:0;rotate:0deg}}
+@keyframes turn{to{translate:10px 9px;rotate:2.4deg}}
+@keyframes inhale{from{scale:1}to{scale:1.008 1.02}}
+@keyframes blink{0%,48%,57%,100%{scale:1}52%{scale:1 .06}}
+@keyframes lightpass{from{translate:-140px}to{translate:200px}}
+@media(max-aspect-ratio:4/5){
+ .arrest-panel{aspect-ratio:1/1.15}
+ .slug{font-size:14px}
+ .dialogue{font-size:18px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .film-wrap{width:min(100%,130dvh)}
+ .arrest-panel{max-height:calc(100dvh - 90px)}
+ .frames{min-height:25px}
+}
+@media(prefers-reduced-motion:reduce){
+ .film *,.arrest-panel *{animation:none!important}
+}
