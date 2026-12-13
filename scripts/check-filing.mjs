@@ -8,7 +8,7 @@ const {boxes,beginCase,submit,unchanged,submittedFeedback,minimum,makeDaily,proo
  await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'))
 
 let filings=0
-for(const f of [...boxes,...['01','02','03'].map(n=>makeDaily('2026-12-'+n))]){
+for(const f of [...boxes,...['13','14','15','16','17','18','19'].map(n=>makeDaily('2026-12-'+n))]){
  const p=beginCase()
  for(const stage of f.stages){
    const find=k=>stage.exhibits.find(d=>d.id===k)

@@ -1,5 +1,5 @@
 # Island Task Force • Cold Case Unit
-**Released • M1–M7 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
+**Released • M1–M12 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
 
 ## Checkpoint and release
 - Original commit 4ac186f. Clean checkpoint c3c8eb3, tagged v1-task-force on main before editing. Work on casefiles. The previous release is c3b9c51 on gh-pages. Remote origin is the player's GitHub repository bhrugu1203/island-task-force.
@@ -30,7 +30,7 @@ Every milestone gets an updated record here, a browser check and a commit.
 | 02 Trade Winds | Maui | A vanished guest, a disputed pickup and a hidden trust payment | 32 items • full author sheet below |
 | 03 Red Tide | Molokaʻi | A suspicious shipment with conflicting records | 33 items • full author sheet below |
 | 04 Kīlauea | Hawaiʻi Island | Recover the foundation trail and name the controller | 36 items • full author sheet below |
-| Daily | Rotating | A single fair contradiction with independent source pairs | 10 items • three templates below |
+| Daily | Rotating | A single fair contradiction with independent source pairs | 10 items • seven mysteries below |
 
 ## Milestone log
 - Checkpoint complete. No game files changed yet. Initial shell DNS lookup for GitHub unavailable. Recheck with network access before publishing. The local repo contains the expected main and gh-pages commits.
@@ -70,7 +70,8 @@ Adrian Bell went to check an implausible shoreline deed before the reserve vote.
 - Difficulty. A teaches by doing. B and C add sixteen items each. A player can solve entirely from fronts without any tools. Case numbering finalized in M4 before public release.
 ```case
 BOX|black|Black Sand|Oʻahu|18 APR 2019|NS-19-0418|5
-CASE|Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.
+SUBJECT|Adrian Bell|Haleʻiwa|Death inquiry|adrian
+CASE|Adrian came to challenge a shoreline deed. Rescuers found him on the reef steps. The incident report says he drowned. No one checked that account against the shore records.
 HUNT|1|Why couldn’t Adrian have drowned on the steps?|Pick what the times prove.
 RECAP|Adrian Bell died on the reef steps. The first report called it an accidental drowning.|Time of death and first wave.
 PICK|The contradiction|The tide had already gone out|*He died before the water reached him|He left the steps alive
@@ -172,7 +173,8 @@ Wailea, Maui. June Aki goes missing during her family’s benefit. The trust rec
 
 ```case
 BOX|winds|Trade Winds|Maui|17 AUG 2019|WA-19-0817|11
-CASE|June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.
+SUBJECT|June Aki|Wailea|Missing person|june
+CASE|June never took the stage at a fundraiser. Her driver waited outside. June had been reviewing the trust linked to Adrian’s shuttle payment. Her family wants to know where she went.
 HUNT|3|How did June leave the Wailea benefit?|Link June to a vehicle and decode the exit.
 RECAP|June Aki vanished before her speech in Wailea. Her driver waited at the main entrance.|A sighting, an exit and a vehicle.
 PICK|Exit|Garden steps|*Service court|Main drive|Beach path
@@ -244,7 +246,8 @@ Kaunakakai, Molokaʻi. The equipment from June's audit supposedly went back to a
 
 ```case
 BOX|tide|Red Tide|Molokaʻi|03 NOV 2019|KK-19-1103|15
-CASE|A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.
+SUBJECT|Pump shipment|Kaunakakai Wharf|Disputed cargo|cargo
+CASE|The co-op sent water pumps to Maui for repairs. June noticed someone had changed the wharf register. The office copy and the one carried on deck tell different stories.
 HUNT|2|Which boat left berth E2 under another name?|Show the declared name, hull mark and real vessel.
 RECAP|A pump shipment left Kaunakakai Wharf. Someone changed the boat name in the register.|A hull mark and its registered name.
 PICK|Vessel that sailed|Fair Return|*Night Orchid|Blue Kettle|Reef Light
@@ -316,7 +319,8 @@ Hawaiʻi Island. A fictional precautionary closure near a foundation storage bui
 
 ```case
 BOX|lava|Kīlauea|Hawaiʻi Island|14 NOV 2019|HI-19-1114|24
-CASE|The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.
+SUBJECT|Meridian files|Puna|Records inquiry|archive
+CASE|A closure near Kīlauea interrupted the audit of Meridian’s island projects. Staff moved two similar files out of storage. Only the complete one says who could move money from M-4.
 HUNT|3|Where did the complete Meridian archive end up?|Trace the seal to a pouch and receiving office.
 RECAP|A closure in Puna scattered Meridian’s records. Just one copy contains the bank papers.|The complete file’s seal, vehicle and destination.
 PICK|Pouch|40|14|*04|44
@@ -465,3 +469,47 @@ The four-box season remains the product. Keep Look → Pick → Attach, three ph
 ### M8–M10 • Published
 - Published ed83300 as gh-pages 9fb5145. GitHub Pages served that build from 03:06 UTC on December 13, 2026. Anonymous fetches of the public HTML, JavaScript, CSS and icon matched dist byte for byte. Reopened the public title and shelf, confirmed Black Sand remains sealed for the user, and returned to the title with no console errors. Both requested browser tabs remain open.
 - **Next** • Freshen the Daily without changing any previous day, the season, the scoring or the number of screens. Keep the existing ten-file, one-objective format.
+
+### M11 • A week of Daily mysteries, author sheet before implementation
+
+Start with the next Hawaiʻi day, 13 December 2026. Existing links and saves take precedence. The compact JSON for all 2,538 dates from 2020-01-01 through 2026-12-12, concatenated in order from ed83300, hashes to 41f4369a1cc5c0f64c06d4d93b53b8ce62c5f11012a64e086ded62b334bdde43. Freeze that series. The new repeating order is Watermark, One Turn, Dead Air, Mirror Finish, Lost Lei, Short Stack, After Hours. Only one Daily appears at a time. Keep the existing dated address and ten papers. No account, streak, compulsory timer or new menu.
+
+In each new set the ten items below are in author order. Shuffle file numbers with the existing date generator. The three necessary facts are always supplied by one paper from 1 or 6, one from 4 or 9, and one from 3 or 8. This gives eight acceptable proofs. All four decoys are explicitly disprovable. The closing pins describe only confirmed observations. The four stories, props and artwork are original fiction.
+
+**Watermark** • A yellow crate fell in during one of four wharf checks. Which inspection was it? A tide staff reading occurs twice. The direction of the water leaves one matching time. Two levels, each on a rising and a falling tide, with local readings recorded at the four inspections. The station data are invented for the story. Locations are harbors or bays on the six populated islands.
+1. Wharf still with the floating yellow crate and the staff reading. 2. Fish seller remembers an orange bin. 3. Four timed wharf checks, height and direction. 4. Dockhand watched a fresh chalk line become covered or exposed. 5. Yesterday’s shifted checks with a marked date. 6. Scale operator wrote down the reading at the splash. 7. Empty pallet at the loading bay before any checks. 8. Harbor assistant’s independent notebook of the same four levels and trends. 9. Footage review follows the rise or fall in the minutes around the splash. 10. Rain gauge receipt in different units.
+
+**One Turn** • A red bicycle courier dropped a film tin after one turn at a four-way market crossing. Which shop has the tin? The rider travels from a named gate toward the center, turns left or right from the rider’s perspective, then stops at the shop on that arm. Shuffle the four shop names independently of the approach.
+1. Red bike at the inbound gate, shown on a north-up aerial camera diagram. 2. Vendor remembers a different blue bike. 3. Current market map with four shops and compass. 4. Passenger states which way the red bike turned. 5. Outdated shop list from last month. 6. Dispatcher’s copy names the inbound gate. 7. A photograph of a sealed box on the opposite shift. 8. Today’s permit directory by cardinal direction. 9. Courier’s signed note gives the same turn. 10. A previous delivery receipt with a different film number.
+
+**Dead Air** • A single set is silent on the festival recording. Which performer needs to supply a backup? One set per singer and four sets with no repeats. Positions are numbered in show order. A performed immediately before B. C performed immediately before D, after A. Enumerate all orders. Only A B C D fits both statements. Look up the silent set.
+1. Sound desk display identifies the set with no audio. 2. Engineer describes a rehearsal issue. 3. Stage manager puts C directly before D and after A. 4. Cue runner places A immediately before B. 5. Provisional lineup canceled before the show. 6. Engineer’s letter counts completed acts before the gap. 7. Unused morning costumes in the wings. 8. Stagehand’s record independently puts C directly before D and after A. 9. Changeover log gives the consecutive A and B slots without the slot numbers. 10. Spare microphone receipt with an inventory number.
+
+**Mirror Finish** • A paddle bag lost its club patch. Which club should get it back? Two ordered marks are legible in a check-in print. An independent check says whether this bay was photographed directly or through a mirror. Reverse only when appropriate, then use the current club directory. Each pair has a deliberate reverse-order rival.
+1. Illustrated race print shows the two symbols in apparent order. 2. Carrier remembers a color shared by several bags. 3. Club registry gives the physical order on the four patches. 4. Camera log records whether the bay used a direct or reflected view. 5. Expired club list. 6. Artist independently copied the symbol order in a second frame. 7. Photograph of a different bag from practice. 8. Patch maker’s independent key. 9. Banner lettering check for that bay confirms orientation. 10. A bag claim from the other bay.
+
+**Verification plan** • Use the printed evidence to independently reconstruct answers, ensure each fact has a second path, check all four option positions, verify old links and share privacy, and render each new story on phone and desktop using a local date fixture outside the production game.
+
+### M11 • Seven Daily mysteries complete
+- New stories in box/dailyStories.ts, date-based art in box/dailyArt.ts. The same date seeds the drawings, records, order, answer and evidence. No future date can be opened early through the public game. No extra controls, streaks or accounts.
+- In an isolated local date preview outside the production tree I played all four new formats at 390 × 844 or 320 × 640, then each on a second date at 1280 × 830. Checked both rising and falling water, two different approaches, both descriptions of the performers’ order, and direct and mirrored photographs. On the first wharf drawing the crate covered half a number. Moved the callout above it and verified the complete mark on the phone. Checked the optional comparison and the spoiler-free result. No console errors.
+- [Watermark](WharfDaily.jpg) · [One Turn](CrossingDaily.jpg) · [Comparison](DailyComparison.jpg) · [Mirror Finish](MirrorDaily.jpg). The tests reconstruct 1,461 dates from printed observations and explicitly compare alternate records for the new puzzles. The complete order in Dead Air is unique among all 24 permutations. The historical 2,538-date fingerprint matches. All four answer positions occur for each of the seven mysteries. Checked 19 objectives, including 162 combinations of filing images, in addition to all 34,778 season attachment sets. Build passed.
+- **Next** • Make the briefing paper on the desk an obvious direct route to the full story. Use the same recap from Tools. Strengthen the who, where and why of each introduction without putting more mandatory reading on the desk. Stage, verify and publish together.
+
+### M12 • Open the whole file from the brief
+- The short recap is readable but people can miss the longer breakdown in Tools. Turn the same slip into a paper players can lift. Keep Tools → Case recap for use away from the desk. No intermediate tutorial or fourth action button.
+- The four new SUBJECT rows above identify the starting subject, place and type of inquiry. Black Sand gets a new Adrian Bell portrait. Use the same June Aki as the benefit photo, without the clue-bearing accessory. Use a plain pump shipment and records office to establish the other incidents. Keep codes, payment recipients, clothing details and proof labels off the opening cover.
+- Keep only the brief and one search target on the desk. Give the full sheet the initial account, current developments, current hunt, then only proven links. A daily brief needs the explicit date so friends can tell which puzzle they opened. Verify all four covers and the link from a saved game.
+
+### M12 • Illustrated case covers complete
+- [Opening desk](NewBriefing.jpg) · [Desktop](BriefingDesktop.jpg) · [Black Sand](CaseCover.jpg) · [Trade Winds](JuneCover.jpg) · [Red Tide](WharfCover.jpg) · [Kīlauea](HiloCover.jpg). Tap anywhere on the brief to get the real cover sheet. Return restores the desk and keyboard focus. Tools still opens the same file inside an exhibit. Each Daily now prints the date on the paper and its cover.
+- [After a finding](CaseInProgress.jpg) the original incident stays on top. New developments appear with the next search target above the player’s prior evidence. No unearned conclusions appear. Time of death and first wave are both facts with alternate sources, so the opening does not prescribe a particular paper.
+- Tested a clean run through all four boxes at 390 × 844 and filed alternative combinations, then opened the December 12 Daily from Kīlauea. The slow shop clock, pickup slip and handwritten roster worked. Each report kept exactly the records used. Saved briefing and keyboard return also worked. No errors in the browser console.
+- Narrow widths split the incident number. Grouped date and incident separately. The opening desk had 12–13 pixels of unnecessary vertical scroll on laptops. Removed the assumed slip heights and measured the actual opening layout at 320 × 640, 375 × 667, 375 × 812, 390 × 844, 414 × 896, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 830 and 1440 × 900. All four exhibits and labels fit without scrolling after the deal. Also checked 1280 × 720. No extra controls added.
+- These are scripted browser checks with known answers. Real player time, unaided solve rate and physical two-finger feel remain unmeasured.
+- **Next** • Check a clean install, then publish M11 and M12 and verify the live bundle.
+
+### M11–M12 • Published
+- Built from a clean archive of 6102a9e with the locked dependencies and no network install. The complete test suite passed. Every file in the rebuilt dist directory matched the working build.
+- Published 6102a9e as gh-pages 8c325a0. Anonymous requests to https://bhrugu1203.github.io/island-task-force/ returned matching HTML, script, stylesheet, cover image and seal on December 13, 2026 at 03:28 UTC. The title and four-box shelf loaded with no console errors. Returned to the title without starting a case in the public profile.
+- **Next** • Run a print check. Tests already cover syntax, proofs and manuscript, but cannot detect an obscured time, a clipped word or the wrong illustration. Use a local, unpublished gallery of the real sheets and the actual browser fonts. Prioritize legibility of evidence and preserve the current interaction count.

@@ -6,6 +6,7 @@ export type Exhibit = {
   body: string
   back: string
   image?: string
+  panel?: string[]
   alt?: string
   circle?: number
   portrait?: number
@@ -35,6 +36,7 @@ export type CaseFile = {
   name: string
   island: string
   background: string
+  subject?:{name:string,location:string,inquiry:string,print:string}
   date: string
   number: string
   stages: Stage[]

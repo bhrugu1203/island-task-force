@@ -1,5 +1,6 @@
 import type {Exhibit} from './model'
 import {ink,ivory,coral,hatched,group,rect,line,path,circle,print,grainPlate} from './draw'
+import {dailyArt} from './dailyArt'
 import {shore} from './shore'
 import {wharf} from './wharf'
 import {hilo} from './hilo'
@@ -17,7 +18,7 @@ const dailyScale=rect(0,0,400,300,'#9ca797')+rect(45,197,332,60,ink)+
   rect(128,210,144,32,'#b3d4be')+print(201,234,'GROSS • kg',20)
 const scenes:Record<string,string>={...shore,...wailea,...wharf,...hilo,dailyParcel,dailyScale}
 export function plan(d:Exhibit){
- const art=scenes[d.image!]
+ const art=d.panel?dailyArt[d.image!]?.(d.panel):scenes[d.image!]
  if(!art)throw new Error('Missing art for '+d.title)
  return art
 }

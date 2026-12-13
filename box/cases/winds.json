@@ -747,7 +747,13 @@
       }
     }
   ],
-  "background": "June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.",
+  "subject": {
+    "name": "June Aki",
+    "location": "Wailea",
+    "inquiry": "Missing person",
+    "print": "june"
+  },
+  "background": "June never took the stage at a fundraiser. Her driver waited outside. June had been reviewing the trust linked to Adrian’s shuttle payment. Her family wants to know where she went.",
   "finale": "Owen Moss was arrested over the demand. June delivered the missing trust records herself. No family money changed hands.",
   "teaser": "June’s audit flags a disputed pump shipment at Kaunakakai Wharf."
 }

@@ -780,7 +780,13 @@
       }
     }
   ],
-  "background": "Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.",
+  "subject": {
+    "name": "Adrian Bell",
+    "location": "Haleʻiwa",
+    "inquiry": "Death inquiry",
+    "print": "adrian"
+  },
+  "background": "Adrian came to challenge a shoreline deed. Rescuers found him on the reef steps. The incident report says he drowned. No one checked that account against the shore records.",
   "finale": "Dean Orr was arrested. The original drowning notice was withdrawn. The paid diversion went to a separate review.",
   "teaser": "The M-4 trail leads to Maui. Four months later, a speaker disappears in Wailea."
 }

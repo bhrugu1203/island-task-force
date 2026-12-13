@@ -1,3 +1,4 @@
+import {newMystery} from './dailyStories'
 import {type CaseFile,type Exhibit,type Question,num} from './model'
 import {beginCase,guardSave} from './proof'
 import {read,write} from './model'
@@ -18,8 +19,15 @@ const cast=[
 ] as const
 const locations=[['Oʻahu','Kaimukī'],['Kauaʻi','Hanalei'],['Lānaʻi','Lānaʻi City'],['Maui','Kīhei'],['Hawaiʻi Island','Hilo'],['Molokaʻi','Kaunakakai']]
 const months='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ')
+const harbors=['Honolulu Harbor','Hanalei Bay','Mānele Harbor','Kahului Harbor','Hilo Bay','Kaunakakai Wharf']
+const launch=Date.UTC(2026,11,13)/86400000
+const week=[3,4,5,6,1,2,0]
+export function edition(day:string){
+ const n=Date.parse(day)/86400000
+ return n<launch?n%3:week[(n-launch)%week.length]
+}
 type Copy=Omit<Exhibit,'id'>
-type Props=Partial<Pick<Exhibit,'sign'|'rows'|'stamp'|'caption'|'image'|'portrait'>>
+type Props=Partial<Pick<Exhibit,'sign'|'rows'|'stamp'|'caption'|'image'|'portrait'|'panel'|'alt'>>
 function doc(kind:string,title:string,source:string,body:string,back:string,props:Props={}):Copy{
  return {kind,title,source,body,back,...props}
 }
@@ -37,12 +45,13 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
    return out
  }
  const [year,month,date]=day.split('-')
- const [island,town]=locations[roll(locations.length)]
+ const version=edition(day)
+ const site=roll(locations.length)
+ const [island,town]=locations[site]
  const people=shuffle(cast),names=people.slice(0,4).map(person=>String(person[0]))
  const ix=roll(4),other=(ix+1)%4
  const interview=(who:number,role:string,speech:string,back:string)=>doc('interview',people[who][0],role,'“'+speech+'”',back,{portrait:people[who][1]})
  const printed=day.split('-').join('').slice(2)
- const version=Math.floor(Date.parse(day)/86400000)%3
  let recap='',seek='',background=''
  let link:CaseFile['stages'][number]['link']
  let name='',hunt='',brief='',why='',nudge='',label='',solution='',options=names,items:Copy[]=[]
@@ -101,7 +110,7 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
     doc('log','Ribbon invoice','Studio supply','Ribbon colors by wearer. One evening order only.','The costume maker initialed each length before collection.',{rows:shuffle(names.map((n,i)=>[colors[i],n]))}),
     doc('report','Cabinet check','Theater office','Empty spare cabinet. The stage door box was the only delivery still unclaimed after curtain.','Delivery checks were recorded before the cast left.',{stamp:'CLOSED'})
    ]
- }else{
+ }else if(version===2){
    recap='A school sent drawings to the gallery. The crate arrived lighter than expected.'
    seek='The original count and the actual load.'
    background=`Students in ${town} packed bundles of drawings for an exhibit. The gallery flagged crate ${lot} when it came off the truck. The club wants the shortage checked against its shipping records.`
@@ -127,6 +136,10 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
     doc('receipt','Receiving bay','Second scale','Loaded crate as received. No missing contents added before this weighing.','The check took place on the indoor scale.',{rows:[['Crate',lot],['Gross',weight(gross)],['Checked','11:03']]}),
     doc('receipt','Packing deposit','Art club','Refundable price per empty box.','The price does not depend on the weight.',{rows:[['Crate',lot],['Deposit','$10.00'],['Status','Paid']]})
    ]
+ }else{
+   const story=newMystery(version,{town:version===3?harbors[site]:town,lot,ix,names,roll,shuffle,doc,interview,
+     signature:n=>people[n][0]})
+   ;({name,recap,seek,background,hunt,label,brief,solution,why,nudge,items,options,link}=story)
  }
  const order=shuffle(items.map((_,i)=>i))
  const exhibits=order.map((k,i)=>({...items[k],id:i+1}))

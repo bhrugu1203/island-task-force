@@ -36,6 +36,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  let reverse=!!start.back
  let turnFrom=0
  let citation:{from:Mode,id:number,reverse:boolean,scroll:number}|undefined
+ let briefFocus=false
  let id=start.file??0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=start.offset??0
  let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
  let opened:ReturnType<typeof reader>[]=[]
@@ -384,9 +385,13 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'reel':if(host.ending){dispose();host.ending(()=>deskApp(ui,host))}return
     case 'answer':feedback='';show(done()?'report':'answer');return
     case 'hint':case 'notes':case 'recap':
+      if(page==='desk')briefFocus=cmd==='recap'&&document.activeElement?.matches('.brief-slip:focus-visible')===true
       if(page!=='hint'&&page!=='notes'&&page!=='recap')toolFrom=page
       show(cmd);return
-    case 'toolBack':show(toolFrom);return
+    case 'toolBack':
+      show(toolFrom)
+      if(toolFrom==='desk'&&briefFocus)ui.querySelector<HTMLElement>('.brief-slip')?.focus({preventScroll:true})
+      briefFocus=false;return
     case 'takeHint':p.hints[phase()]=Math.min(3,(p.hints[phase()]||0)+1);save();show();return
     case 'attach':
       if(!stage().fields.every((f,i)=>f.options[p.answers[i]])){feedback='Choose one answer for each part.';show();return}

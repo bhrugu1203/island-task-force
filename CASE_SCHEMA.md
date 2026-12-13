@@ -9,6 +9,7 @@ Each row uses a vertical bar between cells. An exhibit’s attribute list uses a
 | First cell | Following cells in order |
 | --- | --- |
 | BOX | Lowercase identifier, title, island, incident date, incident number, accused portrait index |
+| SUBJECT | Opening subject, location, inquiry type and a registered illustration without answer details |
 | CASE | Spoiler-free opening account, at most 65 words |
 | HUNT | Partner index 0–3, current question, short filing instruction |
 | RECAP | What happened, what to look for. At most 25 words together. Include only available facts |
@@ -37,6 +38,6 @@ Each sheet uses a 360 × 480 coordinate system. Draw a new 400 × 300 plate in t
 - Use only records already available in the current packet or an earlier one. Keep alternative paths independent of optional tools.
 - Recaps and the objective can guide the search. Do not include numbers of required documents or a solution for the current hunt. Hints are separate.
 - Every label and explanation must be supported by every valid combination for that group. Use an exact observation or a short inference. Keep new background information in the next brief.
-- The Daily generator in `box/daily.ts` rotates a single objective and ten documents by the date in Hawaiʻi. Keep date seeds stable when revising descriptive copy. The tests reconstruct answers from the actual evidence.
+- The Daily generator in `box/daily.ts` rotates a single objective and ten documents by the date in Hawaiʻi. Keep date seeds stable when revising descriptive copy. The tests reconstruct answers from the actual evidence. The seven-day sequence starts on December 13, 2026 in Hawaiʻi. The prior date generator is preserved. New stories in `box/dailyStories.ts` supply six proof records and four decoys in author order. When the visible illustration varies by date, put its variables in `panel` and draw them with `box/dailyArt.ts`. Supply the same information through a caption or an accessible description.
 
 After generation, use `npm test` and `npm run build`. Check a fresh browser profile, file turns, a wrong filing, a different valid proof, reloading a sealed envelope and the closing report. Review both portrait and landscape.
