@@ -3,7 +3,8 @@ import {emptyDesk, type Stage, type CaseFile} from './model'
 export function beginCase(){
   return {
     desk:emptyDesk(), proved:[] as number[][], wrong:0, hints:[] as number[],
-    answers:[] as number[], attached:[] as number[], elapsed:0, pending:false
+    answers:[] as number[], attached:[] as number[], elapsed:0, pending:false,
+    rejected:undefined as string|undefined
   }
 }
 export type Progress=ReturnType<typeof beginCase>
@@ -26,15 +27,36 @@ export function validate(stage:Stage,answers:number[],ids:number[]){
   if(stage.fields.some((f,k)=>answers[k]!==f.correct))return stage.misses[1]||'Check your conclusion against those records.'
   return ''
 }
+// A double tap or a reload must not charge the same failed filing twice.
+const signature=(p:Progress)=>JSON.stringify([p.proved.length,p.answers,p.attached.slice().sort((a,b)=>a-b)])
+export const unchanged=(p:Progress)=>!!p.rejected&&p.rejected===signature(p)
+export const minimum=(stage:Stage)=>Math.min(...stage.routes.map(route=>route.length))
+
+export function submittedFeedback(stage:Stage,p:Progress){
+  if(!unchanged(p))return ''
+  if(validSources(stage,p.attached))return stage.misses[1]||'Check your conclusion against those records.'
+  if(!p.attached.every(id=>stage.exhibits.some(d=>d.id===id))&&
+     stage.routes.flat(2).every(id=>stage.exhibits.some(d=>d.id===id)))
+    return 'That includes an earlier packet. Check this one again.'
+  if(p.attached.length===3&&p.attached.some(n=>validSources(stage,p.attached.filter(id=>id!==n))))
+    return 'One of these files doesn’t support your finding.'
+  if(stage.routes.every(route=>route.some(group=>p.attached.filter(id=>group.includes(id)).length>1)))
+    return 'Two records repeat one fact. We need a different link.'
+  return stage.misses[0]
+}
 export function submit(file:CaseFile,p:Progress){
   const stage=file.stages[p.proved.length]
   if(p.pending||!stage)return 'Envelope already cleared.'
   const mistake=validate(stage,p.answers,p.attached)
   if(mistake){
-    if(p.attached.length>=2&&stage.fields.every((f,i)=>f.options[p.answers[i]]))p.wrong++
+    if(p.attached.length>=minimum(stage)&&stage.fields.every((f,i)=>f.options[p.answers[i]])){
+      if(!unchanged(p))p.wrong++
+      p.rejected=signature(p)
+      return submittedFeedback(stage,p)
+    }
     return mistake
   }
-  p.proved.push(p.attached.slice());p.pending=true
+  p.proved.push(p.attached.slice());p.pending=true;p.rejected=undefined
   p.answers=[];p.attached=[]
   return ''
 }

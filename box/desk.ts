@@ -4,7 +4,8 @@ import {paper} from './paper'
 import {matches,restore,nextInPacket} from './place'
 import {reader,viewport} from './reader'
 import './desk.css'
-import {type Progress,type SaveStatus,submit,letter} from './proof'
+import {type Progress,type SaveStatus,submit,letter,minimum,submittedFeedback,unchanged} from './proof'
+import {inspectButtons,proofBar,proofActions,proofSlips,instruction} from './tray'
 import {partner,caseSlip,caseSummary,answerSheet,hintSheet,resultView,reveal} from './envelopes'
 import {fx,toggleSound,soundOn} from './sound'
 
@@ -30,7 +31,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const title=(e:Exhibit)=>num(e.id)+' · '+e.title
  let feedback='',busy=false,transition=0,elapsedFrom=performance.now()
  let page:Mode='desk',from:Mode='desk',toolFrom:Mode='desk'
- let active=!document.hidden,warning=''
+ let active=!document.hidden,warning='',proofSearch=false,proofQuery=''
  const start=restore(file,p)
  let reverse=!!start.back
  let turnFrom=0
@@ -94,7 +95,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    ${page!=='recap'?opt('recap','Case recap'):''}
    ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):done()&&host.ending?opt('reel','Replay ending'):''}
    ${tools}
-   <optgroup label="Workspace">${opt('filter','Find a file')+opt('board','Corkboard')+opt('compare','Compare')+opt('notes','Notebook')}</optgroup>
+   <optgroup label="Workspace">${opt('filter',page==='attach'&&proofSearch?'Close search':'Find a file')+opt('board','Corkboard')+opt('compare','Compare')+opt('notes','Notebook')}</optgroup>
    ${opt('audio',soundOn()?'Mute sound':'Enable sound')+opt('leave','Case shelf')}
    </select></label>`
  }
@@ -114,16 +115,19 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    const k=e.id,tilt=[-3,2,-1,4,-3,2,3,-4,1,-2,3,-1][(k-1)%12]
    const pin=d.pins.includes(k),read=d.seen.includes(k),attaching=page==='attach'
    const selecting=thread||attaching,checked=thread?anchor===k:p.attached.includes(k)
-   const tag=selecting?'label':'a'
+   const tag=attaching?'div':thread?'label':'a'
    const desc=esc(title(e))
+   const link=`href="#file-${k}" data-action="card:${k}" aria-label="${desc}"`
    return `<${tag} class="paper-card ${e.kind} ${read?'seen':''} ${pin?'pinned':''} ${selecting?'selecting':''}" data-card="${k}" style="--angle:${tilt}deg;--delay:${Math.min(8,k%11)*30}ms"
-    ${selecting?'':'href="#file-'+k+'" data-action="card:'+k+'" aria-label="'+desc+'"'}>
-     ${selecting?`<input type="checkbox" data-source="${k}" aria-label="${desc}" ${checked?'checked':''}>`:''}
+    ${selecting?'':link}>
+     ${selecting?`<input type="checkbox" id="exhibit-${k}" data-source="${k}" aria-label="${desc}" ${checked?'checked':''}>`:''}
+     ${attaching?`<a class="preview-link" ${link}>`:''}
      <span class="miniature">
       <span class="artifact">${miniature(e)}</span>
       ${pin?'<i class="tack"></i>':k%3===1?'<i class="tape"></i>':k%3===2?'<i class="clip"></i>':''}
      </span>
      <span class="caption"><b>${num(k)}</b>${esc(e.title)}${read&&!selecting?icon('check'):''}</span>
+     ${attaching?'</a>':''}
    </${tag}>`
  }
  function filters(){
@@ -141,10 +145,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    }
  }
  function spread(){
-   const list=page==='board'?d.pins.map(find):page==='attach'?all():all().filter(filterDocs)
+   const list=page==='board'?d.pins.map(find):page==='attach'?all().filter(e=>matches(e,proofQuery)):all().filter(filterDocs)
    if(!list.length)return page==='board'?`<div class="empty">${icon('pin')}<h2>No pins yet</h2><p>Open any file. Choose Tools → Pin to board.</p></div>`:
     '<div class="empty">No matches. Try a name or #05.</div>'
-   if(page!=='board'&&!choosing&&(batches().length>1||list.length>4)){
+   if((page==='desk'&&!choosing||page==='attach'&&!proofQuery)&&(batches().length>1||list.length>4)){
      return batches().map(packet=>{
        const docs=packet.exhibits,opened=docs.filter(e=>d.seen.includes(e.id)).length
        const index=file.stages.indexOf(packet)
@@ -194,11 +198,12 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  }
  function readMark(k:number){if(!d.seen.includes(k))d.seen.push(k)}
  const toDesk=()=>button('desk','Desk','back')
- const minProof=()=>Math.min(...stage().routes.map(r=>r.length))
- const instruction=()=>p.attached.length>=minProof()?p.attached.length+' attached':'Tap '+(minProof()===3?'3':'2–3')+' files'
  const answered=()=>stage().fields.every((f,i)=>!!f.options[p.answers[i]])
- const proofCount=()=>p.attached.length<minProof()?'Submit · '+p.attached.length+'/'+minProof():'Submit · '+p.attached.map(num).join(' ')
- const browseList=()=>from==='board'?d.pins:from==='desk'?all().filter(e=>e.id===id||filterDocs(e)).map(e=>e.id):[]
+ function browseList(){
+   if(from==='board')return d.pins
+   if(from!=='desk'&&from!=='attach')return []
+   return all().filter(e=>e.id===id||(from==='attach'?matches(e,proofQuery):filterDocs(e))).map(e=>e.id)
+ }
  function turn(delta:number){
    const list=browseList()
    if(!list.length)return
@@ -217,7 +222,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       break
     case 'read':
       body=inspect()
-      bottom=from==='report'?button('return','Back to report','back','gold'):button('return',from==='board'?'Board':'Desk','back')+go()
+      bottom=from==='attach'?inspectButtons(id,p):from==='report'?button('return','Back to report','back','gold'):button('return',from==='board'?'Board':'Desk','back')+go()
       break
     case 'board':
       body=`<div class="boardstatus">${thread?(anchor?'Choose another pin to link or unlink.':'Choose the first pin.'):d.threads.length+' links'}</div><div class="surface">${spread()}</div>`
@@ -238,12 +243,15 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       body=hintSheet(stage(),p.hints[phase()]||0)
       bottom=button('toolBack','Back','back');break
     case 'attach':
-      body=`<div class="proof-caption"><b>${instruction()}</b><span>${stage().fields.map((f,n)=>esc(f.options[p.answers[n]])).join('　·　')}</span></div><div class="surface">${spread()}</div>`
-      bottom=button('answer','Answer','back')+button('submit',proofCount(),'envelope','gold',p.attached.length<minProof()?'disabled':'');break
+      feedback=submittedFeedback(stage(),p)
+      body=proofBar(stage(),p,find)+(proofSearch?`<div class="filters"><input type="search" aria-label="Find exhibit" placeholder="Word, name or #05" value="${esc(proofQuery)}"></div>`:'')+
+        `<div class="surface">${spread()}</div>`
+      bottom=proofActions(stage(),p);break
    }
    return top()+body+`<div class="dock"><div class="feedback">${feedback?partner(stage().partner,feedback):''}</div><div class="dock-buttons">${bottom}</div></div>`
  }
  function show(mode:Mode=page,slide=false){
+   const keyboard=ui.contains(document.activeElement)&&document.activeElement?.matches(':focus-visible')
    const returnTo=page==='read'&&mode===from?id:0
    tidy()
    if(mode!==page)feedback=''
@@ -280,6 +288,15 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      })
    }
    if(page==='board')wires()
+   if(proofSearch&&page==='attach'){
+     const input=ui.querySelector<HTMLInputElement>('.filters input')!
+     input.oninput=()=>{
+       proofQuery=input.value
+       const surface=ui.querySelector<HTMLElement>('.surface')!
+       surface.innerHTML=spread();surface.scrollTop=0
+     }
+     input.onkeydown=e=>{if(e.key==='Enter')input.blur()}
+   }
    if(choosing&&page==='desk'){
      const searchBox=ui.querySelector('input')!,filterBox=ui.querySelector<HTMLSelectElement>('.filters select')!
      const redraw=()=>{
@@ -298,6 +315,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      if(returnTo){
        const previous=area.querySelector<HTMLElement>('[data-card="'+returnTo+'"]')
        previous?.scrollIntoView({block:'nearest',inline:'nearest'})
+       if(keyboard&&previous)(previous.querySelector<HTMLElement>('.preview-link')??previous).focus({preventScroll:true})
      }
      area.onscroll=()=>{
        if(!area.isConnected)return
@@ -309,6 +327,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
        }
      }
    }
+   if(keyboard&&page==='read')ui.querySelector<HTMLElement>('.viewport')?.focus({preventScroll:true})
    if(!disposing)save()
  }
  function fileTool(n:number,which:string){
@@ -325,24 +344,35 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      if(!anchor||anchor===k){anchor=anchor?0:k;show();return}
      fx('thread');const add=toggleThread(d,anchor,k);anchor=0;save();show()
      toast(add?'Linked':'String removed')
-   }else if(page==='attach'){
-     if(!el.checked)p.attached=p.attached.filter(n=>n!==k)
-     else if(p.attached.length<3)p.attached.push(k)
-     else {el.checked=false;toast('Three files attached. Uncheck one first.');return}
-     feedback='';ui.querySelector('.feedback')!.replaceChildren()
-     fx('pin');save()
-     const btn=ui.querySelector('[data-action="submit"]')!
-     btn.querySelector('span')!.textContent=proofCount()
-     btn.setAttribute('aria-label',proofCount())
-     btn.toggleAttribute('disabled',p.attached.length<minProof())
-     ui.querySelector('.proof-caption b')!.textContent=instruction()
+   }else if(page==='attach')changeProof(k,el.checked)
+ }
+ function changeProof(k:number,checked:boolean){
+   const input=ui.querySelector<HTMLInputElement>('#exhibit-'+k)
+   if(checked&&p.attached.length===3){
+     if(input)input.checked=false
+     toast('Three files attached. Uncheck one first.');return
+   }
+   if(!checked)p.attached=p.attached.filter(n=>n!==k)
+   else if(!p.attached.includes(k))p.attached.push(k)
+   fx('pin')
+   if(page==='read'){show('attach');return}
+   if(input)input.checked=checked
+   save()
+   feedback=submittedFeedback(stage(),p)
+   ui.querySelector('.feedback')!.innerHTML=feedback?partner(stage().partner,feedback):''
+   ui.querySelector('.dock-buttons')!.innerHTML=proofActions(stage(),p)
+   ui.querySelector('.proof-caption b')!.textContent=instruction(stage(),p)
+   ui.querySelector('.slips')!.innerHTML=proofSlips(stage(),p,find)
+   if(checked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     ui.querySelector('.slips [for="exhibit-'+k+'"]')?.animate(
+        [{translate:'0 12px',rotate:'-5deg',opacity:.25},{translate:'0',rotate:'0deg',opacity:1}],{duration:175,easing:'ease-out'})
    }
  }
  function action(code:string){
    if(busy)return
    const [cmd,val]=code.split(':'),k=+val
    if(cmd==='card'||cmd==='source')fx('paper')
-   else if(cmd!=='submit'&&cmd!=='openSeal')fx('pin')
+   else if(!['submit','openSeal','toggle','remove'].includes(cmd))fx('pin')
    switch(cmd){
     case 'leave':dispose();host.leave();return
     case 'report':show('report');return
@@ -356,15 +386,18 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'attach':
       if(!stage().fields.every((f,i)=>f.options[p.answers[i]])){feedback='Choose one answer for each part.';show();return}
       show('attach');return
+    case 'toggle':changeProof(k,!p.attached.includes(k));return
+    case 'remove':changeProof(k,false);return
     case 'submit':
-      if(p.attached.length<Math.min(...stage().routes.map(r=>r.length))){toast('Check the files that support your answer.');return}
+      if(unchanged(p))return
+      if(p.attached.length<minimum(stage())){toast('Check the files that support your answer.');return}
       tick();feedback=submit(file,p);save()
       if(feedback){fx('miss');show();return}
       fx('stamp');show('sealed');return
     case 'openSeal':{
       busy=true;fx('tear');ui.querySelector('.verdict')!.classList.add('torn')
       transition=window.setTimeout(()=>{
-        busy=false;tick();p.pending=false;choosing=false;filter='all';search='';d.scroll=0;attachScroll=0;save()
+        busy=false;tick();p.pending=false;choosing=false;filter='all';search='';d.scroll=0;attachScroll=0;proofQuery='';proofSearch=false;save()
         if(done()){
           if(host.ending){dispose();host.ending(()=>deskApp(ui,host));return}
           fx('chime');show('report')
@@ -374,7 +407,14 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     }
     case 'desk':case 'board':case 'compare':show(cmd);return
     case 'return':show(from);return
-    case 'filter':choosing=true;show('desk');return
+    case 'filter':
+      if(page==='attach'||page==='read'&&from==='attach'){
+        proofSearch=page==='read'||!proofSearch
+        if(!proofSearch)proofQuery=''
+        attachScroll=0;show('attach')
+      }else {choosing=true;d.scroll=0;show('desk')}
+      ui.querySelector<HTMLInputElement>('.filters input')?.focus()
+      return
     case 'clear':search='';filter='all';choosing=false;d.scroll=0;show('desk');return
     case 'file0':case 'file1':fileTool(+cmd.slice(-1),val);return
     case 'pair':d.compare=[id];save();show('compare');return
@@ -410,7 +450,8 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      if(e.key==='ArrowLeft')turn(-1)
      if(e.key==='ArrowRight')turn(1)
    }
-   if(e.key==='Escape'&&!p.pending)action(page==='read'?'return':page==='attach'?'answer':['hint','notes','recap'].includes(page)?'toolBack':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
+   if(e.key==='Escape'&&!p.pending&&!(e.target instanceof HTMLInputElement&&e.target.type==='search'&&e.target.value))
+     action(page==='read'?'return':page==='attach'?proofSearch?'filter':'answer':['hint','notes','recap'].includes(page)?'toolBack':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
  }
  window.addEventListener('keydown',keydown)
  function dispose(){
