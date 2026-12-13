@@ -1,7 +1,8 @@
 import {type CaseFile,type Exhibit,changePin,toggleThread,esc,num} from './model'
 import {button,icon,seal} from './icons'
 import {paper} from './paper'
-import {matches,restore,nextInPacket} from './place'
+import {markSearch,matches} from './find'
+import {restore,nextInPacket} from './place'
 import {reader,viewport} from './reader'
 import './desk.css'
 import {type Progress,type SaveStatus,submit,letter,minimum,submittedFeedback,unchanged} from './proof'
@@ -128,7 +129,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      ${selecting?`<input type="checkbox" id="exhibit-${k}" data-source="${k}" aria-label="${desc}" ${checked?'checked':''}>`:''}
      ${attaching?`<a class="preview-link" ${link}>`:''}
      <span class="miniature">
-      <span class="artifact">${miniature(e)}</span>
+      <span class="artifact">${markSearch(miniature(e),attaching?proofQuery:page==='desk'?search:'')}</span>
       ${pin?'<i class="tack"></i>':k%3===1?'<i class="tape"></i>':k%3===2?'<i class="clip"></i>':''}
      </span>
      <span class="caption"><b>${num(k)}</b>${esc(e.title)}${read&&!selecting?icon('check'):''}</span>
@@ -283,7 +284,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      opened.push(reader(el,file,find(id),d,save,browseList().length>1?turn:undefined,back=>{
        reverse=back
        if(!citation&&d.place?.view==='read')d.place.back=back
-     },reverse))
+     },reverse,from==='attach'?proofQuery:from==='desk'?search:''))
      if(turnFrom&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelector('.piece')!.animate(
        [{translate:(turnFrom*85)+'px 0',opacity:.5},{translate:'0 0',opacity:1}],{duration:170,easing:'ease-out'})
      turnFrom=0

@@ -1,4 +1,5 @@
 import {likeness} from '../ink'
+import {printLabels} from './find'
 import {type Exhibit, type Side, type Stroke, type CaseFile,num,esc} from './model'
 import {place,photo,plan,rect,txt,line,path,group,many,circle,ink,coral,ivory} from './plates'
 
@@ -129,6 +130,15 @@ export function paper(file:CaseFile,d:Exhibit,side:Side,strokes:Stroke[]=[],thum
       (d.sign?signature(24,407,160,d.sign,d.id):'')+footer
   }
   const wear=d.id%4===0&&kind!=='photo'?`<g opacity=".12">${many(6,j=>`<circle cx="${319+j%2}" cy="${335+j%3}" r="${62+j*.8}" stroke="#884725" stroke-width="${.8+j%2}" fill="none" stroke-dasharray="${67+j} 10 27 5"/>`)}</g>`:''
-  const label=back?d.back:[title,d.source,d.caption,d.alt,...rows.flat(),d.body,d.sign].filter(Boolean).join(' • ')
+  let label=''
+  if(!thumb){
+    label=back?d.back:[title,d.source,d.caption,d.alt,...rows.flat(),d.body,d.stamp,d.sign].filter(Boolean).join(' • ')
+    if(!back){
+      const plain=(s:string)=>s.toLowerCase().replace(/[^\p{Letter}\d]+/gu,' ').trim()
+      const spoken=plain(label)
+      const more=printLabels(d).filter(word=>word.length>1&&!spoken.includes(plain(word)))
+      if(more.length)label+=' • '+[...new Set(more)].join(' • ')
+    }
+  }
   return `<svg class="sheet" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" ${thumb?'aria-hidden="true"':'role="img" aria-label="'+esc(label)+'"'}>${base}${face}${fold}${wear}<g class="marks">${markSvg(strokes)}</g></svg>`
 }

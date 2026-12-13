@@ -1,4 +1,4 @@
-import {type Bookmark,type CaseFile,type Exhibit,type Stage,num} from './model'
+import {type Bookmark,type CaseFile,type Stage} from './model'
 import type {Progress} from './proof'
 
 export function restore(file:CaseFile,p:Progress):Bookmark{
@@ -16,16 +16,6 @@ export function restore(file:CaseFile,p:Progress):Bookmark{
   }
   if(mark.view==='attach'&&complete||mark.view==='answer')return mark
   return atDesk
-}
-
-const normalize=(value:string)=>value.normalize('NFD').replace(/\p{Mark}|[ʻ’']/gu,'').toLowerCase()
-export function matches(e:Exhibit,query:string){
-  const words=normalize(query.trim())
-  if(!words)return true
-  if(/^#\d+$/.test(words))return +words.slice(1)===e.id
-  // Only fields printed on the front. Sealed content, hints and author notes are never indexed.
-  const print=normalize([num(e.id),e.title,e.source,e.body,e.caption,e.sign,e.stamp,...e.rows?.flat()??[]].join(' '))
-  return words.split(/\s+/).every(word=>print.includes(word))
 }
 
 export function nextInPacket(stage:Stage,id:number,seen:number[]){

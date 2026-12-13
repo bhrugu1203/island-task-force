@@ -104,3 +104,61 @@ function raceBadge(marks:string[]){
     line('M-135-74V81M128-74V81','#597682',3))
 }
 export const dailyArt:Record<string,(data:string[])=>string>={watermark,marketPlan,entryBike,soundDesk,raceBadge}
+
+// Evidence in other rooms is deliberately mundane. A recycled label can create a false lead.
+export const dryPallet=box(0,0,400,300,'#778b85')+
+  box(0,0,143,164,'#9bc0b8')+ridge(84)+box(0,78,158,87,sea)+ripples(84,74)+
+  line('M0 105L136 94M42 101V160M101 94V165',ink,6)+
+  box(131,0,269,198,'#36464a')+box(148,0,252,149,'#646f6c')+
+  many(15,n=>line(`M${152+n*18} 0v153`,'#283c3d',3))+
+  path('M0 150L407 135V300H0Z','#978e7c')+
+  path('M0 154L137 146 226 300H0Z','#d8bc8a')+
+  line('M8 193L395 166M6 253L402 220M298 142L425 263','#5d5c51',2)+
+  box(326,21,19,143,'#c48b43')+many(4,n=>path(`M326 ${33+n*34}l19-11v15l-19 11Z`,ink))+
+  path('M55 253L232 283 379 237 275 190Z','#42382ba6')+
+  group('translate(80 169) rotate(-4)',
+   shape('M-16 65L53 5 270 12 219 77-16 76Z','#443d34')+
+   many(6,n=>shape(`M${-16+40*n} 63l62-61h35l-56 63Z`,'#d3a05d'))+
+   shape('M-16 62H220V75H-16Z','#b37a47')+many(3,n=>box(n*101-16,72,31,15,'#725339')))+
+  shape('M89 77L156 38 317 49 256 90 256 219 90 211Z','#d2aa70',ink,3)+
+  shape('M256 90L317 49 319 179 256 219Z','#8e613d',ink,3)+
+  path('M89 77L155 38 317 49 256 90Z','#edc891')+
+  line('M89 77L256 90M124 58L285 70','#68462c',2)+
+  path('M154 82L221 42 246 44 181 85 181 123 175 118 168 123 154 120Z','#b88a57')+
+  line('M167 118L167 84 233 43','#f8d6a4',2)+
+  group('translate(108 131) rotate(3)',box(0,0,125,59,ivory)+print(62,24,'INTAKE',21)+
+   many(25,n=>box(12+n*4,32,1+n%3,17,ink)))+
+  many(2,n=>group(`translate(${276+n*23} ${143-n*14})`,path('M0 0V-29H-8L2-47 12-29H5V0Z',ink)))+
+  line('M270 164L306 141',ink,4)+line('M98 203L244 211M100 100V118','#fae1b480',2)
+
+const archiveBox=(x:number,y:number,angle:number,shade:string,mark:string)=>group(`translate(${x} ${y}) rotate(${angle})`,
+  shape('M0 0L32-24H151V86L115 111H0Z',shade,ink,3)+
+  path('M115 0L151-24V86L115 111Z','#4435247a')+
+  shape('M-5-7L27-31H156V-11L120 15H-5Z','#d8c296',ink,2)+
+  line('M-4-7H120L155-31M120-7V14',ink,2)+box(32,24,52,10,ink)+
+  group('translate(9 45) rotate(-2)',box(0,0,97,49,ivory)+print(48,21,'LEDGERS',18)+
+   line('M8 27H90','#796650',1.7)+print(49,43,mark,15,coral))+
+  line('M123 27L144 12M123 37L144 22','#44352577',2))
+
+export const ledgerBoxes=box(0,0,400,300,'#4b5c59')+
+  box(0,0,141,172,'#91b1aa')+many(7,i=>path(`M0 ${i*20}l144-18v10L0 ${i*20+11}Z`,'#e7cf9e'))+
+  line('M140 0V184M77 0V167M354 0V182M155 74H400',ink,7)+
+  many(7,n=>group(`translate(${173+n*25} 9)`,
+    shape('M0 0H21V61H0Z',['#8c4933',pine,'#ce904c'][n%3])+box(4,9,12,28,'#dacfb5')+dot(10,49,3,ink)))+
+  path('M0 161L400 123V300H0Z','#886349')+
+  line('M13 234L400 194M45 272L380 232M20 251L197 234M270 169L400 156','#51392b',2)+
+  path('M27 220L275 276 392 255 324 126Z','#37261d77')+
+  archiveBox(54,94,-4,'#ad936f','JAN–JUN')+archiveBox(180,138,4,'#bfa986','JUL–DEC')+
+  group('translate(57 213) rotate(10)',shape('M0 0H92L103 54H7Z','#173a37')+
+    line('M17 0L21 49M7 50H101','#c8a76a',3)+box(34,11,45,17,ivory))+
+  line('M34 0L289 280M61 0L326 277','#ffdd8d22',14)
+
+export function platformScale(reading:string){
+ return box(0,0,400,300,'#9ca797')+many(7,i=>line(`M${i*74} 0V290`,'#273d384d',2))+
+   path('M0 185L400 137V300H0Z','#7c6f5c')+shape('M39 187L90 148H320L361 188V259H39Z','#4b5c58',ink,4)+
+   shape('M76 31H315V185H76Z','#c79a63',ink,3)+hatched(168,58,15,28,'#965e3b')+
+   line('M132 31V185M282 31V185',ink,11)+line('M76 75H315M76 156H315','#86502d',2)+
+   group('rotate(-3 195 109)',box(115,86,164,59,ivory)+print(195,124,'ART CLUB',26))+
+   box(39,188,322,61,ink)+box(101,195,198,43,'#b3d4be')+print(200,228,reading,34)+
+   dot(72,217,8,gold)+dot(329,217,10,coral)+line('M108 199H275','#e1f1e0',2)
+}

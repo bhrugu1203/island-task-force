@@ -29,7 +29,7 @@ Repeat HUNT through LINK and the exhibits for each of three envelopes. Include f
 
 Kinds include `photo`, `map`, `chart`, `press`, `interview`, `phone`, `ticket`, `receipt`, `medical`, `log`, `letter` and `report`. Supported properties are `image`, `alt`, `portrait`, `caption`, `sign`, `stamp`, `circle` and `rows`. Rows use a greater-than sign between columns and a slash surrounded by spaces between rows. A circled row index starts at zero.
 
-Each sheet uses a 360 × 480 coordinate system. Draw a new 400 × 300 plate in the location module and register it in `box/plates.ts`. Keep essential details readable on the front at phone size. Document backs add context. Include the meaning of visual evidence in a caption, table or description.
+Each sheet uses a 360 × 480 coordinate system. Draw a new 400 × 300 plate in the location module and register it in `box/plates.ts`. Keep essential details readable on the front at phone size. Document backs add context. Include the meaning of visual evidence in a caption, table or description. The camera crops both sides of the plate and stamps the lower left corner. Keep important details inside x 40–360 and above y 250. Match labels and numbers to the actual paper, including decoys.
 
 ## Fair proof
 
