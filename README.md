@@ -11,7 +11,7 @@ Open a box from the Hawaiʻi cold case unit. Look through the files, pick an ans
 | Red Tide | Molokaʻi | 33 |
 | Kīlauea | Hawaiʻi Island | 36 |
 
-The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Use **Tools → Case recap** whenever you want to catch up. It costs no points. Tap a pinned exhibit in the recap or report to see the original. Reading the fronts is enough to solve every case.
+The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Tap that paper to open the full case cover or choose **Tools → Case recap** from a document. It costs no points. Tap a pinned exhibit in the recap or report to see the original. Reading the fronts is enough to solve every case.
 
 When filing, **tap a paper to read it** or **check its corner to attach it**. The slips at the top show your proof. Tap one to remove it. Under Tools, Find a file looks for names, numbers and words in the open packet and earlier ones. Use a number such as `#05` for a single exhibit.
 

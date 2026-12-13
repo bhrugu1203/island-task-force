@@ -9,6 +9,7 @@ Each row uses a vertical bar between cells. An exhibit’s attribute list uses a
 | First cell | Following cells in order |
 | --- | --- |
 | BOX | Lowercase identifier, title, island, incident date, incident number, accused portrait index |
+| SUBJECT | Opening subject, location, inquiry type and a registered illustration without answer details |
 | CASE | Spoiler-free opening account, at most 65 words |
 | HUNT | Partner index 0–3, current question, short filing instruction |
 | RECAP | What happened, what to look for. At most 25 words together. Include only available facts |

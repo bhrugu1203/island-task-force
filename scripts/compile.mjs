@@ -17,6 +17,10 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
      assert.ok(!file&&!known.has(id)&&/^[a-z]+$/.test(id))
      known.add(id)
      file={id,name,island,date,number,accused:+portrait,stages}
+   }else if(label==='SUBJECT'){
+     const [name,location,inquiry,print]=cells
+     assert.ok(file&&!stages.length&&name&&location&&inquiry&&['adrian','june','cargo','archive'].includes(print))
+     file.subject={name,location,inquiry,print}
    }else if(label==='CASE'){
      assert.ok(file&&!stages.length&&cells.length===1&&cells[0].split(/\s+/).length<=65)
      file.background=cells[0]
@@ -74,7 +78,7 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
  const bios=all.filter(e=>e.kind==='interview')
  assert.ok(bios.length>=4&&bios.length<=6)
  assert.ok(bios.some(b=>b.portrait===file.accused))
- assert.ok(file.background&&file.teaser&&file.finale&&stages.length===3&&count>=30&&count<=40)
+ assert.ok(file.subject&&file.background&&file.teaser&&file.finale&&stages.length===3&&count>=30&&count<=40)
  for(const s of stages){
     assert.ok(s.recap&&s.seek&&s.fields.length&&s.routes.length&&s.reveal&&s.hints.length===3&&s.misses.length===2)
     for(const r of s.routes){

@@ -770,7 +770,13 @@
       }
     }
   ],
-  "background": "A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.",
+  "subject": {
+    "name": "Pump shipment",
+    "location": "Kaunakakai Wharf",
+    "inquiry": "Disputed cargo",
+    "print": "cargo"
+  },
+  "background": "The co-op sent water pumps to Maui for repairs. June noticed someone had changed the wharf register. The office copy and the one carried on deck tell different stories.",
   "finale": "Noel Reed was arrested. The five pumps aboard were accounted for. The other three were recovered before resale.",
   "teaser": "A Hilo archivist calls about M-4. One copy of the accounts is already on the move."
 }

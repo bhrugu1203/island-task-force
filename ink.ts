@@ -9,6 +9,7 @@ const hair=[
 'M30 78L22 41L33 45L39 21L58 30L96 10L89 23L117 28L127 69L113 73L105 52L70 44L42 57Z']
 // Keep a witness recognizable across the interview print, camera and closing scene.
 const cuts:Record<number,string>={
+  29:'M29 79Q18 54 26 43L24 35 41 39Q52 15 78 17L88 10 91 20Q120 18 123 43L129 48 119 77 108 49Q92 39 75 49L80 42 55 55 58 47 42 56 36 76Z',
   10:'M16 132Q-4 98 19 82Q0 18 58 22Q90-6 120 28Q142 62 120 85L113 70Q96 44 83 46L64 57 69 44 40 60 34 112Z',
   11:'M28 81L22 48 35 21 60 13 96 22 116 16 124 50 115 77 104 42 89 38 53 43 41 59Z',
   12:'M14 153Q-1 28 50 22Q87-2 119 35Q150 66 121 148L107 120 108 63 69 42 65 61 40 72 40 115Z',
@@ -27,7 +28,7 @@ const cuts:Record<number,string>={
   27:'M30 86Q7 37 56 26Q85 14 111 36L122 70 113 79 99 46 70 40 47 49Z',
   28:'M10 96Q1 16 78 17Q124 6 136 59L119 110 109 70 88 44 47 60 32 79 36 113Z'
 }
-const wardrobe:Record<number,string>={10:'#93543b',11:'#414850',12:'#355751',15:'#285060',16:'#396963',18:'#996531',24:'#814733',25:'#344041',26:'#707754',27:'#4e6571',28:'#924d4a'}
+const wardrobe:Record<number,string>={29:'#265c59',10:'#93543b',11:'#414850',12:'#355751',15:'#285060',16:'#396963',18:'#996531',24:'#814733',25:'#344041',26:'#707754',27:'#4e6571',28:'#924d4a'}
 export function likeness(n:number,cutout=false,angry=false){
  const i=n%6,w=[0,10,-5,8,-3,4][i],skin=['#c68d6d','#965135','#e2ad87','#754431'][n]??skins[(n*3)%8],ink='#202329',b=angry?9:0
  const jaw=['L99 130L81 138L63 134L40 114','L108 126Q80 149 44 123','Q85 146 72 141L45 118','L111 124L91 136L55 130L33 117','Q94 142 67 135L48 121','L102 135L63 137L36 109'][i]
@@ -46,6 +47,7 @@ export function likeness(n:number,cutout=false,angry=false){
  <path stroke="none" fill="#53273555" d="M99 43L76 70L81 97L98 108L86 128L71 136L100 128L113 103L117 60Z"/>
  <path fill="${[4,24,25,27].includes(n)?'#63554e':n===10?'#67372d':ink}" d="${cuts[n]??['M34 95Q0 93 19 50Q-3 4 47 19Q102 -10 124 58L116 87L99 49Q58 73 39 63Z',hair[1],hair[2],'M27 78Q10 22 71 21Q117 19 120 76L103 48L96 49L91 41L46 42L39 56Z'][n]??hair[i]}"/>
  ${n===1?'<path fill="#382c27" stroke="none" d="M32 82L48 108L68 104L90 103L110 95L115 82L108 122Q79 163 40 120Z"/><path fill="#ad684c" d="M54 110L74 107L96 110L87 123L65 123Z"/>':n===3?'<path stroke="#9a9485" stroke-width="6" d="M29 58L32 80M115 56L115 74"/><path d="M49 109L73 100L96 104L101 113L73 107L46 117Z"/>':''}
+ ${n===29?'<path fill="#453130" stroke="none" d="M33 76L40 91Q52 119 72 119Q104 118 115 76L114 108L102 135L63 137L36 109Z"/><path fill="#623e36" stroke="none" d="M45 117Q67 127 87 124L73 134L62 132Z"/><path d="M36 55L32 69M113 53L117 66" stroke="#9f927e" fill="none" stroke-width="2.5"/><path fill="none" stroke-width="1" d="M43 91l10 2M45 95l6 2M96 88l11-3M91 95l9 5M54 64l4-6"/><circle fill="#bb8448" cx="30" cy="97" r="3"/>':''}
  ${n===24?'<path d="M32 71Q33 41 54 32M92 25Q110 37 119 65" stroke="#d1b693" stroke-width="4" fill="none"/><path stroke-width="1" fill="none" d="M45 91l13 4M87 94l17-5M83 104l10 12M61 103l-5 14"/><circle cx="31" cy="102" r="5" fill="#edd996"/><circle cx="117" cy="102" r="5" fill="#edd996"/>':''}
  ${n===15||n===25?'<path fill="#352b27" d="M42 114L65 100 78 104 93 99 106 113 78 108 68 106Z"/>':''}
  ${n===11||n===19||n===27?'<g fill="#b2bfbe3a" stroke-width="2.8"><circle cx="54" cy="82" r="16"/><circle cx="96" cy="80" r="15"/><path d="M69 80l12-1M38 79l-9-4M111 76l6-3"/></g>':''}

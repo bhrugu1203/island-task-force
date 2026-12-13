@@ -19,6 +19,12 @@ for(const file of [...boxes,...['13','14','15','16','17','18','19'].map(n=>makeD
     assert.ok((stage.recap+' '+stage.seek).split(/\s+/).length<=25)
     assert.ok(slip.includes(esc(stage.recap))&&slip.includes(esc(stage.seek)))
     assert.ok(summary.includes(esc(file.background))&&summary.includes(esc(stage.seek)))
+    assert.ok(slip.includes('href="#recap"')&&slip.includes('data-action="recap"'))
+    if(file.subject){
+      for(const value of [file.subject.name,file.subject.location,file.subject.inquiry,file.date,file.number])assert.ok(summary.includes(esc(value)))
+      assert.ok(slip.includes('contact-print'))
+    }else assert.ok(slip.includes(file.date))
+    if(i)assert.ok(summary.includes(esc(stage.recap)))
     assert.equal((summary.match(/<li>/g)||[]).length,i)
     for(const [j,record] of file.stages.entries()){
       assert.equal(summary.includes(esc(record.reveal)),j<i)

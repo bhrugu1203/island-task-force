@@ -1,5 +1,6 @@
 import {likeness} from '../ink'
 import team from '../team.json'
+import {contact,subjectHeader} from './brief'
 import {connections} from './connections'
 import {type CaseFile,type Stage,esc} from './model'
 import {type Progress, costs,grade,letter,elapsed} from './proof'
@@ -8,9 +9,11 @@ import './envelopes.css'
 export const partner=(index:number,msg:string)=>`<div class="partner" role="status">${likeness(index)}<div><small>${team[index].name}</small>${esc(msg)}</div></div>`
 
 export function caseSlip(file:CaseFile,stage:Stage){
- return `<aside class="brief-slip" aria-label="Case recap">
- <div><b>Case recap</b><small>${esc(file.island)}　/　${esc(file.number)}</small></div>
- <p>${esc(stage.recap)}</p><p><strong>Look for</strong> ${esc(stage.seek)}</p></aside>`
+ const reference=file.subject?file.number:file.date
+ return `<a class="brief-slip" aria-label="Read case recap" aria-describedby="brief-summary brief-hunt" href="#recap" data-action="recap">
+ ${contact(file)}
+ <div><b>Case recap ${icon('right')}</b><small>${esc(file.island)} · ${esc(reference)}</small></div>
+ <p id="brief-summary">${esc(stage.recap)}</p><p id="brief-hunt"><strong>Look for</strong> ${esc(stage.seek)}</p></a>`
 }
 
 function timeline(file:CaseFile,p:Progress){
@@ -26,10 +29,10 @@ function timeline(file:CaseFile,p:Progress){
 export function caseSummary(file:CaseFile,p:Progress){
  const stage=file.stages[p.proved.length]
  return `<div class="envelope-scroll"><article class="paper-pad recap">
-   <div class="letterhead">${seal}<b>Case recap</b></div>
-   <small>${esc(file.number)}　·　${esc(file.date)}　·　${esc(file.island)}</small>
+   ${file.subject?subjectHeader(file):`<div class="letterhead">${seal}<b>Daily case recap</b></div>
+   <small>${esc(file.date)}　·　${esc(file.island)}</small>`}
    <h2>What happened</h2><p>${esc(file.background)}</p>
-   ${stage?`<div class="assignment"><b>What to look for</b><p>${esc(stage.seek)}</p></div>`:
+   ${stage?`<div class="assignment">${p.proved.length?`<p class="new-fact">${esc(stage.recap)}</p>`:''}<b>What to look for</b><p>${esc(stage.seek)}</p></div>`:
     (file.finale?`<p>${esc(file.finale)}</p>`:'')}
    ${p.proved.length?'<h2>What you proved</h2>'+timeline(file,p):''}
  </article></div>`

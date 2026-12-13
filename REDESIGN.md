@@ -70,7 +70,8 @@ Adrian Bell went to check an implausible shoreline deed before the reserve vote.
 - Difficulty. A teaches by doing. B and C add sixteen items each. A player can solve entirely from fronts without any tools. Case numbering finalized in M4 before public release.
 ```case
 BOX|black|Black Sand|Oʻahu|18 APR 2019|NS-19-0418|5
-CASE|Adrian Bell came to Oʻahu to challenge a shoreline deed. Rescuers found him on the reef steps near Haleʻiwa. His death was first reported as an accidental drowning. The shoreline records and medical file have finally come in together.
+SUBJECT|Adrian Bell|Haleʻiwa|Death inquiry|adrian
+CASE|Adrian came to challenge a shoreline deed. Rescuers found him on the reef steps. The incident report says he drowned. No one checked that account against the shore records.
 HUNT|1|Why couldn’t Adrian have drowned on the steps?|Pick what the times prove.
 RECAP|Adrian Bell died on the reef steps. The first report called it an accidental drowning.|Time of death and first wave.
 PICK|The contradiction|The tide had already gone out|*He died before the water reached him|He left the steps alive
@@ -172,7 +173,8 @@ Wailea, Maui. June Aki goes missing during her family’s benefit. The trust rec
 
 ```case
 BOX|winds|Trade Winds|Maui|17 AUG 2019|WA-19-0817|11
-CASE|June Aki was due to speak at a Wailea fundraiser. Her driver waited outside, but June never reached the stage. She was reviewing a trust linked to the same fund that paid for Adrian’s shuttle change. Her family needs a last confirmed sighting.
+SUBJECT|June Aki|Wailea|Missing person|june
+CASE|June never took the stage at a fundraiser. Her driver waited outside. June had been reviewing the trust linked to Adrian’s shuttle payment. Her family wants to know where she went.
 HUNT|3|How did June leave the Wailea benefit?|Link June to a vehicle and decode the exit.
 RECAP|June Aki vanished before her speech in Wailea. Her driver waited at the main entrance.|A sighting, an exit and a vehicle.
 PICK|Exit|Garden steps|*Service court|Main drive|Beach path
@@ -244,7 +246,8 @@ Kaunakakai, Molokaʻi. The equipment from June's audit supposedly went back to a
 
 ```case
 BOX|tide|Red Tide|Molokaʻi|03 NOV 2019|KK-19-1103|15
-CASE|A shipment of community water pumps was due back at a repair yard on Maui. June’s audit flagged a change in the return register at Kaunakakai Wharf on Molokaʻi. The original record and the copy carried on deck tell different stories.
+SUBJECT|Pump shipment|Kaunakakai Wharf|Disputed cargo|cargo
+CASE|The co-op sent water pumps to Maui for repairs. June noticed someone had changed the wharf register. The office copy and the one carried on deck tell different stories.
 HUNT|2|Which boat left berth E2 under another name?|Show the declared name, hull mark and real vessel.
 RECAP|A pump shipment left Kaunakakai Wharf. Someone changed the boat name in the register.|A hull mark and its registered name.
 PICK|Vessel that sailed|Fair Return|*Night Orchid|Blue Kettle|Reef Light
@@ -316,7 +319,8 @@ Hawaiʻi Island. A fictional precautionary closure near a foundation storage bui
 
 ```case
 BOX|lava|Kīlauea|Hawaiʻi Island|14 NOV 2019|HI-19-1114|24
-CASE|The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.
+SUBJECT|Meridian files|Puna|Records inquiry|archive
+CASE|A closure near Kīlauea interrupted the audit of Meridian’s island projects. Staff moved two similar files out of storage. Only the complete one says who could move money from M-4.
 HUNT|3|Where did the complete Meridian archive end up?|Trace the seal to a pouch and receiving office.
 RECAP|A closure in Puna scattered Meridian’s records. Just one copy contains the bank papers.|The complete file’s seal, vehicle and destination.
 PICK|Pouch|40|14|*04|44
@@ -491,3 +495,16 @@ In each new set the ten items below are in author order. Shuffle file numbers wi
 - In an isolated local date preview outside the production tree I played all four new formats at 390 × 844 or 320 × 640, then each on a second date at 1280 × 830. Checked both rising and falling water, two different approaches, both descriptions of the performers’ order, and direct and mirrored photographs. On the first wharf drawing the crate covered half a number. Moved the callout above it and verified the complete mark on the phone. Checked the optional comparison and the spoiler-free result. No console errors.
 - [Watermark](WharfDaily.jpg) · [One Turn](CrossingDaily.jpg) · [Comparison](DailyComparison.jpg) · [Mirror Finish](MirrorDaily.jpg). The tests reconstruct 1,461 dates from printed observations and explicitly compare alternate records for the new puzzles. The complete order in Dead Air is unique among all 24 permutations. The historical 2,538-date fingerprint matches. All four answer positions occur for each of the seven mysteries. Checked 19 objectives, including 162 combinations of filing images, in addition to all 34,778 season attachment sets. Build passed.
 - **Next** • Make the briefing paper on the desk an obvious direct route to the full story. Use the same recap from Tools. Strengthen the who, where and why of each introduction without putting more mandatory reading on the desk. Stage, verify and publish together.
+
+### M12 • Open the whole file from the brief
+- The short recap is readable but people can miss the longer breakdown in Tools. Turn the same slip into a paper players can lift. Keep Tools → Case recap for use away from the desk. No intermediate tutorial or fourth action button.
+- The four new SUBJECT rows above identify the starting subject, place and type of inquiry. Black Sand gets a new Adrian Bell portrait. Use the same June Aki as the benefit photo, without the clue-bearing accessory. Use a plain pump shipment and records office to establish the other incidents. Keep codes, payment recipients, clothing details and proof labels off the opening cover.
+- Keep only the brief and one search target on the desk. Give the full sheet the initial account, current developments, current hunt, then only proven links. A daily brief needs the explicit date so friends can tell which puzzle they opened. Verify all four covers and the link from a saved game.
+
+### M12 • Illustrated case covers complete
+- [Opening desk](NewBriefing.jpg) · [Desktop](BriefingDesktop.jpg) · [Black Sand](CaseCover.jpg) · [Trade Winds](JuneCover.jpg) · [Red Tide](WharfCover.jpg) · [Kīlauea](HiloCover.jpg). Tap anywhere on the brief to get the real cover sheet. Return restores the desk and keyboard focus. Tools still opens the same file inside an exhibit. Each Daily now prints the date on the paper and its cover.
+- [After a finding](CaseInProgress.jpg) the original incident stays on top. New developments appear with the next search target above the player’s prior evidence. No unearned conclusions appear. Time of death and first wave are both facts with alternate sources, so the opening does not prescribe a particular paper.
+- Tested a clean run through all four boxes at 390 × 844 and filed alternative combinations, then opened the December 12 Daily from Kīlauea. The slow shop clock, pickup slip and handwritten roster worked. Each report kept exactly the records used. Saved briefing and keyboard return also worked. No errors in the browser console.
+- Narrow widths split the incident number. Grouped date and incident separately. The opening desk had 12–13 pixels of unnecessary vertical scroll on laptops. Removed the assumed slip heights and measured the actual opening layout at 320 × 640, 375 × 667, 375 × 812, 390 × 844, 414 × 896, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 830 and 1440 × 900. All four exhibits and labels fit without scrolling after the deal. Also checked 1280 × 720. No extra controls added.
+- These are scripted browser checks with known answers. Real player time, unaided solve rate and physical two-finger feel remain unmeasured.
+- **Next** • Check a clean install, then publish M11 and M12 and verify the live bundle.

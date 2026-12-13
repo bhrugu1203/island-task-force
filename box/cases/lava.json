@@ -779,7 +779,13 @@
       }
     }
   ],
-  "background": "The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.",
+  "subject": {
+    "name": "Meridian files",
+    "location": "Puna",
+    "inquiry": "Records inquiry",
+    "print": "archive"
+  },
+  "background": "A closure near Kīlauea interrupted the audit of Meridian’s island projects. Staff moved two similar files out of storage. Only the complete one says who could move money from M-4.",
   "finale": "Mira Vale was arrested over the diversion of trust funds. The audit supports a financial case. It does not establish who ordered Adrian’s death.",
   "teaser": "Four boxes closed. The Daily Mini-Case awaits on the title screen."
 }
