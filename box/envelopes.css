@@ -64,3 +64,25 @@
  .dock .feedback .likeness{width:44px}
  .dock .feedback .partner{font-size:16px}
 }
+
+.dock .gold:disabled{opacity:1;background:#324541;color:#bcc3b4;box-shadow:inset 0 0 0 1px #7d8972}
+.page-attach:has(.gold:disabled) .selecting input{box-shadow:0 0 0 3px #ffcf60,1px 4px 8px #271107aa}
+.page-attach:has(.gold:disabled) .proof-caption b{color:#ffcf60;text-decoration:underline;text-underline-offset:4px}
+.page-answer .form p{margin-top:0}
+.answers.short{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+@media(max-width:480px){
+ .answers.short label{gap:6px;font-size:16px}
+ .answers.short input{width:21px;height:21px}
+ .form .letterhead{margin-bottom:12px}
+ .form fieldset:last-child{margin-bottom:0}
+ .page-attach .dock .gold{gap:5px}
+ .page-attach .dock .gold span{font-size:15px}
+}
+@media(max-height:680px){
+ .form .letterhead{display:none}
+ .form .answers label{min-height:44px}
+ .form legend{margin-bottom:4px}
+}
+@media(max-width:359px){
+ .page-attach .dock .gold .glyph{display:none}
+}

@@ -10,7 +10,7 @@ export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
 export function focusPoint(center:Point,scale:number,old:Point,now:Point,ratio:number) {
   return {x:now.x+(center.x-old.x)*ratio/scale,y:now.y+(center.y-old.y)*ratio/scale}
 }
-export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void){
+export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void,turn?:(delta:number)=>void){
   const view=root.querySelector<HTMLElement>('.viewport')!
   const item=view.querySelector<HTMLElement>('.piece')!
   const glass=view.querySelector<HTMLElement>('.glass')!
@@ -118,6 +118,12 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     }
   }
   view.onpointerup=e=>{
+    if(mode==='move'&&down&&scale===1&&turn){
+      const end=at(e),dx=end.x-down.x,dy=end.y-down.y
+      if(Math.abs(dx)>Math.max(50,Math.abs(dy)*1.8)){
+        pointers.delete(e.pointerId);down=null;turn(dx<0?1:-1);return
+      }
+    }
     if(mode==='move'&&down&&dist(down,at(e))<6){
       if(performance.now()-lastTap<325&&lastTap>0){zoom(scale>1?1:2.1,at(e));lastTap=0}
       else lastTap=performance.now()

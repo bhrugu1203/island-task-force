@@ -29,6 +29,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const title=(e:Exhibit)=>num(e.id)+' · '+e.title
  let feedback='',busy=false,transition=0,elapsedFrom=performance.now()
  let page:Mode='desk',from:Mode='desk',hintFrom:Mode='desk',notesFrom:Mode='desk'
+ let turnFrom=0
  let id=0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=0
  let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
  let opened:ReturnType<typeof reader>[]=[]
@@ -50,8 +51,20 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const actionLabel=()=>done()?'Case report':p.answers.length?'My theory':'Pick answer'
  function go(){
    const docs=stage().exhibits
-   if(!done()&&!p.answers.length&&page==='desk'&&!choosing&&docs.every(e=>!d.seen.includes(e.id)))
-      return button('card:'+docs[0].id,'Read first file','search','gold')
+   if(!done()&&!p.answers.length&&(!choosing||page!=='desk')){
+     const seen=docs.filter(e=>d.seen.includes(e.id))
+     if(!seen.length&&page==='desk')return button('card:'+docs[0].id,'Read first file','search','gold')
+     // The very first pair teaches comparison through the papers themselves.
+     if(file.id==='black'&&phase()===0&&seen.length&&['desk','read'].includes(page)&&
+        seen.every(e=>e.id%2===seen[0].id%2)){
+       const first=seen[0].id,mate=first%2===1?first+1:first-1
+       return button('card:'+mate,'Read next file','next','gold')
+     }
+     if(page==='read'&&from==='desk'&&seen.length<3&&docs.length>4){
+       const next=docs.find(e=>!d.seen.includes(e.id))
+       if(next)return button('card:'+next.id,'Next file','next','gold')
+     }
+   }
    return button('answer',actionLabel(),done()?'check':'envelope','gold')
  }
  const opt=(value:string,label:string)=>`<option value="${value}">${esc(label)}</option>`
@@ -147,10 +160,16 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  }
  function readMark(k:number){if(!d.seen.includes(k)){d.seen.push(k);save()}}
  const toDesk=()=>button('desk','Desk','back')
- function proofCount(){
-   const min=Math.min(...stage().routes.map(r=>r.length))
-   const n=p.attached.length
-   return n<min?'Attach '+(min-n)+(min-n===1?' more':' files'):'Submit · '+n
+ const minProof=()=>Math.min(...stage().routes.map(r=>r.length))
+ const instruction=()=>p.attached.length>=minProof()?p.attached.length+' attached':'Tap '+(minProof()===3?'3':'2–3')+' files'
+ const answered=()=>stage().fields.every((f,i)=>!!f.options[p.answers[i]])
+ const proofCount=()=>p.attached.length<minProof()?'Submit · '+p.attached.length+'/'+minProof():'Submit · '+p.attached.map(num).join(' ')
+ function turn(delta:number){
+   if(from!=='desk'&&from!=='board')return
+   const list=from==='board'?d.pins:all().filter(filterDocs).map(e=>e.id)
+   const n=list.indexOf(id)+delta
+   if(n<0||n>=list.length){toast(delta<0?'First file':'Last file');return}
+   turnFrom=delta;action('card:'+list[n])
  }
  function content(){
    if(page==='report')return resultView(file,p,host.reportButtons?.()??button('desk','Review desk','desk','outline'))
@@ -173,13 +192,13 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'compare':body=compare();break
     case 'answer':
       body=answerSheet(stage(),p)
-      bottom=toDesk()+button('attach','Attach proof','attach','gold');break
+      bottom=toDesk()+button('attach','Attach proof','attach','gold',answered()?'':'disabled');break
     case 'hint':
       body=hintSheet(stage(),p.hints[phase()]||0)
       bottom=button('hintReturn','Back','back');break
     case 'attach':
-      body=`<div class="proof-caption"><b>Choose ${Math.min(...stage().routes.map(r=>r.length))===3?3:"2–3"} files</b><span>${stage().fields.map((f,n)=>esc(f.options[p.answers[n]])).join('　·　')}</span></div><div class="surface">${spread()}</div>`
-      bottom=button('answer','Back','back')+button('submit',proofCount(),'envelope','gold');break
+      body=`<div class="proof-caption"><b>${instruction()}</b><span>${stage().fields.map((f,n)=>esc(f.options[p.answers[n]])).join('　·　')}</span></div><div class="surface">${spread()}</div>`
+      bottom=button('answer','Answer','back')+button('submit',proofCount(),'envelope','gold',p.attached.length<minProof()?'disabled':'');break
    }
    return top()+body+`<div class="dock"><div class="feedback">${feedback?partner(stage().partner,feedback):''}</div><div class="dock-buttons">${bottom}</div></div>`
  }
@@ -194,7 +213,13 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      const text=ui.querySelector('textarea')!;text.value=d.notes
      text.oninput=()=>{d.notes=text.value;save()}
    }
-   if(page==='read')opened.push(reader(ui.querySelector('.reader')!,file,find(id),d,save))
+   if(page==='read'){
+     const el=ui.querySelector<HTMLElement>('.reader')!
+     opened.push(reader(el,file,find(id),d,save,turn))
+     if(turnFrom&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelector('.piece')!.animate(
+       [{translate:(turnFrom*85)+'px 0',opacity:.5},{translate:'0 0',opacity:1}],{duration:170,easing:'ease-out'})
+     turnFrom=0
+   }
    if(page==='compare'){
      ui.querySelectorAll<HTMLElement>('.reader').forEach((el,n)=>{
        if(d.compare[n])opened[n]=reader(el,file,find(d.compare[n]),d,save)
@@ -245,6 +270,8 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      const btn=ui.querySelector('[data-action="submit"]')!
      btn.querySelector('span')!.textContent=proofCount()
      btn.setAttribute('aria-label',proofCount())
+     btn.toggleAttribute('disabled',p.attached.length<minProof())
+     ui.querySelector('.proof-caption b')!.textContent=instruction()
    }
  }
  function action(code:string){
@@ -290,7 +317,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'audio':toggleSound();ui.querySelector('.tool-select')!.outerHTML=menu();toast(soundOn()?'Sound on':'Sound off');return
     case 'thread':thread=!thread;anchor=0;show();return
     case 'undoLink':d.threads.pop();save();show();return
-    case 'source':case 'card':from=page;id=k;readMark(k);show('read');return
+    case 'source':case 'card':if(page!=='read')from=page;id=k;readMark(k);show('read');return
     default: if(host.reportAction&&code.startsWith('result-')){dispose();host.reportAction(code)}
    }
  }
@@ -308,10 +335,16 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
        save();show()
      }
    }else if(el.dataset.field!==undefined){
-     p.answers[+el.dataset.field]=+el.value;feedback='';ui.querySelector('.feedback')!.replaceChildren();fx('pin');save()
+     p.answers[+el.dataset.field]=+el.value
+     ui.querySelector('[data-action="attach"]')!.toggleAttribute('disabled',!answered())
+     feedback='';ui.querySelector('.feedback')!.replaceChildren();fx('pin');save()
    }else if(el.dataset.source!==undefined)choose(el)
  }
  const keydown=(e:KeyboardEvent)=>{
+   if(page==='read'&&!(e.target instanceof HTMLSelectElement)&&!(e.target as HTMLElement).closest('.viewport')){
+     if(e.key==='ArrowLeft')turn(-1)
+     if(e.key==='ArrowRight')turn(1)
+   }
    if(e.key==='Escape'&&!p.pending)action(page==='read'?'return':page==='attach'?'answer':page==='hint'?'hintReturn':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
  }
  window.addEventListener('keydown',keydown)

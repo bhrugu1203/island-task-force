@@ -8,10 +8,10 @@ export const partner=(index:number,msg:string)=>`<div class="partner" role="stat
 
 export function answerSheet(stage:Stage,p:Progress){
  const fields=stage.fields.map(({label,options},i)=>
-   `<fieldset><legend>${esc(label)}</legend><div class="answers">${options.map((name,v)=>
+   `<fieldset><legend>${esc(label)}</legend><div class="answers ${options.length===4&&options.every(o=>o.length<=14)?'short':''}">${options.map((name,v)=>
      `<label><input type="radio" name="q${i}" value="${v}" data-field="${i}" ${p.answers[i]===v?'checked':''}><span>${esc(name)}</span></label>`).join('')}</div></fieldset>`).join('')
  return `<div class="envelope-scroll"><div class="form paper-pad"><div class="letterhead">${seal}<b>Statement of findings</b></div>
-    ${fields}<p>${esc(stage.brief)}</p></div></div>`
+    <p>${esc(stage.brief)}</p>${fields}</div></div>`
 }
 export function hintSheet(stage:Stage,count:number){
  const labels=['Nudge','Name a file','Reveal answer']

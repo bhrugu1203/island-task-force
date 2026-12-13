@@ -6,7 +6,7 @@ import packet from './cases/black.json'
 
 const ui=document.querySelector('main')!
 materials()
-const key='itf.box.black.1'
+const key='itf.box.black.2'
 const progress=read(key,beginCase())
 function open(){
   deskApp(ui,{file:packet,progress,save:()=>write(key,progress),leave:home})
