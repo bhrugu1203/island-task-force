@@ -1,5 +1,5 @@
 # Island Task Force • Cold Case Unit
-**Released • M1–M7 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
+**Released • M1–M12 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
 
 ## Checkpoint and release
 - Original commit 4ac186f. Clean checkpoint c3c8eb3, tagged v1-task-force on main before editing. Work on casefiles. The previous release is c3b9c51 on gh-pages. Remote origin is the player's GitHub repository bhrugu1203/island-task-force.
@@ -508,3 +508,8 @@ In each new set the ten items below are in author order. Shuffle file numbers wi
 - Narrow widths split the incident number. Grouped date and incident separately. The opening desk had 12–13 pixels of unnecessary vertical scroll on laptops. Removed the assumed slip heights and measured the actual opening layout at 320 × 640, 375 × 667, 375 × 812, 390 × 844, 414 × 896, 768 × 1024, 820 × 1180, 1024 × 768, 1280 × 830 and 1440 × 900. All four exhibits and labels fit without scrolling after the deal. Also checked 1280 × 720. No extra controls added.
 - These are scripted browser checks with known answers. Real player time, unaided solve rate and physical two-finger feel remain unmeasured.
 - **Next** • Check a clean install, then publish M11 and M12 and verify the live bundle.
+
+### M11–M12 • Published
+- Built from a clean archive of 6102a9e with the locked dependencies and no network install. The complete test suite passed. Every file in the rebuilt dist directory matched the working build.
+- Published 6102a9e as gh-pages 8c325a0. Anonymous requests to https://bhrugu1203.github.io/island-task-force/ returned matching HTML, script, stylesheet, cover image and seal on December 13, 2026 at 03:28 UTC. The title and four-box shelf loaded with no console errors. Returned to the title without starting a case in the public profile.
+- **Next** • Run a print check. Tests already cover syntax, proofs and manuscript, but cannot detect an obscured time, a clipped word or the wrong illustration. Use a local, unpublished gallery of the real sheets and the actual browser fonts. Prioritize legibility of evidence and preserve the current interaction count.
