@@ -1,4 +1,5 @@
 import {paper,markSvg} from './paper'
+import {markSearch} from './find'
 import {fx} from './sound'
 import {type CaseFile,type Exhibit,type Point,type Stroke,type Side, type Desk} from './model'
 
@@ -10,7 +11,7 @@ export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
 export function focusPoint(center:Point,scale:number,old:Point,now:Point,ratio:number) {
   return {x:now.x+(center.x-old.x)*ratio/scale,y:now.y+(center.y-old.y)*ratio/scale}
 }
-export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void,turn?:(delta:number)=>void,onFlip?:(back:boolean)=>void,reverse=false){
+export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:()=>void,turn?:(delta:number)=>void,onFlip?:(back:boolean)=>void,reverse=false,search=''){
   const view=root.querySelector<HTMLElement>('.viewport')!
   const item=view.querySelector<HTMLElement>('.piece')!
   const rail=view.querySelector<HTMLElement>('.pan-rail')!
@@ -58,7 +59,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     scale=1;x=w/2;y=Math.max(h/2,sw*2/3);glass.hidden=true;update()
   }
   function drawPage(){
-    item.innerHTML=paper(file,d,side,strokes())
+    item.innerHTML=markSearch(paper(file,d,side,strokes()),side==='front'?search:'')
     under.innerHTML=item.innerHTML
     under.className='underlay'
     item.dataset.side=side

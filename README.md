@@ -13,7 +13,7 @@ Open a box from the Hawaiʻi cold case unit. Look through the files, pick an ans
 
 The first four papers in Black Sand introduce the investigation. Each packet starts with a **Case recap** and a **Look for** line. Tap that paper to open the full case cover or choose **Tools → Case recap** from a document. It costs no points. Tap a pinned exhibit in the recap or report to see the original. Reading the fronts is enough to solve every case.
 
-When filing, **tap a paper to read it** or **check its corner to attach it**. The slips at the top show your proof. Tap one to remove it. Under Tools, Find a file looks for names, numbers and words in the open packet and earlier ones. Use a number such as `#05` for a single exhibit.
+When filing, **tap a paper to read it** or **check its corner to attach it**. The slips at the top show your proof. Tap one to remove it. **Tools → Find a file** searches the fronts of all open records, including words printed inside photos and maps. Matches are underlined until you close the search. Try `#05` for one file or `0712` for a time. Your own highlights stay on the paper.
 
 **Daily Mini-Case** gives everyone the same ten-file mystery for the day in Hawaiʻi. Seven different mysteries rotate each week starting December 13, 2026. Earlier date links keep their original cases. After closing it, use **Share result** to copy your score with a dated puzzle link or save a spoiler-free image.
 
