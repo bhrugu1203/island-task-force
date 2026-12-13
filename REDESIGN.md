@@ -461,3 +461,7 @@ The four-box season remains the product. Keep Look → Pick → Attach, three ph
 - Solved the Dec 12 Hawaiʻi Daily from the printed pickup time, clock offset and roster. Its card omitted the answer. Reopening the dated page returned the report. A Black Sand replay used a hint and three supporting exhibits. The free recap retained all three and all four prior best grades stayed on the shelf. Verified a nested citation opened from a flipped sheet inside proof selection and returned to the original reverse.
 - npm test now checks 130 distinct evidence chains including the three original daily formats and all supported season sets in reverse attachment order. No current answer appears in the free recap before it is proved. Zero penalties disappear from the report. All tests and the build passed.
 - **Next** • Publish the tested bundle on the existing Pages address. Recheck live assets and preserve the development history.
+
+### M8–M10 • Published
+- Published ed83300 as gh-pages 9fb5145. GitHub Pages served that build from 03:06 UTC on December 13, 2026. Anonymous fetches of the public HTML, JavaScript, CSS and icon matched dist byte for byte. Reopened the public title and shelf, confirmed Black Sand remains sealed for the user, and returned to the title with no console errors. Both requested browser tabs remain open.
+- **Next** • Freshen the Daily without changing any previous day, the season, the scoring or the number of screens. Keep the existing ten-file, one-objective format.
