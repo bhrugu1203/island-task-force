@@ -4,7 +4,7 @@ Draw the cold case unit through the eyes of a local field illustrator. Art belon
 
 ## Materials and type
 
-Use dark blue-green ink, warm newsprint, oxidized red, uniform green and a small amount of ocher. Flat fills, hatched shadows and irregular contours carry the scene. Reserve vivid thread red for connections and stamped decisions. A worn edge, a paper clip or a coffee ring can distinguish records. Keep wear off the clue. Use a soft contact shadow so papers sit on the wood.
+Use dark blue-green ink, warm newsprint, oxidized red, uniform green and a small amount of ocher. Flat fills, hatched shadows and irregular contours carry the scene. Reserve vivid thread red for connections and stamped decisions. A worn edge, a paper clip or a coffee ring can distinguish records. Keep wear off the clue. Give a date, account number or letter its own space. A camera timestamp or loose slip must never cover a digit. Use a soft contact shadow so papers sit on the wood.
 
 Use a serif headline, a sans-serif action label and monospaced times, incident numbers and evidence tags. A handwritten margin note can add a second voice. Draw in local SVG and Canvas. Reuse the seeded paper, wood and cork textures. Design for a small phone first, with clear contrast and shapes that remain distinct without color.
 

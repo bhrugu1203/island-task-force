@@ -26,7 +26,7 @@ const tide=r(0,0,400,300,'#e7eee4')+
   l('M30 99H375M30 54V232H375',I,2)+
   t(44,86,'CONTACT LINE',18)+
   l('M321 98V233',R,2)+c(321,99,8,R)+c(321,99,3,W)+
-  t(47,139,'DRY',24,jade)+t(298,194,'WET',23,I)+
+  t(47,139,'DRY',24,jade)+t(329,193,'WET',22,I)+
   print(57,259,'06:00',19)+print(193,259,'06:36',19)+print(321,259,'07:12',23,R)+
   l('M361 252C371 222 279 227 273 249S350 283 368 250C369 237 343 232 326 232',R,2.5)+
   t(27,289,'RECORDED CONTACT  /  HST',15,I)
@@ -67,8 +67,8 @@ function site(parcel=false){
 
 
 const photoID=(n:number,x:number,y:number,w:number,clear=false)=>likeness(n,clear).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${w*184/150}" `)
-const booth=r(0,0,400,300,'#708483')+r(0,0,400,40,I)+t(94,28,'DAYBREAK  /  DISPATCH',21,W)+
-   l('M67 0V249M124 0V249M342 0V249M0 61H400',I,8)+p('M0 0L100 0 0 128ZM164 30L244 30 67 263 0 265Z','#ffe9c254')+
+const booth=r(0,0,400,300,'#708483')+r(0,0,400,40,I)+l('M67 44V249M124 44V249M342 44V249M0 61H400',I,8)+p('M0 0L100 0 0 128ZM164 40L244 40 67 263 0 265Z','#ffe9c254')+
+   print(204,28,'DAYBREAK  /  DISPATCH',21,W)+
    r(18,96,147,84,'#415256')+r(26,102,131,71,'#1b312f')+r(86,172,15,30,I)+r(35,199,130,9,I)+
    many(8,i=>l(`M37 ${113+i*7}h${53+(i*27%52)}`,'#72ac91',2))+
    p('M0 213L400 196 400 300H0Z','#95654e')+

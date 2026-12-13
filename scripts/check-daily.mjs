@@ -63,13 +63,17 @@ for(let day=0;day<1461;day++){
  // Reconstruct each answer from exactly the values a player receives.
  if(packet.name==='After Hours'){
    const pickup=mins(get('Pickup slip').rows[1][1]),pair=get('Clock test').rows
+   assert.equal(mins(get('Counter camera').caption.split(' ')[0]),pickup)
    const shifts=get('Today’s shifts').rows
    const at=t=>shifts.filter(([start])=>mins(start)<=t).at(-1)?.[1]
    assert.equal(at(pickup+mins(pair[0][1])-mins(pair[1][1])),correct)
    assert.notEqual(at(pickup),correct)
  }else if(packet.name==='Short Stack'){
    const initial=Number(get('Departure count').rows[1][1])
-   const packed=parseInt(get('Receiving bay').rows[1][1])
+   const gross=get('Receiving bay').rows[1][1],packed=parseInt(gross)
+   const still=get('Arrival scale')
+   assert.equal(still.caption.trim().replace(/\s+/g,' '),gross+' GROSS')
+   assert.ok(paper(packet,still,'front').includes('>'+gross+'</text>'),'The photographed scale must match the second weighing.')
    const [tare,unit]=get('Supply invoice').rows.map(row=>parseInt(row[1]))
    assert.equal(initial-(packed-tare)/unit,Number(correct))
  }else if(packet.name==='Lost Lei'){
@@ -79,6 +83,9 @@ for(let day=0;day<1461;day++){
    assert.equal(r.length,2);assert.equal(p.length,2)
    assert.deepEqual(r.filter(i=>p.includes(i)),[correct])
  }else if(packet.name==='Watermark'){
+   const intake=paper(packet,get('Waiting load'),'front')
+   assert.match(intake,/>INTAKE<\/text>/)
+   assert.doesNotMatch(intake,/RETURNS/)
    const still=get('Wharf still'),height=still.body.match(/\d+ cm/)[0]
    assert.equal(still.panel[0]+' cm',height)
    assert.ok(get('Scale operator').body.includes(height))
@@ -92,6 +99,9 @@ for(let day=0;day<1461;day++){
      assert.deepEqual(rows.filter(([,v])=>v===height+' • '+tide).map(([t])=>t),[correct])
    }
  }else if(packet.name==='One Turn'){
+   const boxes=paper(packet,get('Afternoon load'),'front')
+   assert.match(boxes,/>LEDGERS<\/text>/)
+   assert.doesNotMatch(boxes,/ART CLUB/)
    const origin=get('Dispatch copy').rows[2][1].split(' ')[0]
    assert.equal(get('Entry camera').panel[0],origin)
    assert.ok(get('Entry camera').body.includes('from the '+origin.toLowerCase()))
