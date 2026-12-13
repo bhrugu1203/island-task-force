@@ -43,7 +43,7 @@ for(const [,block] of source.matchAll(/^```case\n([\s\S]+?)^```/gm)){
      assert.ok([4,5,6].includes(cells.length)&&title&&body&&source&&back,'Check '+row)
      for(const pair of (attrs||'').split('~').filter(Boolean)){
        const [key,value]=pair.split('=')
-       assert.ok(value&&['portrait','image','sign','stamp','rows','caption','circle'].includes(key),pair)
+       assert.ok(value&&['portrait','image','alt','sign','stamp','rows','caption','circle'].includes(key),pair)
        if(key==='rows'){
          d.rows=value.split(' / ').map(s=>s.split('>'))
          assert.ok(d.rows.length<=6&&d.rows.every(r=>r.length===2&&r.every(Boolean)),label)

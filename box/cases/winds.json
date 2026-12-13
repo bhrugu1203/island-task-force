@@ -1,0 +1,719 @@
+{
+  "id": "winds",
+  "name": "Trade Winds",
+  "island": "Maui",
+  "date": "17 AUG 2019",
+  "number": "WA-19-0817",
+  "accused": 11,
+  "stages": [
+    {
+      "partner": 3,
+      "hunt": "How did June leave the Wailea benefit?",
+      "brief": "Link June to a vehicle and decode the exit.",
+      "fields": [
+        {
+          "label": "Exit",
+          "options": [
+            "Garden steps",
+            "Service court",
+            "Main drive",
+            "Beach path"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Ride",
+          "options": [
+            "Town taxi",
+            "Blue sedan",
+            "Co-op van",
+            "Hotel bus"
+          ],
+          "correct": 2
+        }
+      ],
+      "routes": [
+        [
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            3,
+            10
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 1,
+          "kind": "press",
+          "title": "Where is June Aki?",
+          "source": "Valley Courier",
+          "body": "June vanished from the Wailea benefit before her speech. One detail from our last portrait stands out. She wore the only silver sail pin made for the dinner.",
+          "back": "The editor received this image from our own photographer at 19:24. Her family approved release that night.",
+          "image": "sailGirl"
+        },
+        {
+          "id": 2,
+          "kind": "interview",
+          "title": "Rae Holt",
+          "source": "Event director",
+          "body": "“I changed the run sheet twice. Look at the blue one. June was meant to go on right after dessert.”",
+          "back": "A late donor speech forced the revision. Rae says she kept spare programs folded inside her shoes.",
+          "portrait": 10,
+          "stamp": "18 AUG • 08:10"
+        },
+        {
+          "id": 3,
+          "kind": "map",
+          "title": "Hotel exits",
+          "source": "Banquet service map",
+          "body": "Vehicles by permit. K27 is the co-op van. H27 is the hotel bus. T7 is a taxi.",
+          "back": "Names are printed in the same order on the staff schedule. C is accessible from the prep kitchen.",
+          "image": "hotelMap",
+          "alt": "Exit A main drive. B garden. C service court."
+        },
+        {
+          "id": 4,
+          "kind": "photo",
+          "title": "Loading camera",
+          "source": "West canopy • continuous",
+          "body": "The passenger with the silver sail gets into K27 at C. The van pulls away. Her face passes behind the frame.",
+          "back": "The lettering reads K27 in both the side window and the mirror. The canopy faces away from the ballroom.",
+          "image": "vanDoor",
+          "caption": "19:42:09   DOOR C"
+        },
+        {
+          "id": 5,
+          "kind": "interview",
+          "title": "Nia Park",
+          "source": "Family driver",
+          "body": "“I kept the engine running at the main drive. June hates a hot car. I was there half an hour.”",
+          "back": "Nia had been given her pickup time by text before the revised event sheet was printed.",
+          "portrait": 12,
+          "stamp": "17 AUG • 22:30"
+        },
+        {
+          "id": 6,
+          "kind": "receipt",
+          "title": "Jeweler’s loan",
+          "source": "Kīhei Silver",
+          "body": "Only sail in stock. I fastened it to the guest’s dress. Other guests wore stars.",
+          "back": "Artist’s copy. The pin was returned next morning with a bent clasp. No stones missing.",
+          "rows": [
+            [
+              "Issued",
+              "18:50"
+            ],
+            [
+              "Guest",
+              "June Aki"
+            ],
+            [
+              "Item",
+              "Sail • silver"
+            ],
+            [
+              "Quantity",
+              "1 of 1"
+            ],
+            [
+              "Deposit",
+              "$40"
+            ]
+          ],
+          "sign": "P. Moon"
+        },
+        {
+          "id": 7,
+          "kind": "log",
+          "title": "Valet tickets",
+          "source": "Wailea • front drive",
+          "body": "I saw Nia waiting at the wheel. She left alone when the host called.",
+          "back": "The blue family car carries a hotel courtesy flag. It has no service permit.",
+          "rows": [
+            [
+              "19:34",
+              "Blue sedan in"
+            ],
+            [
+              "19:40",
+              "Taxi T7 out"
+            ],
+            [
+              "19:43",
+              "Bus H27 in"
+            ],
+            [
+              "20:04",
+              "Blue sedan out"
+            ]
+          ],
+          "sign": "G. Ho"
+        },
+        {
+          "id": 8,
+          "kind": "letter",
+          "title": "Kitchen runner",
+          "source": "Shift note • pantry",
+          "body": "We’d just stacked the coffee cups. A woman wearing a little silver sail asked where K27 was. I carried her bag to that van at C. She got in and they left.",
+          "back": "The runner knew the silver pin from the gala auction but had never met June. Time estimated from dessert service.",
+          "sign": "Anu Cruz"
+        },
+        {
+          "id": 9,
+          "kind": "ticket",
+          "title": "Revised program",
+          "source": "Windward Benefit",
+          "body": "Blue edition. Stage order only. Transport arranged separately.",
+          "back": "Printer proof. The first edition put the speech before dessert. Both editions give the same closing time.",
+          "rows": [
+            [
+              "19:00",
+              "Doors"
+            ],
+            [
+              "19:15",
+              "Piano"
+            ],
+            [
+              "19:35",
+              "Dessert"
+            ],
+            [
+              "19:55",
+              "June Aki"
+            ],
+            [
+              "20:10",
+              "Trust vote"
+            ]
+          ],
+          "image": "event"
+        },
+        {
+          "id": 10,
+          "kind": "log",
+          "title": "Fleet sheet",
+          "source": "Wailea dispatch",
+          "body": "Permits valid for one doorway. Drivers must use the assigned entrance.",
+          "back": "Commercial plates recorded in the original book. The kitchen keeps door letters on white enamel signs.",
+          "rows": [
+            [
+              "Door A",
+              "Main • T7 taxi"
+            ],
+            [
+              "Door B",
+              "Garden • sedan"
+            ],
+            [
+              "Door C",
+              "Service court"
+            ],
+            [
+              "C • K27",
+              "Co-op van"
+            ],
+            [
+              "A • H27",
+              "Hotel bus"
+            ]
+          ]
+        }
+      ],
+      "hints": [
+        "Start with what June wore, then look past her shoes.",
+        "Match 01 with the passenger in 04. Read the key on 03.",
+        "Service court, co-op van. Attach 01, 04 and 03."
+      ],
+      "misses": [
+        "Tie the passenger to both the exit and the ride.",
+        "Check the door code and the vehicle together."
+      ],
+      "reveal": "June got into the co-op van at the service court. It headed toward Maʻalaea."
+    },
+    {
+      "partner": 1,
+      "hunt": "Where was June when she called home?",
+      "brief": "Match both things June noticed to one building.",
+      "fields": [
+        {
+          "label": "Maʻalaea co-op",
+          "options": [
+            "Ice Store",
+            "Print Shed",
+            "Old Ticket Hall",
+            "Net Loft"
+          ],
+          "correct": 3
+        }
+      ],
+      "routes": [
+        [
+          [
+            11,
+            17
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            15,
+            22
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 11,
+          "kind": "phone",
+          "title": "June’s message",
+          "source": "Family voicemail",
+          "body": "Mom, I’m with the co-op accountant. Hang on. Hear those two clock notes? The blue fan’s rattling too. My phone’s almost gone.",
+          "back": "June’s mother recognized her voice. The last word cuts off. A two-note chime is audible under the final sentence.",
+          "rows": [
+            [
+              "June Aki",
+              "20:15"
+            ],
+            [
+              "Duration",
+              "00:14"
+            ]
+          ]
+        },
+        {
+          "id": 12,
+          "kind": "ticket",
+          "title": "Island flight",
+          "source": "Channel Air",
+          "body": "Reserved at the benefit desk. Photo ID required. Keep for a refund.",
+          "back": "A paper ticket was found under the piano bench. Seat assignment is not a boarding scan.",
+          "rows": [
+            [
+              "Passenger",
+              "J. Aki"
+            ],
+            [
+              "Route",
+              "OGG → HNL"
+            ],
+            [
+              "Flight",
+              "CA 411"
+            ],
+            [
+              "Board",
+              "21:40"
+            ],
+            [
+              "Seat",
+              "14C"
+            ]
+          ]
+        },
+        {
+          "id": 13,
+          "kind": "log",
+          "title": "Clock service",
+          "source": "Maʻalaea Clockworks",
+          "body": "Quarter-hour chime test. Each building uses its own indoor clock. No shared speaker.",
+          "back": "The service crew tested the chimes with the loading doors shut.",
+          "rows": [
+            [
+              "Net Loft",
+              "Two notes"
+            ],
+            [
+              "Ice Store",
+              "One bell"
+            ],
+            [
+              "Print Shed",
+              "Two notes"
+            ],
+            [
+              "Ticket Hall",
+              "Silent"
+            ],
+            [
+              "Tested",
+              "17 AUG • 16:00"
+            ]
+          ],
+          "sign": "M. Yim"
+        },
+        {
+          "id": 14,
+          "kind": "interview",
+          "title": "Kai Bell",
+          "source": "June’s cousin",
+          "body": "“Money’s tight. Everybody knows. But I played straight through eight. Ask anyone in the room.”",
+          "back": "The pianist left a roll playing for part of the set. He asked whether his mother could read this interview.",
+          "portrait": 13,
+          "stamp": "18 AUG • 11:20"
+        },
+        {
+          "id": 15,
+          "kind": "photo",
+          "title": "Fan inventory",
+          "source": "Maintenance • proof sheet",
+          "body": "Blue blades in the Ice Store and Net Loft. White blades in the Print Shed. Ticket Hall uses a wall vent.",
+          "back": "All fans are fixed to ceiling brackets. Inventory images were made that afternoon before the inspection.",
+          "image": "fans",
+          "caption": "17 AUG   CHECK 6"
+        },
+        {
+          "id": 16,
+          "kind": "log",
+          "title": "Gate return",
+          "source": "Channel Air",
+          "body": "Ticket voided at purchaser’s request. No boarding record for June Aki that evening.",
+          "back": "The gate agent confirmed that seat 14C was later sold at the counter to a different passenger.",
+          "rows": [
+            [
+              "Booking",
+              "J. Aki • 14C"
+            ],
+            [
+              "Flight",
+              "CA 411"
+            ],
+            [
+              "18:35",
+              "Issued"
+            ],
+            [
+              "19:12",
+              "Voided"
+            ],
+            [
+              "21:53",
+              "Gate closed"
+            ]
+          ]
+        },
+        {
+          "id": 17,
+          "kind": "letter",
+          "title": "Switchboard",
+          "source": "Desk operator statement",
+          "body": "June called me at eight fifteen, just after trying her mom. She laughed about a squeaky blue ceiling fan. I heard the clock chime twice. She asked me to find an outlet.",
+          "back": "She used the co-op’s internal line. Extensions share an outgoing number. The operator had worked with her before.",
+          "sign": "Mo Desai"
+        },
+        {
+          "id": 18,
+          "kind": "receipt",
+          "title": "Credit desk",
+          "source": "Maui Members’ Union",
+          "body": "Balance remains private. I checked Kai’s photo ID in person at the hotel booth.",
+          "back": "His overdue installment predates the benefit. A cousin covered the late charge.",
+          "rows": [
+            [
+              "Member",
+              "Kai Bell"
+            ],
+            [
+              "Paid at",
+              "19:44"
+            ],
+            [
+              "Desk",
+              "Ballroom"
+            ],
+            [
+              "Type",
+              "Past due"
+            ],
+            [
+              "Fee",
+              "$15.00"
+            ]
+          ],
+          "sign": "Loan desk"
+        },
+        {
+          "id": 19,
+          "kind": "photo",
+          "title": "Piano bench",
+          "source": "Event staff • ballroom",
+          "body": "Gold shoes, a folded program and a paper ticket. The shoes carry a small red wardrobe tag marked 8.",
+          "back": "The pianist assumed June had left them there. He didn’t see anyone take them off.",
+          "image": "shoes",
+          "caption": "20:01   BALLROOM"
+        },
+        {
+          "id": 20,
+          "kind": "map",
+          "title": "Chime survey",
+          "source": "Co-op safety walk",
+          "body": "Indoor chimes heard at 20:15. Double marks mean two notes. A single mark is one bell.",
+          "back": "Survey carried out during the closing walk. Thick walls keep each chime local to its room.",
+          "image": "bellMap",
+          "alt": "Double marks at Net Loft and Print Shed. One at Ice Store. None at Ticket Hall."
+        },
+        {
+          "id": 21,
+          "kind": "receipt",
+          "title": "Wardrobe slip",
+          "source": "Quick Change Wardrobe",
+          "body": "Unused pair. We left them behind the piano so our dancer could change after the vote.",
+          "back": "Both soles were clean. June had worn brown flats when she stopped at the jeweler’s counter.",
+          "rows": [
+            [
+              "Tag",
+              "8 • red"
+            ],
+            [
+              "Item",
+              "Gold heels"
+            ],
+            [
+              "Role",
+              "Dance duo"
+            ],
+            [
+              "Return",
+              "20:30"
+            ]
+          ],
+          "sign": "Rae Holt"
+        },
+        {
+          "id": 22,
+          "kind": "letter",
+          "title": "Paint order",
+          "source": "Co-op painter",
+          "body": "I took apart all three fans. Did the Net Loft and Ice Store blades in harbor blue. Print Shed wanted white again. No fan in Ticket Hall.",
+          "back": "All fixtures reinstalled on 15 August. Color names match the receipt, even if the two blue tins came from different batches.",
+          "sign": "Ika Hale"
+        }
+      ],
+      "hints": [
+        "One observation leaves two buildings. Use the other one.",
+        "Pair the voicemail in 11 with 13 and 15.",
+        "The Net Loft fits both. Attach 11, 13 and 15."
+      ],
+      "misses": [
+        "I need the call and two independent building checks.",
+        "Only one room fits both details at once."
+      ],
+      "reveal": "The double chime and blue fan place June in the Net Loft. She was safe."
+    },
+    {
+      "partner": 0,
+      "hunt": "Who sent the false demand, and who stood to gain?",
+      "brief": "Link the demand, its sender and its destination.",
+      "fields": [
+        {
+          "label": "Sender",
+          "options": [
+            "Rae Holt",
+            "Kai Bell",
+            "Owen Moss",
+            "Nia Park"
+          ],
+          "correct": 2
+        },
+        {
+          "label": "Destination",
+          "options": [
+            "A relief fund",
+            "Owen’s loan",
+            "Kai’s account",
+            "Hotel till"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            23,
+            30
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            24,
+            29
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 23,
+          "kind": "letter",
+          "title": "Delivery D37",
+          "source": "Trust inbox • original",
+          "body": "For June Aki’s safe return, send forty thousand dollars to settlement 418 before midnight. You’ll hear from us after it clears.",
+          "back": "The trust chair opened the envelope in front of two guests. Courier control D37 is impressed through the top edge.",
+          "sign": "21:01 • unsigned"
+        },
+        {
+          "id": 24,
+          "kind": "log",
+          "title": "Settlement key",
+          "source": "Island Mutual • return",
+          "body": "Beneficiary register for 17 August. Account 418 applies every deposit directly to principal.",
+          "back": "The loan was already past due. The bank held a copy of the demand pending review. No money arrived.",
+          "rows": [
+            [
+              "148",
+              "Relief supplies"
+            ],
+            [
+              "184",
+              "Hotel house"
+            ],
+            [
+              "418",
+              "O. Moss • loan"
+            ],
+            [
+              "481",
+              "K. Bell • dues"
+            ],
+            [
+              "Loan name",
+              "Owen Moss"
+            ]
+          ]
+        },
+        {
+          "id": 25,
+          "kind": "interview",
+          "title": "Owen Moss",
+          "source": "Trust manager",
+          "body": "“I spent the evening in the ballroom. That letter scared me too. I told them to pay.”",
+          "back": "Owen asked an aide to replace the envelope before it reached the trustees. The aide refused.",
+          "portrait": 11,
+          "stamp": "18 AUG • 09:15"
+        },
+        {
+          "id": 26,
+          "kind": "interview",
+          "title": "Tess Lee",
+          "source": "Courier clerk",
+          "body": "“Owen wrote it here. He borrowed my pen twice. I sealed the envelope and stamped D37 while he stood at the window.”",
+          "back": "Tess knew Owen from weekly collections. She did not see the payment line. She wrote down the dispatch number on her blotter.",
+          "portrait": 14,
+          "stamp": "18 AUG • 08:40"
+        },
+        {
+          "id": 27,
+          "kind": "report",
+          "title": "Accountant’s call",
+          "source": "Task force • follow-up",
+          "body": "At 20:36 the co-op accountant called the ballroom desk. Owen answered and repeated that June was safe. The recording includes both voices. No relief payment was authorized.",
+          "back": "June stayed to copy her family’s ledgers. She was never restrained. Her aunt picked her up at 21:20.",
+          "stamp": "RECORDED",
+          "sign": "E. Grant"
+        },
+        {
+          "id": 28,
+          "kind": "receipt",
+          "title": "Courier roll",
+          "source": "Hall Messenger",
+          "body": "Copies are numbered consecutively. D73 belongs to a different office.",
+          "back": "The messenger used a bicycle between the annex and the ballroom. All jobs on this page were inside the hotel grounds.",
+          "rows": [
+            [
+              "D36",
+              "Florist"
+            ],
+            [
+              "D37",
+              "To trustees"
+            ],
+            [
+              "D38",
+              "Kitchen"
+            ],
+            [
+              "Run closed",
+              "21:05"
+            ]
+          ]
+        },
+        {
+          "id": 29,
+          "kind": "letter",
+          "title": "Loan notice",
+          "source": "Private credit office",
+          "body": "Mr. Owen Moss, your overdue loan can be reduced by payments to settlement 418. This number applies only to your personal borrowing. The relief account remains 148.",
+          "back": "The credit office retained this carbon separately from the settlement bank. No additional borrower appears.",
+          "sign": "S. Tate"
+        },
+        {
+          "id": 30,
+          "kind": "photo",
+          "title": "Courier carbon",
+          "source": "Run 21 • file copy",
+          "body": "Duplicate D37. The writer asks $40,000 for June’s return. The transfer line reads 418.",
+          "back": "Each courier pouch carries a carbon impression under the original. The edge pressed into the next delivery slip.",
+          "image": "demand",
+          "caption": "21:01   ARCHIVE"
+        },
+        {
+          "id": 31,
+          "kind": "log",
+          "title": "Co-op invoice",
+          "source": "Meridian Trust",
+          "body": "K27 carried June to her audit meeting. M-4 paid for another trip to inspect pump crates.",
+          "back": "The old pump invoices had been missing for months. June sent the co-op’s copy to her attorney.",
+          "rows": [
+            [
+              "19:42",
+              "Wailea"
+            ],
+            [
+              "20:09",
+              "Maʻalaea"
+            ],
+            [
+              "Next trip",
+              "Kaunakakai"
+            ],
+            [
+              "Fund",
+              "M-4"
+            ]
+          ]
+        },
+        {
+          "id": 32,
+          "kind": "photo",
+          "title": "Annex camera",
+          "source": "Messenger desk • video",
+          "body": "Owen Moss writes the letter, then hands it over. Counter strip D37 appears before the next customer steps up.",
+          "back": "The clerk stands to the right, away from the counter strip. A hotel supervisor independently identified Owen.",
+          "image": "annex",
+          "caption": "20:54   ANNEX"
+        }
+      ],
+      "hints": [
+        "Track the outgoing slip and the payment number separately.",
+        "Compare 23 with the operator in 26 and destination in 24.",
+        "Owen Moss sent it to cover his loan. Attach 23, 26 and 24."
+      ],
+      "misses": [
+        "Trace both numbers back to people.",
+        "Check the sender and the beneficiary separately."
+      ],
+      "reveal": "Owen Moss sent the false demand to cover his loan. June had already checked in."
+    }
+  ],
+  "finale": "Owen Moss was arrested over the demand. June delivered the missing trust records herself. No family money changed hands.",
+  "teaser": "An invoice from June’s audit lists water pumps that never reached Molokaʻi."
+}

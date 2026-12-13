@@ -91,11 +91,21 @@ export function paper(file:CaseFile,d:Exhibit,side:Side,strokes:Stroke[]=[],thum
       fit(45,37,280,d.source,18,coral,'code')+fit(45,94,283,title,27,ink,'hand')+
       block(44,118,283,252,d.body,21,'hand','#294458')+(d.sign?signature(128,412,193,d.sign,d.id):'')+
       txt(332,461,id,15,coral,'code','end')
+  }else if(kind==='phone'){
+    face=rect(0,0,360,51,ink)+fit(18,32,202,d.source,17,ivory,'code')+
+      fit(231,32,108,file.number+' • '+id,12,ivory,'code',true)+
+      `<rect x="25" y="65" width="310" height="388" rx="18" fill="#213537" />`+
+      rect(34,92,292,335,'#eef0d9')+rect(143,78,70,4,'#75817b')+circle(180,440,9,'#61726e')+
+      fit(47,123,267,title,24)+line('M47 134H308',ink,1)+
+      fit(47,158,150,rows[0][0],18,ink,'code')+fit(226,158,86,rows[0][1],18,coral,'code',true)+
+      rect(46,174,266,58,'#305654')+line('M55 193H72M55 202H72M55 211H66',ivory,3)+
+      many(40,i=>{const h=5+(i*i*13+d.id)%35;return rect(84+i*4,203-h/2,2,h,ivory)})+
+      fit(249,208,54,rows[1][1],14,ivory,'code')+block(48,246,263,166,d.body,18)
   }else if(rows.length){
     const receipt=kind==='receipt'
     const x=offset+19,w=ratio-38,h=Math.min(44,198/rows.length)
     const color=ticket?'#164851':ink
-    face=(ticket?rect(0,0,360,63,color)+transitIcon(d.image==='van')+
+    face=(ticket?rect(0,0,360,63,color)+(d.image==='cargo'?group('translate(24 15)',path('M0 19H42L35 33H6ZM8 16V4H17V0H25V4H35V16Z',ivory)):d.image==='event'?group('translate(40 31)',many(6,i=>group(`rotate(${i*60})`,path('M0-3Q-13-22 0-23Q12-21 0-3Z',ivory)))):transitIcon(d.image==='van'))+
       rect(0,415,360,65,'#e2b14e55')+many(34,j=>line(`M${j*11} 415h6`,ink,.9))+
       fit(72,41,270,d.source,24,ivory,'head',true)+
       fit(166,449,153,file.number,13,color,'code',true):
@@ -118,6 +128,6 @@ export function paper(file:CaseFile,d:Exhibit,side:Side,strokes:Stroke[]=[],thum
       (d.sign?signature(24,407,160,d.sign,d.id):'')+footer
   }
   const wear=d.id%4===0&&kind!=='photo'?`<g opacity=".12">${many(6,j=>`<circle cx="${319+j%2}" cy="${335+j%3}" r="${62+j*.8}" stroke="#884725" stroke-width="${.8+j%2}" fill="none" stroke-dasharray="${67+j} 10 27 5"/>`)}</g>`:''
-  const label=back?d.back:[title,d.source,d.caption,...rows.flat(),d.body,d.sign].filter(Boolean).join(' • ')
+  const label=back?d.back:[title,d.source,d.caption,d.alt,...rows.flat(),d.body,d.sign].filter(Boolean).join(' • ')
   return `<svg class="sheet" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" ${thumb?'aria-hidden="true"':'role="img" aria-label="'+esc(label)+'"'}>${base}${face}${fold}${wear}<g class="marks">${markSvg(strokes)}</g></svg>`
 }

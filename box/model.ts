@@ -6,6 +6,7 @@ export type Exhibit = {
   body: string
   back: string
   image?: string
+  alt?: string
   circle?: number
   portrait?: number
   rows?: string[][]

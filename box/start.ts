@@ -1,19 +1,25 @@
 import {deskApp} from './desk'
-import {read,write} from './model'
-import {beginCase} from './proof'
+import {boxes,session,loadSeason,defaultBox,available} from './library'
+import {button} from './icons'
 import {materials} from './textures'
-import packet from './cases/black.json'
-
+import {fx} from './sound'
 const ui=document.querySelector('main')!
+const season=loadSeason()
 materials()
-const key='itf.box.black.2'
-const progress=read(key,beginCase())
-function open(){
-  deskApp(ui,{file:packet,progress,save:()=>write(key,progress),leave:home})
+function open(index:number){
+ if(!available(season,index))return
+ fx('box')
+ const host=session(season,boxes[index])
+ deskApp(ui,{...host,leave:home,
+   reportButtons:()=>button('desk','Review desk','desk','outline')+(index<3?button('result-next','Next box','next','gold'):''),
+   reportAction:()=>open(index+1)})
 }
 function home(){
-  ui.className='workspace'
-  ui.innerHTML='<div class="empty"><h2>Black Sand</h2><button class="gold">Open case box</button></div>'
-  ui.querySelector('button')!.onclick=open
+ ui.className='workspace'
+ const index=defaultBox(season)
+ ui.innerHTML=`<div class="empty"><h2>Cold case shelf</h2><select aria-label="Choose a case">${boxes.map((f,i)=>
+   `<option value="${i}" ${i===index?'selected':''} ${available(season,i)?'':'disabled'}>${f.name}${available(season,i)?'':' • Locked'}</option>`).join('')}</select>
+   ${button('open','Open case box','desk','gold')}</div>`
+ ui.querySelector('button')!.onclick=()=>open(+ui.querySelector('select')!.value)
 }
 home()

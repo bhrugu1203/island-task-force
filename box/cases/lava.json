@@ -1,0 +1,751 @@
+{
+  "id": "lava",
+  "name": "Kīlauea",
+  "island": "Hawaiʻi Island",
+  "date": "14 NOV 2019",
+  "number": "HI-19-1114",
+  "accused": 24,
+  "stages": [
+    {
+      "partner": 3,
+      "hunt": "Where did the complete Meridian archive end up?",
+      "brief": "Trace the seal to a pouch and receiving office.",
+      "fields": [
+        {
+          "label": "Pouch",
+          "options": [
+            "40",
+            "14",
+            "04",
+            "44"
+          ],
+          "correct": 2
+        },
+        {
+          "label": "Office",
+          "options": [
+            "Public annex",
+            "Hilo Records",
+            "Trust office",
+            "School hall"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            1,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            6,
+            11
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 1,
+          "kind": "letter",
+          "title": "Archive cover",
+          "source": "Meridian • inventory",
+          "body": "A split leaf marks the only complete copy, including the original bank mandate. A whole leaf marks the public index. We kept both in gray oilcloth.",
+          "back": "Every cover was checked in August. The torn-leaf crest was chosen so even a poor photocopy would preserve the distinction.",
+          "sign": "Jo Kim"
+        },
+        {
+          "id": 2,
+          "kind": "press",
+          "title": "Records relocated",
+          "source": "Hilo Evening Post",
+          "body": "A precautionary closure near a Puna storage office interrupted Meridian’s audit. Staff moved the last boxes before a perimeter went up. The Kīlauea watch continues.",
+          "back": "The order applied to that building’s access lane. This account and the local event are fictional.",
+          "image": "ash"
+        },
+        {
+          "id": 3,
+          "kind": "interview",
+          "title": "Eli Stone",
+          "source": "Volunteer",
+          "body": "“I borrowed Mira’s car to move blankets. Didn’t touch the metal cases. By then the vans were gone.”",
+          "back": "Eli was reluctant to admit driving the car because it was supposed to stay in the garage. The quartermaster signed for the blankets.",
+          "portrait": 23,
+          "stamp": "14 NOV • 15:45"
+        },
+        {
+          "id": 4,
+          "kind": "photo",
+          "title": "Loading table",
+          "source": "Archive yard • staff",
+          "body": "A split leaf sits beside 04. The route card under the cord reads VAN R. The other pouch carries a whole leaf.",
+          "back": "The photographer took three exposures. All three show the same number, knot and manifest under the strap.",
+          "image": "pouch",
+          "caption": "08:54   SOUTH TABLE"
+        },
+        {
+          "id": 5,
+          "kind": "map",
+          "title": "Transfer routes",
+          "source": "Puna • archive office",
+          "body": "Three designated receiving offices. Pouch numbers are on separate dispatch records. Private cars carried supplies only.",
+          "back": "This is a schematic of the fictional transfer, not a public emergency map.",
+          "image": "hiloMap"
+        },
+        {
+          "id": 6,
+          "kind": "log",
+          "title": "Arrival desk",
+          "source": "Hilo Records",
+          "body": "Received both pouches from R. Seals intact. One is marked 04. Held for audit team.",
+          "back": "The intake desk compared its entries with the county driver’s original paper. All internal seals were undisturbed.",
+          "rows": [
+            [
+              "09:34",
+              "Van R"
+            ],
+            [
+              "09:36",
+              "04 • accepted"
+            ],
+            [
+              "09:37",
+              "14 • accepted"
+            ],
+            [
+              "Vault",
+              "Cabinet B"
+            ]
+          ],
+          "sign": "C. Low"
+        },
+        {
+          "id": 7,
+          "kind": "interview",
+          "title": "Jo Kim",
+          "source": "Archivist",
+          "body": "“I packed the whole mandate myself. Look for the leaf with the cut down the middle. The plain leaf is just the index.”",
+          "back": "Jo has counted the foundation papers every winter. She left the van numbers to the dispatch crew.",
+          "portrait": 26,
+          "stamp": "14 NOV • 13:45"
+        },
+        {
+          "id": 8,
+          "kind": "receipt",
+          "title": "Supply drop",
+          "source": "School hall",
+          "body": "Blankets counted by two volunteers. The car had an empty cargo area when it left.",
+          "back": "A borrowed car proves very little about its owner’s movements. The registration still names Mira Vale.",
+          "rows": [
+            [
+              "09:47",
+              "Unloaded"
+            ],
+            [
+              "Vehicle",
+              "Vale • car"
+            ],
+            [
+              "Driver",
+              "Eli Stone"
+            ],
+            [
+              "Bundles",
+              "12"
+            ],
+            [
+              "Contents",
+              "Blankets"
+            ]
+          ]
+        },
+        {
+          "id": 9,
+          "kind": "log",
+          "title": "Driver’s book",
+          "source": "Co-op van pool",
+          "body": "The split seal was checked against the dispatch token. All three vans left from the same bay.",
+          "back": "No vehicle was redirected after the turn. A duty officer signed all departure lines.",
+          "rows": [
+            [
+              "R • 04",
+              "Split leaf"
+            ],
+            [
+              "R • 14",
+              "Tax papers"
+            ],
+            [
+              "P • 40",
+              "Whole leaf"
+            ],
+            [
+              "T • 44",
+              "Office bills"
+            ],
+            [
+              "Released",
+              "08:58"
+            ]
+          ],
+          "sign": "L. Endo"
+        },
+        {
+          "id": 10,
+          "kind": "report",
+          "title": "Partial export",
+          "source": "Meridian • office",
+          "body": "The public copy is limited to routine grants. Mandates, changes of signer and final distributions are absent. No inference about financial control can be made from this index alone.",
+          "back": "The index was printed for a visitor center. The audit team requested the supporting pages separately.",
+          "stamp": "INDEX ONLY",
+          "sign": "K. Han"
+        },
+        {
+          "id": 11,
+          "kind": "ticket",
+          "title": "Receiving run",
+          "source": "County courier",
+          "body": "Outbound and receiving signatures complete. No intermediate drops.",
+          "back": "The relay captain collected these stubs from each receiver at 10:40. The pouch seals remained intact.",
+          "rows": [
+            [
+              "R • 04 + 14",
+              "Hilo Records"
+            ],
+            [
+              "P • 40",
+              "Public annex"
+            ],
+            [
+              "T • 44",
+              "Trust office"
+            ],
+            [
+              "Last drop",
+              "09:56"
+            ]
+          ],
+          "image": "van"
+        },
+        {
+          "id": 12,
+          "kind": "interview",
+          "title": "Silas Vale",
+          "source": "Courier",
+          "body": "“I deliver whatever’s tied up and ready. My sister handles the meetings. We’ve got the same last name. Read the first one.”",
+          "back": "Silas’s badge permits collections. He carried packets to Maui in April, where one was mistakenly logged to M. Vale.",
+          "portrait": 25,
+          "stamp": "14 NOV • 16:05"
+        }
+      ],
+      "hints": [
+        "A full copy and an index have different seals.",
+        "Use the seal on 01, dispatch in 04 and intake in 06.",
+        "Pouch 04 at Hilo Records. Attach 01, 04 and 06."
+      ],
+      "misses": [
+        "Trace one seal from the archive through receipt.",
+        "Check the pouch number and the delivery vehicle."
+      ],
+      "reveal": "Pouch 04 reached Hilo Records unopened. Inside is the original M-4 mandate."
+    },
+    {
+      "partner": 2,
+      "hunt": "Who still controlled M-4 after the March resignation?",
+      "brief": "Check what ended, what the bank required and who signed.",
+      "fields": [
+        {
+          "label": "Person",
+          "options": [
+            "Jo Kim",
+            "Silas Vale",
+            "Eli Stone",
+            "Mira Vale"
+          ],
+          "correct": 3
+        },
+        {
+          "label": "Power that remained",
+          "options": [
+            "Board chair",
+            "Bank signer",
+            "Courier role",
+            "Archive access"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            13,
+            19
+          ],
+          [
+            15,
+            21
+          ],
+          [
+            17,
+            23
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 13,
+          "kind": "letter",
+          "title": "March letter",
+          "source": "Board correspondence",
+          "body": "I resign as chair of Meridian Foundation effective 31 March. Please send board agendas to my successor. I’ll return my meeting keys Friday.",
+          "back": "Dated 22 March. Filed behind board minutes in a separate section from the financial mandate.",
+          "sign": "Mira Vale"
+        },
+        {
+          "id": 14,
+          "kind": "interview",
+          "title": "Mira Vale",
+          "source": "Former chair",
+          "body": "“I walked away in March. The courier has our name. Someone sees Vale on a form and thinks it has to be me.”",
+          "back": "Mira declined to name her replacement at the bank. She said the foundation paid her travel expenses.",
+          "portrait": 24,
+          "stamp": "15 NOV • 08:50"
+        },
+        {
+          "id": 15,
+          "kind": "report",
+          "title": "Mandate terms",
+          "source": "Island Mutual • M-4",
+          "body": "The bank keeps its existing signer until it accepts a replacement mandate. A board appointment or resignation alone has no effect on this account. All payment instructions require the current signer.",
+          "back": "Specific terms for this fictional trust. The mandate does not give the bank a vote on the foundation board.",
+          "stamp": "IN FORCE",
+          "sign": "Trust banking"
+        },
+        {
+          "id": 16,
+          "kind": "photo",
+          "title": "Meeting board",
+          "source": "Press pool • archive",
+          "body": "April officers pictured at the public annex. The vacant chair now belongs to David Lane. He holds a board key, not the bank book.",
+          "back": "The key ceremony was public. The cloth on the table features the whole-leaf emblem used on visitor papers.",
+          "image": "meeting",
+          "caption": "02 APR   ANNEX"
+        },
+        {
+          "id": 17,
+          "kind": "log",
+          "title": "Authority check",
+          "source": "Bank desk • certified",
+          "body": "Identity verified in person. The holder signed an M-4 transfer in my presence. No replacement was accepted.",
+          "back": "The clerk examined the original identity card. The archived web copy concealed the first name.",
+          "rows": [
+            [
+              "Date",
+              "04 NOV"
+            ],
+            [
+              "Customer",
+              "Mira Vale"
+            ],
+            [
+              "Fund",
+              "M-4"
+            ],
+            [
+              "Role",
+              "Sole signer"
+            ],
+            [
+              "Status",
+              "Accepted"
+            ]
+          ],
+          "sign": "A. Dias"
+        },
+        {
+          "id": 18,
+          "kind": "receipt",
+          "title": "Courier fees",
+          "source": "Parcel Wing",
+          "body": "These fees cover collection only. A signature here means the courier took the packet.",
+          "back": "The March trip was before the board meeting. The November trip delivered only stationery and bills.",
+          "rows": [
+            [
+              "Courier",
+              "Silas Vale"
+            ],
+            [
+              "March",
+              "$38.00"
+            ],
+            [
+              "November",
+              "$62.00"
+            ],
+            [
+              "Status",
+              "Paid in full"
+            ]
+          ],
+          "sign": "S. Vale"
+        },
+        {
+          "id": 19,
+          "kind": "press",
+          "title": "New chair elected",
+          "source": "Hilo Evening Post",
+          "body": "Members accepted Mira Vale’s resignation as board chair on 31 March. David Lane took the chair. Members voted only on the public office.",
+          "back": "The reporter attended in person and recorded the vote. A planned second motion was withdrawn.",
+          "image": "hall"
+        },
+        {
+          "id": 20,
+          "kind": "letter",
+          "title": "Returned keys",
+          "source": "Foundation secretary",
+          "body": "I received Mira’s two brass meeting keys in April. She kept the signed financial packet for the outside audit. I didn’t ask what was in it.",
+          "back": "The key log is attached to the board minutes. The office lock was changed during the summer.",
+          "sign": "P. King"
+        },
+        {
+          "id": 21,
+          "kind": "letter",
+          "title": "Bank reply",
+          "source": "Outside auditor’s file",
+          "body": "We treat a change of chair as a board matter. Until we accept a replacement form, the person already on the mandate keeps all signing power over M-4.",
+          "back": "The audit firm received this reply directly from the regional trust desk before the November return.",
+          "sign": "Regional trust office"
+        },
+        {
+          "id": 22,
+          "kind": "ticket",
+          "title": "Old pass",
+          "source": "Channel Air",
+          "body": "Passenger booked on the same flight shown in the Oʻahu box. This coupon was exchanged at the counter.",
+          "back": "The airline confirms a reservation reassignment. This is a travel record, not an authority instrument.",
+          "rows": [
+            [
+              "Guest",
+              "Silas Vale"
+            ],
+            [
+              "Flight",
+              "CA 402"
+            ],
+            [
+              "Date",
+              "19 APR"
+            ],
+            [
+              "Seat",
+              "4A"
+            ],
+            [
+              "Status",
+              "Boarded"
+            ]
+          ]
+        },
+        {
+          "id": 23,
+          "kind": "interview",
+          "title": "Luz Maile",
+          "source": "Bank officer",
+          "body": "“I checked Mira Vale’s ID on November fourth. She signed for M-4 in front of me. Hers was the only signing authority. Silas just waited outside.”",
+          "back": "Luz supervised the transaction from the adjoining station. A separate employee signed the bank’s return.",
+          "portrait": 28,
+          "stamp": "15 NOV • 13:15"
+        },
+        {
+          "id": 24,
+          "kind": "log",
+          "title": "Board key book",
+          "source": "Meridian Foundation",
+          "body": "The board meeting key does not open the financial archive. Old brass sets were destroyed in July.",
+          "back": "Two staff witnessed the destruction of the old brass keys. The courier retained only the delivery bell code.",
+          "rows": [
+            [
+              "03 APR",
+              "2 keys in"
+            ],
+            [
+              "04 APR",
+              "Lane issued"
+            ],
+            [
+              "11 JUL",
+              "Lock replaced"
+            ],
+            [
+              "12 JUL",
+              "Old keys retired"
+            ]
+          ]
+        }
+      ],
+      "hints": [
+        "Leaving one job needn’t end another.",
+        "Read 13 beside the rule in 15. Check the November entry in 17.",
+        "Mira Vale remained bank signer. Attach 13, 15 and 17."
+      ],
+      "misses": [
+        "Connect the resignation, bank rule and later use.",
+        "Read which role actually ended in March."
+      ],
+      "reveal": "Mira left the chair in March. The bank still accepted her signature on M-4 in November."
+    },
+    {
+      "partner": 0,
+      "hunt": "Who moved the M-4 balance, and where did it land?",
+      "brief": "Link all three earlier jobs to a transfer and beneficiary.",
+      "fields": [
+        {
+          "label": "Ordered the move",
+          "options": [
+            "Silas Vale",
+            "Mira Vale",
+            "Jo Kim",
+            "David Lane"
+          ],
+          "correct": 1
+        },
+        {
+          "label": "Final beneficiary",
+          "options": [
+            "Relief depot",
+            "Maui co-op",
+            "Silas Vale",
+            "Mira personally"
+          ],
+          "correct": 3
+        }
+      ],
+      "routes": [
+        [
+          [
+            25,
+            32
+          ],
+          [
+            28,
+            34
+          ],
+          [
+            30,
+            36
+          ]
+        ]
+      ],
+      "exhibits": [
+        {
+          "id": 25,
+          "kind": "log",
+          "title": "Treasury ledger",
+          "source": "Mandate pouch 04",
+          "body": "All three jobs drew on M-4. The remaining funds were reserved for pump replacements.",
+          "back": "Ledger agreed to the trust bank opening balance after the ordinary grants were deducted.",
+          "rows": [
+            [
+              "Oʻahu",
+              "6J • diversion"
+            ],
+            [
+              "Maui",
+              "K27 • Wailea"
+            ],
+            [
+              "Molokaʻi",
+              "Q52 • pumps"
+            ],
+            [
+              "Fund",
+              "M-4"
+            ],
+            [
+              "Balance",
+              "$82,400"
+            ]
+          ]
+        },
+        {
+          "id": 26,
+          "kind": "interview",
+          "title": "David Lane",
+          "source": "Board chair",
+          "body": "“I did sign a request for pumps. It went to account seven-five-one. I never saw a credit back from the depot.”",
+          "back": "Lane was embarrassed that he announced deliveries before the request had cleared. He supplied his original draft.",
+          "portrait": 27,
+          "stamp": "16 NOV • 09:15"
+        },
+        {
+          "id": 27,
+          "kind": "letter",
+          "title": "Unsent draft",
+          "source": "Meridian Foundation",
+          "body": "Please reserve the remaining funds for replacement pumps. Destination 751, relief depot. Board authorization enclosed. Please call before release.",
+          "back": "Found unmailed in Lane’s desk. The financial signature line is blank. The office was closing when he left.",
+          "sign": "David Lane"
+        },
+        {
+          "id": 28,
+          "kind": "log",
+          "title": "Final order",
+          "source": "Trust bank • original",
+          "body": "Verified in person. Customer ordered the whole remaining balance moved in a single transaction.",
+          "back": "Both sheets carry a raised seal. Teller retained the instruction even after the archive was moved.",
+          "rows": [
+            [
+              "04 NOV",
+              "14:22 HST"
+            ],
+            [
+              "From",
+              "M-4"
+            ],
+            [
+              "Order by",
+              "Mira Vale"
+            ],
+            [
+              "To",
+              "715"
+            ],
+            [
+              "Amount",
+              "$82,400"
+            ]
+          ],
+          "sign": "Mira Vale"
+        },
+        {
+          "id": 29,
+          "kind": "photo",
+          "title": "Deposit bag",
+          "source": "County audit • sorting",
+          "body": "Two envelopes. One addressed to 751 bears no postmark. The other, 715, has a bank receipt tucked into the flap.",
+          "back": "The bag was opened under an inventory camera. No cash found inside.",
+          "image": "bankBag",
+          "caption": "15 NOV   SORT B"
+        },
+        {
+          "id": 30,
+          "kind": "log",
+          "title": "Credit register",
+          "source": "Receiving bank",
+          "body": "Settled credits for 04 November. The owner of 715 is an individual. There is no foundation co-owner.",
+          "back": "The beneficial-owner statement and the amount came directly from the receiving bank after the audit request.",
+          "rows": [
+            [
+              "715",
+              "Mira Vale"
+            ],
+            [
+              "Type",
+              "Personal"
+            ],
+            [
+              "Credit",
+              "$82,400"
+            ],
+            [
+              "751",
+              "Relief depot"
+            ],
+            [
+              "Credit",
+              "$0"
+            ]
+          ]
+        },
+        {
+          "id": 31,
+          "kind": "report",
+          "title": "Archive release",
+          "source": "Hilo Records",
+          "body": "Pouch 04 opened jointly by the custodian and examiner. The seal matched the departure record. The original account schedule and payment instruction were intact.",
+          "back": "The custodian retained the envelope and the examiner logged the working copies in receipt order.",
+          "stamp": "LOGGED",
+          "sign": "Emi Lau"
+        },
+        {
+          "id": 32,
+          "kind": "letter",
+          "title": "Audit schedule",
+          "source": "Outside accountant",
+          "body": "I reconciled the 6J shuttle change on Oʻahu, the K27 van on Maui and the Q52 pump shipment on Molokaʻi. All came from M-4. That left $82,400.",
+          "back": "Three vendor confirmations attached to the accountant’s original work papers. This schedule predates the final transfer.",
+          "sign": "Harriet Lee"
+        },
+        {
+          "id": 33,
+          "kind": "receipt",
+          "title": "Print order",
+          "source": "Hilo Copy Room",
+          "body": "Two visitor indexes only. No authority sheets or bank statements in this print run.",
+          "back": "The old package at the public annex was a handout. A grant officer asked for extra pages that never arrived.",
+          "rows": [
+            [
+              "Customer",
+              "S. Vale"
+            ],
+            [
+              "Order",
+              "Index • 2"
+            ],
+            [
+              "Pages",
+              "14"
+            ],
+            [
+              "Charge",
+              "$4.20"
+            ]
+          ]
+        },
+        {
+          "id": 34,
+          "kind": "letter",
+          "title": "Teller’s account",
+          "source": "Audit interview",
+          "body": "Mira Vale asked me to move all $82,400 from M-4. She wrote 715 while I watched. I read the number back. She confirmed it herself.",
+          "back": "This employee completed the final release. She confirmed identity in person and was interviewed without the written instruction in view.",
+          "sign": "C. Mendez"
+        },
+        {
+          "id": 35,
+          "kind": "map",
+          "title": "Grant trail",
+          "source": "Task force • island desk",
+          "body": "Four places, one review. Map labels give offices only. A line here records travel of documents, not proof of a bank transfer.",
+          "back": "Routing sketch copied into the task force report. No inference about who ordered violence follows from a funding line alone.",
+          "image": "grantMap"
+        },
+        {
+          "id": 36,
+          "kind": "letter",
+          "title": "Deposit advice",
+          "source": "Personal mail • 05 NOV",
+          "body": "Dear Mira Vale, your individual account ending 715 received $82,400 yesterday. This credit is final. It is separate from the Meridian business facilities.",
+          "back": "Retrieved with the archived personal statement. Postmark reads Hilo, 5 November. The address has been withheld from this copy.",
+          "sign": "Client services"
+        }
+      ],
+      "hints": [
+        "Two almost identical destination numbers lead to different owners.",
+        "Trace 25 into the final order in 28 and the credit in 30.",
+        "Mira Vale paid herself. Attach 25, 28 and 30."
+      ],
+      "misses": [
+        "Prove one fund, an instruction and a settled destination.",
+        "Check which number cleared, and who owned it."
+      ],
+      "reveal": "Mira moved the $82,400 balance from the fund behind all three cases into her own account."
+    }
+  ],
+  "finale": "Mira Vale was arrested over the diversion of trust funds. The audit supports a financial case. It does not establish who ordered Adrian’s death.",
+  "teaser": "Four boxes closed. A smaller unsorted packet arrives on the daily shelf."
+}
