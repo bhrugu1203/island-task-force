@@ -46,6 +46,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
   function drawPage(){
     item.innerHTML=paper(file,d,side,strokes())
     under.innerHTML=item.innerHTML
+    under.className='underlay'
     item.dataset.side=side
     fx('paper')
     fit()

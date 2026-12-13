@@ -134,3 +134,9 @@ NEXT|A boarding pass tucked into the M-4 file leads to a benefit in Wailea.
 
 ### Production note • Black Sand
 The full author sheet precedes the game data. Preserve the numbering for saved games. Corrections belong here first, then rebuild JSON. Place a stamp or handwritten ring where it would plausibly appear on a working copy. The filing report uses the art and identities in the packet.
+
+### M3 • Black Sand in play
+- Full copy committed as 2782a4a before implementation. scripts/compile.mjs generates box/cases/black.json from this manuscript. Run with --check to catch drift. Longest record is 65 words including the reverse. 36 exhibits, 6 statements, 11 unique illustrated plates. One incident, three envelopes.
+- box/draw.ts provides scalable ink primitives, box/shore.ts contains the original North Shore scenes. box/paper.ts adds perforations, receipt teeth, ink signatures, time rings, folding and handling marks. Removed the throwaway packet.
+- Build and proof checks passed. A has four minimum combinations, B eighteen and C eight. Browser route 03+04, 16+19+15, 29+28+31 led to a clean S finding. Verified the full desk on a 1350 × 860 viewport and the phone layout. Reworked the overlaid portrait in #25 into the actual camera view. Corrected misplaced clips and tacks after the toolbar simplification. The clock on that developer run is not a first-time solve statistic.
+- **Next • M4.** Fresh local origin. Walk through visually on a small viewport with no Tools or prior save. Check the two-minute opening, three-control cap, navigation friction, error recovery and fairness. Log fixes and retest. Title, replay shelf, daily and arrest are still M6.
