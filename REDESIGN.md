@@ -78,10 +78,11 @@ PROOF|1,3|2,4
 HINT|Which came first, the water or the call?|Read the times on the medic’s log and the tide chart.|He died before water arrived. Attach 01 and 02.
 MISS|I need both times. Check the records again.|Put those two events in order.
 OPEN|Adrian was dead by 06:58. Water first touched the steps at 07:12.
+LINK|The dry steps|The first wave arrived fourteen minutes too late for the original account to hold.|Dead by 06:58|Wet at 07:12
 01|log|Medic’s log|North Shore • Unit 6|Adrian Bell stayed on the lower steps throughout. The first report called it a drowning.|The ambulance carbon stayed in the run folder. Unit time agreed with dispatch.|rows=06:36>Reached steps / 06:37>Care continues / 06:58>Death confirmed / 07:04>Moved off steps~sign=R. Solis, medic~circle=2
 02|chart|Tide chart|Reef steps • wet sensor|First seawater on the bottom step at 07:12. Sensor dry since midnight.|Recorded contact includes spray and wave wash. Station R was checked at 04:00 and 08:00.|image=reefTide
 03|medical|Death notice|Medical examiner • intake|Adrian Bell, 38. Death pronounced at 06:58 on the reef steps. Two rescuers remained with him until removal at 07:04. Cause pending review.|Intake call from Dr. V. Shin recorded at 07:01. Compare the separate medic’s copy.|sign=Dr. June Reyes~stamp=PENDING
-04|photo|Shore camera|Coast survey • camera 2|Continuous shore footage from 04:00. The steps stay dry until the first wave reaches them at 07:12.|The rail hides the upper landing. This camera was trained on the bottom tread. Clock synchronized to the weather station.|image=steps~caption=07:11:58   CAM 02
+04|photo|Shore camera|Coast survey • camera 2|Continuous shore footage from 04:00. The steps stay dry until the first wave reaches them at 07:12.|The rail hides the upper landing. This camera was trained on the bottom tread. Clock synchronized to the weather station.|image=steps~caption=07:12:00   CAM 02
 HUNT|2|Who changed Adrian’s shuttle stop, and why?|Prove the edit, the operator’s name and the reason.
 RECAP|Adrian died before the water arrived. His shuttle took him to Reef Gate instead of town.|Shift times and matching change numbers.
 PICK|Dispatcher|Nora Pike|Lena Cruz|*Iris Shaw|Ben Park
@@ -89,21 +90,22 @@ PICK|Reason|A $45 guest refund|*A $450 private fee|A road closure|A room change
 PROOF|5,18|11,14,17|16,19,20
 HINT|A desk and a change number tell different stories.|Find the desk in 14 and the change reference in 16.|Iris Shaw took a $450 fee. Attach 05, 14 and 16.
 MISS|Link the edit to a name and a reason.|Check the person and the payment reference.
-OPEN|Iris Shaw took $450 to divert ticket 31. Someone wanted Adrian at Reef Gate.
+OPEN|Iris Shaw diverted Adrian to Reef Gate for a $450 fee.
+LINK|The paid detour|The change number 6J ties the stop edit to the dispatcher’s private payment.|S4 • 6J|Iris at S4|$450 fee
 05|ticket|Shuttle edit|Daybreak Shuttle|Change 6J cleared. The van driver acknowledged the revision.|Yellow carbon recovered inside Adrian’s phone case. Fare unchanged. The green passenger copy went to the driver.|rows=Passenger>Adrian Bell / Ticket>31 • 05:08 / Was>Haleʻiwa town / Now>Reef Gate / Desk>S4~image=van
 06|interview|Iris Shaw|Dispatch clerk|“I punched out at four thirty. Thirty was my last ticket. Ask the relief. I waited outside for my ride.”|Iris kept rubbing her wrist where the time badge normally hangs. She asked when payroll would see the notes.|portrait=4~stamp=18 APR • 14:20
 07|receipt|Original ride|Beach House Desk|Passenger asked for the first town run. No private pickup.|Booked the night before. The folded corner fits the wallet found with Adrian.|rows=17 APR>19:43 / Name>A. Bell / Ticket>31 / Stop>Haleʻiwa / Paid>$29.00~sign=L. Cruz
 08|receipt|Service call|Makai Cooling|Compressor seized. Guest moved pending repairs.|The mechanic left a clean filter beside the ice machine. A linen receipt later turned up on the same spike.|rows=Room>511 / Arrived>04:32 / Noise>Confirmed / Closed>04:49 / Guest>Moved • 204~sign=L. Cruz
 09|interview|Nora Pike|Notary|“Adrian called about the lot. He said, ‘You sold my aunt the ocean.’ I stamped that deed. I never booked his ride.”|Nora admits accepting a copied survey. The ink on her stamp is soluble. The shuttle edits are thermal prints.|portrait=8~stamp=19 APR • 09:10
 10|map|Reef Gate|Field sketch • Koa Nakoa|The stand overlooks the gate. A concrete wall hides the steps. Town is 2 km west.|The van’s turn took two minutes. The public footpath stayed open through sunrise. Distances on the inset are approximate.|image=reefMap
-11|photo|Counter still|Hotel lobby • camera 4|The counter mirror catches a staff badge. IRIS SHAW, S4. She is inside the dispatch booth.|Clock matched against the lobby wall display within three seconds. Ticket details are below the frame.|image=counter~caption=05:08:14   WEST DESK
+11|photo|Counter still|Hotel lobby • camera 4|The mirror shows the only dispatcher at S4 working the terminal. Her badge reads IRIS SHAW.|Clock matched against the lobby wall display within three seconds. Ticket details are below the frame.|image=counter~caption=05:08:14   WEST DESK
 12|receipt|Camera sale|Boardwalk Photo|Includes used strap marked PARK. The buyer declined a new one.|Duplicate supplied by the buyer’s family. A parking stub and two little shells were in the same envelope.|rows=17 APR>16:12 / Buyer>A. Bell / Camera>B9 • sealed / Paid>$86 cash~sign=Ben Park
 13|interview|Lena Cruz|Hotel clerk|“Yes, I moved him. Room 511 sounded like a lawn mower. I carried his bags to 204 myself.”|She first said nothing changed. A guest had complained that she used a reserved suite without asking.|portrait=6~stamp=18 APR • 12:45
 14|log|Staff roster|Daybreak Shuttle|No station ran empty. First shift stayed until relief actually signed in.|Counterclockwise from the entrance. Dispatch sits opposite luggage. Signed off by the duty supervisor.|rows=04:00>S4 • Iris Shaw / 04:30>Relief due / 04:31>Bus delay / 05:18>S4 • Luis Ito / 05:24>S2 • Lena Cruz~sign=F. Diniz
 15|interview|Ben Park|Photographer|“That strap’s got my name on it. I sold him the camera yesterday. Cash. I didn’t want my partner seeing the sale.”|Ben’s business partner confirms that they split print revenue. Equipment sales were a sore point.|portrait=7~stamp=18 APR • 15:00
 16|log|Transfer stub|Island Mutual • return|Private credits paid. Desk fees go to the dispatcher who made the change.|Account holder supplied this certified extract. Original amount and destination matched the bank return.|rows=Batch>Meridian M-4 / J6>Guest refund $45 / 6J>Desk fee $450 / 6K>Toll $4.50 / Settled>18 APR • 05:21
 17|letter|Late relief|Shift exception • Luis Ito|My bus broke down. Iris Shaw kept the S4 desk until I got there at 05:18. She was mad because she’d already clocked out.|The city route notice and his arrival swipe agree within two minutes. He requested his pay be adjusted.|sign=Luis Ito
-18|log|Driver’s copy|Van 3 • radio book|Desk S4 confirmed revision 6J. I took Bell past town to the gate.|The driver kept his own log in pencil because the dashboard printer ran out of paper.|rows=05:09>31 • Bell / S4>Town → Gate / 05:14>Left Waikīkī / 06:20>Town drop / 06:26>Reef Gate~sign=R. Loke
+18|log|Driver’s copy|Van 3 • radio book|Desk S4 confirmed revision 6J. I took Bell past town to the gate.|The driver kept his own log in pencil because the dashboard printer ran out of paper.|rows=05:08>31 • Bell / S4>Town → Gate / 05:14>Left Waikīkī / 06:20>Town drop / 06:26>Reef Gate~sign=R. Loke
 19|receipt|Bonus voucher|Meridian Desk|Paid in full to the dispatcher for the stop change. Off payroll.|Payer’s file held at the Hilo office. Receipt book numbered in green wax pencil. No passenger signature required.|rows=Batch>M-4 / Job>6J • reroute / Recipient>Desk operator / Credit>$450.00 / Date>18 APR~sign=Accounts
 20|letter|Cashbook note|Meridian • bookkeeper|J6 was a guest refund. For 6J I paid the dispatcher four hundred fifty dollars to move a stop. The boss called it a bonus. I never got the passenger list.|Voluntary account from the payer, taken apart from the evidence on the hotel and bank systems.|sign=Joell Tan
 
@@ -114,17 +116,18 @@ PICK|Push time • HST|06:25|*06:29|06:33|06:58
 PROOF|34,36|27,33|30,35
 HINT|The same jacket appears on two people. Check the clocks.|Compare the patch in 27 to 30. Correct the time with 34.|Dean Orr at 06:29. Attach 27, 30 and 34.
 MISS|I need the act, local time and a name.|Check who had the jacket at that minute.
-OPEN|Dean Orr pushed Adrian at 06:29. Ben wore P16 two minutes later. The fall killed Adrian.
+OPEN|Dean Orr pushed Adrian at 06:29. The fall killed him.
+LINK|The borrowed jacket|Ben got P16 at 06:31, two minutes after the push. The jacket changed hands.|06:29 HST|P16 • shove|Dean in P16
 21|medical|Final opinion|Examiner • J. Reyes|Adrian Bell. Fatal head injury from the fall down the reef steps. Injury pattern fits the landing edge. No competing cause found. The injury alone cannot distinguish a push from a slip.|Exam at 09:40. Partly blanching lividity and early jaw stiffness fit a recent death. Those signs cannot give a precise minute.|sign=Dr. J. Reyes~stamp=AMENDED
 22|photo|Camera B9|Recovery • lower rocks|B9 was wedged below the landing. PARK is scratched on its strap. The card kept a short burst of moving images.|Camera recovered in its clear outer shell. The strap snagged on a fishing swivel. File set 014 was intact.|image=camera~caption=07:46   ITEM B9
 23|interview|Dean Orr|Rental manager|“I watched him slip from the stand. Didn’t go near the steps. Yeah, my brother took my gate key. He returns boards for me.”|Dean also collects rent on the disputed parcel. His brother confirmed borrowing a key but denied borrowing clothes.|portrait=5~stamp=18 APR • 17:40
 24|log|Key register|Reef Gear|D7 opens the vehicle gate. Three staff can sign it out. No clothing is issued here.|Dean’s brother signed for the van key last winter as well. Key ledgers use a D prefix for driveway.|rows=05:58>D7 • Dean Orr / 06:12>To Cal Orr / 06:29>Cal on lot duty / 06:44>Returned D7
 25|letter|Wallet deed|Copy • Parcel 8|The north line runs sixty paces seaward of the old steps. Rent payable to Dean Orr. Transfer witnessed by Nora Pike. Attachment missing.|Adrian underlined “seaward” twice. Under violet light an earlier shoreline appears inland of the new line. No date survives.|sign=Nora Pike
 26|photo|Returns bay|Reef Gear • lot|Cal Orr, Dean’s brother, checks in a longboard while wearing a striped tank. Gate key D7 hangs from his belt.|Continuous recording covers 06:15 to 06:41. Three customers confirmed Cal helped with their boards.|image=boards~caption=06:29:03   LOT
-27|photo|Last frames|B9 • continuous burst|Two hands shove Adrian down the steps. The face is out of frame. The jacket bears a wave over P16.|Local clock runs four minutes fast. The stitched wave sits above both digits in every frame.|image=push~caption=B9   06:33:08
+27|photo|Last frames|B9 • continuous burst|Two hands shove Adrian down the steps. The face is out of frame. The jacket bears a wave over P16.|Time is from B9’s own display. The stitched wave sits above both digits in every frame.|image=push~caption=B9   06:33:08
 28|press|A blue cap at dawn|Shoreline Weekly|A delivery driver saw a blue cap near the steps. Manager Dean Orr and photographer Ben Park both have one. The surf shop gave out eighty at its opening.|Reporter’s correction. The first radio bulletin used an old photograph of Ben on the same beach.|image=cap
 29|map|Parcel 8|Trust survey • overlay|The rental lot on the wallet deed lies in the sea. Adrian was due to challenge Dean’s lease that morning.|Surveyor’s sketch uses the original concrete stairs as a control point. The official boundary stayed on land.|image=parcelMap
-30|photo|Gate footage|Surf school • east rail|Dean Orr wears P16 from 06:25 until he hands it to Ben Park at 06:31. The wall hides the steps.|Two staff independently identified Dean. This camera points down the long access ramp and stops at the bend.|image=gate~caption=06:28:59   RAMP
+30|photo|Gate footage|Surf school • east rail|Dean Orr wears P16 from 06:25 until he hands it to Ben Park at 06:31. Only the top rail is visible.|Two staff identified Dean. The rail camera follows the upper landing. Its angle hides the fall.|image=gate~caption=06:28:59   RAMP
 31|ticket|Boarding pass|Channel Air|Found folded around a Meridian reimbursement. The stub alone cannot prove travel.|A handwritten Wailea guest list was tucked into the same archive folder. June Aki’s name is boxed.|rows=Guest>M. Vale / Flight>CA 402 / Route>HNL → OGG / Board>19 APR • 09:15 / Seat>4A
 32|photo|Stand sightline|Task force • reconstruction|View from Dean’s register. The stairway disappears behind a wall. Anyone here could see the van, but nobody on the lower steps.|Photographed next morning in similar light. The barrier predates the rental company’s lease.|image=wall~caption=06:29   19 APR
 33|interview|Keoni West|Beach cleaner|“I was below them. Saw P16 on the back. Both hands went out and pushed that man down the stairs. I couldn’t see a face.”|Keoni told the operator about the number before police recovered the camera. Mist initially obscured the color of the jacket.|portrait=9~stamp=18 APR • 07:25
@@ -177,7 +180,8 @@ PICK|Ride|Town taxi|Blue sedan|*Co-op van|Hotel bus
 PROOF|1,6|4,8|3,10
 HINT|Start with what June wore, then look past her shoes.|Match 01 with the passenger in 04. Read the key on 03.|Service court, co-op van. Attach 01, 04 and 03.
 MISS|Tie the passenger to both the exit and the ride.|Check the door code and the vehicle together.
-OPEN|June got into the co-op van at the service court. It headed toward Maʻalaea.
+OPEN|June Aki left through the service court in the co-op van.
+LINK|The silver sail|Only June wore that sail. Her driver waited at a different entrance.|June’s pin|K27 at C|Co-op van
 01|press|Where is June Aki?|Valley Courier|June vanished from the Wailea benefit before her speech. One detail from our last portrait stands out. She wore the only silver sail pin made for the dinner.|The editor received this image from our own photographer at 19:24. Her family approved release that night.|image=sailGirl
 02|interview|Rae Holt|Event director|“I changed the run sheet twice. Look at the blue one. June was meant to go on right after dessert.”|A late donor speech forced the revision. Rae says she kept spare programs folded inside her shoes.|portrait=10~stamp=18 AUG • 08:10
 03|map|Hotel exits|Banquet service map|Vehicles by permit. K27 is the co-op van. H27 is the hotel bus. T7 is a taxi.|Names are printed in the same order on the staff schedule. C is accessible from the prep kitchen.|image=hotelMap~alt=Exit A main drive. B garden. C service court.
@@ -194,7 +198,8 @@ PICK|Maʻalaea co-op|Ice Store|Print Shed|Old Ticket Hall|*Net Loft
 PROOF|11,17|13,20|15,22
 HINT|One observation leaves two buildings. Use the other one.|Pair the voicemail in 11 with 13 and 15.|The Net Loft fits both. Attach 11, 13 and 15.
 MISS|I need the call and two independent building checks.|Only one room fits both details at once.
-OPEN|The double chime and blue fan place June in the Net Loft. She was safe.
+OPEN|June called from the Net Loft. It was the only room with both clues.
+LINK|Two notes, blue blades|The Print Shed clock also chimed twice. Its fan was white.|20:15 call|Two notes|Blue fan
 11|phone|June’s message|Family voicemail|Mom, I’m with the co-op accountant. Hang on. Hear those two clock notes? The blue fan’s rattling too. My phone’s almost gone.|June’s mother recognized her voice. The last word cuts off. A two-note chime is audible under the final sentence.|rows=June Aki>20:15 / Duration>00:14
 12|ticket|Island flight|Channel Air|Reserved at the benefit desk. Photo ID required. Keep for a refund.|A paper ticket was found under the piano bench. Seat assignment is not a boarding scan.|rows=Passenger>J. Aki / Route>OGG → HNL / Flight>CA 411 / Board>21:40 / Seat>14C
 13|log|Clock service|Maʻalaea Clockworks|Quarter-hour chime test. Each building uses its own indoor clock. No shared speaker.|The service crew tested the chimes with the loading doors shut.|rows=Net Loft>Two notes / Ice Store>One bell / Print Shed>Two notes / Ticket Hall>Silent / Tested>17 AUG • 16:00~sign=M. Yim
@@ -208,13 +213,14 @@ OPEN|The double chime and blue fan place June in the Net Loft. She was safe.
 21|receipt|Wardrobe slip|Quick Change Wardrobe|Unused pair. We left them behind the piano so our dancer could change after the vote.|Both soles were clean. June had worn brown flats when she stopped at the jeweler’s counter.|rows=Tag>8 • red / Item>Gold heels / Role>Dance duo / Return>20:30~sign=Rae Holt
 22|letter|Paint order|Co-op painter|I took apart all three fans. Did the Net Loft and Ice Store blades in harbor blue. Print Shed wanted white again. No fan in Ticket Hall.|All fixtures reinstalled on 15 August. Color names match the receipt, even if the two blue tins came from different batches.|sign=Ika Hale
 HUNT|0|Who sent the false demand, and who stood to gain?|Link the demand, its sender and its destination.
-RECAP|June is safe. Someone still demanded money from her family for her return.|The sender and who would receive the money.
+RECAP|Staff found June safe. Her family then received a demand for her return.|The sender and who would receive the money.
 PICK|Sender|Rae Holt|Kai Bell|*Owen Moss|Nia Park
 PICK|Destination|A relief fund|*Owen’s loan|Kai’s account|Hotel till
 PROOF|23,30|26,32|24,29
 HINT|Track the outgoing slip and the payment number separately.|Compare 23 with the operator in 26 and destination in 24.|Owen Moss sent it to cover his loan. Attach 23, 26 and 24.
 MISS|Trace both numbers back to people.|Check the sender and the beneficiary separately.
-OPEN|Owen Moss sent the false demand to cover his loan. June had already checked in.
+OPEN|Owen Moss wrote the demand. Paying it would have reduced his own debt.
+LINK|The demand|D37 identifies the letter. The number 418 identifies whose loan would benefit.|D37 • 418|Owen wrote it|Owen’s loan
 23|letter|Delivery D37|Trust inbox • original|For June Aki’s safe return, send forty thousand dollars to settlement 418 before midnight. You’ll hear from us after it clears.|The trust chair opened the envelope in front of two guests. Courier control D37 is impressed through the top edge.|sign=21:01 • unsigned
 24|log|Settlement key|Island Mutual • return|Beneficiary register for 17 August. Account 418 applies every deposit directly to principal.|The loan was already past due. The bank held a copy of the demand pending review. No money arrived.|rows=148>Relief supplies / 184>Hotel house / 418>O. Moss • loan / 481>K. Bell • dues / Loan name>Owen Moss
 25|interview|Owen Moss|Trust manager|“I spent the evening in the ballroom. That letter scared me too. I told them to pay.”|Owen asked an aide to replace the envelope before it reached the trustees. The aide refused.|portrait=11~stamp=18 AUG • 09:15
@@ -246,7 +252,8 @@ PICK|Name on the log|Blue Kettle|Reef Light|Night Orchid|*Fair Return
 PROOF|1,7|4,9|6,10
 HINT|Boats change paint faster than the fleet changes numbers.|Compare E2 in 01 and 04. Check the roster in 06.|Night Orchid sailed as Fair Return. Attach 01, 04 and 06.
 MISS|Show me both names and the mark on the hull.|Watch the order of the digits on that hull.
-OPEN|D82 is Night Orchid. Someone entered Fair Return against the same departure.
+OPEN|Night Orchid sailed from E2. The register named Fair Return.
+LINK|The covered name|At 17:50 the hull leaving E2 bore D82. The fleet records assign that mark to Night Orchid.|Fair Return|D82 at E2|Night Orchid
 01|log|Return register|Kaunakakai • wharf|Community water pumps listed for return to Maui. The E2 entry was amended after close.|The office sent a certified export. Times refer to release from the berth, not arrival at the channel marker.|rows=17:15 • W1>Reef Light / 17:24 • E1>Blue Kettle / 17:50 • E2>Fair Return / Cargo>Q52 • pumps / Filed>18:07~sign=Port office
 02|interview|Asha Day|Deckhand|“One copy goes with the freight. We keep the red one under the scale. When the office called I thought I’d lost it.”|Asha found her duplicate in a clear sleeve under the ice cart. The crew turned it over dry.|portrait=18~stamp=04 NOV • 07:15
 03|map|Wharf layout|Kaunakakai • sketch|The outer camera sees E2. The waiting room across the lot sees the doors but faces glare off the water.|No scheduled passenger service is shown. Berth letters refer to this fictional co-op wharf only.|image=wharfMap
@@ -263,7 +270,8 @@ PICK|Missing from Q52|Two|Five|*Three|Eight
 PROOF|11,19|13,18|15,21
 HINT|The scale weighed more than the pumps.|Start at 11. Subtract the cage in 15 from the reading in 13.|Three missing. Five packed pumps plus cage weigh 560 kg. Attach 11, 13, 15.
 MISS|Bring the count, the scale and the packing weights.|Take the empty cage off the scale first.
-OPEN|Eight went into storage. Only five sailed. The missing three turned up on a private release.
+OPEN|Eight pumps came in. Five sailed. Three went missing before departure.
+LINK|The missing weight|Subtract the 60 kg cage from 560 kg. That leaves 500 kg, exactly five boxed pumps.|8 received|560 kg gross|60 kg cage
 11|log|Intake count|Relief depot|Volunteers inspected every carton before storage. Identical water pumps. No loose hardware in this cage.|The serial list was sent to the trust. Ink smudges on the second page do not affect the count.|rows=Lot>Q52 / 01 NOV>Received / Serials>301–308 / Count>8 packed units / Container>Steel cage~sign=J. Moa
 12|interview|Tom Lau|Fish buyer|“Sure, that red ink’s mine. I sign for ice every afternoon. It bleeds right through my apron.”|Tom worried the cooperative would discover his second job. He delivers meals to two private boats.|portrait=17~stamp=04 NOV • 09:05
 13|receipt|Dock scale|Pier Scale 02|Cargo unchanged between scale and deck. Pump cartons only, including steel cage in gross.|Seal witness initials AD. Scale check against the reference mass passed before and after the shift.|rows=Lot>Q52 / Time>17:43 / Gross>560 kg / Contents>Pumps / Zero>Verified
@@ -283,7 +291,8 @@ PICK|Destination|Cold shed|Repair yard|*Old ice plant|West store
 PROOF|23,30|26,31|25,33
 HINT|Follow the carbon number and the destination code separately.|Use 23 for the change, 26 for the writer and 25 for delivery.|Noel Reed, old ice plant. Attach 23, 26 and 25.
 MISS|I need a named writer and a place linked to that change.|Check the counterfoil and the order of the letters.
-OPEN|Noel Reed changed the name and sent three pumps to the old ice plant on release W9.
+OPEN|Noel Reed changed the boat name and directed three pumps to the old ice plant.
+LINK|One slip, two changes|W9 ties the edit to the release. The address reads 2C. Reversing it leads elsewhere.|W9 • 2C|Noel wrote it|Old ice plant
 23|log|Amendment W9|Port office • duplicate|Boat correction filed on the same counterfoil as the private release of three Q52 pumps.|The release and amended movement have matching ragged edges. The cashier retained both halves.|rows=Form>W9 • 18:07 / Remove>Night Orchid / Enter>Fair Return / Serials>306–308 / Deliver>2C
 24|interview|Miki Stone|Watch lead|“The phone rang once. Nobody asked me to fix a boat name. We were out looking for a loose dog.”|The kennel volunteer later returned a borrowed leash to the watch office. A call was logged, lasting four seconds.|portrait=22~stamp=05 NOV • 12:10
 25|map|Delivery grid|Depot zoning copy|Route keys refer to buildings. Swapping the order changes the destination. Use the two-character label on the release.|A map was rolled inside each delivery van in October. Both divisions shared the same depot.|image=depotMap~alt=2C old ice plant. C2 cold shed. 3C west store. C3 repair yard.
@@ -315,7 +324,8 @@ PICK|Office|Public annex|*Hilo Records|Trust office|School hall
 PROOF|1,7|4,9|6,11
 HINT|A full copy and an index have different seals.|Use the seal on 01, dispatch in 04 and intake in 06.|Pouch 04 at Hilo Records. Attach 01, 04 and 06.
 MISS|Trace one seal from the archive through receipt.|Check the pouch number and the delivery vehicle.
-OPEN|Pouch 04 reached Hilo Records unopened. Inside is the original M-4 mandate.
+OPEN|The original authority for M-4 reached Hilo Records in pouch 04.
+LINK|The split leaf|The split seal marked the complete archive. The whole leaf marked only an index.|Split leaf|04 • Van R|Hilo Records
 01|letter|Archive cover|Meridian • inventory|A split leaf marks the only complete copy, including the original bank mandate. A whole leaf marks the public index. We kept both in gray oilcloth.|Every cover was checked in August. The torn-leaf crest was chosen so even a poor photocopy would preserve the distinction.|sign=Jo Kim
 02|press|Records relocated|Hilo Evening Post|A precautionary closure near a Puna storage office interrupted Meridian’s audit. Staff moved the last boxes before a perimeter went up. The Kīlauea watch continues.|The order applied to that building’s access lane. This account and the local event are fictional.|image=ash
 03|interview|Eli Stone|Volunteer|“I borrowed Mira’s car to move blankets. Didn’t touch the metal cases. By then the vans were gone.”|Eli was reluctant to admit driving the car because it was supposed to stay in the garage. The quartermaster signed for the blankets.|portrait=23~stamp=14 NOV • 15:45
@@ -326,7 +336,7 @@ OPEN|Pouch 04 reached Hilo Records unopened. Inside is the original M-4 mandate.
 08|receipt|Supply drop|School hall|Blankets counted by two volunteers. The car had an empty cargo area when it left.|A borrowed car proves very little about its owner’s movements. The registration still names Mira Vale.|rows=09:47>Unloaded / Vehicle>Vale • car / Driver>Eli Stone / Bundles>12 / Contents>Blankets
 09|log|Driver’s book|Co-op van pool|The split seal was checked against the dispatch token. All three vans left from the same bay.|No vehicle was redirected after the turn. A duty officer signed all departure lines.|rows=R • 04>Split leaf / R • 14>Tax papers / P • 40>Whole leaf / T • 44>Office bills / Released>08:58~sign=L. Endo
 10|report|Partial export|Meridian • office|The public copy is limited to routine grants. Mandates, changes of signer and final distributions are absent. No inference about financial control can be made from this index alone.|The index was printed for a visitor center. The audit team requested the supporting pages separately.|stamp=INDEX ONLY~sign=K. Han
-11|ticket|Receiving run|County courier|Outbound and receiving signatures complete. No intermediate drops.|The relay captain collected these stubs from each receiver at 10:40. The pouch seals remained intact.|rows=R • 04 + 14>Hilo Records / P • 40>Public annex / T • 44>Trust office / Last drop>09:56~image=van
+11|ticket|Receiving run|County courier|Receiving signatures complete. Seals intact at each stop.|The relay captain collected these stubs from each receiver at 10:40. The pouch seals remained intact.|rows=R • 04 + 14>Hilo Records / P • 40>Public annex / T • 44>Trust office / Last drop>09:56~image=van
 12|interview|Silas Vale|Courier|“I deliver whatever’s tied up and ready. My sister handles the meetings. We’ve got the same last name. Read the first one.”|Silas’s badge permits collections. He carried packets to Maui in April, where one was mistakenly logged to M. Vale.|portrait=25~stamp=14 NOV • 16:05
 HUNT|2|Who still controlled M-4 after the March resignation?|Check what ended, what the bank required and who signed.
 RECAP|Hilo received the original records. A resignation letter appears to clear the former chair.|Who could still sign for the account.
@@ -335,7 +345,8 @@ PICK|Power that remained|Board chair|*Bank signer|Courier role|Archive access
 PROOF|13,19|15,21|17,23
 HINT|Leaving one job needn’t end another.|Read 13 beside the rule in 15. Check the November entry in 17.|Mira Vale remained bank signer. Attach 13, 15 and 17.
 MISS|Connect the resignation, bank rule and later use.|Read which role actually ended in March.
-OPEN|Mira left the chair in March. The bank still accepted her signature on M-4 in November.
+OPEN|Mira Vale resigned as chair in March. She remained the sole bank signer.
+LINK|Two different roles|A change of chair had no effect on the mandate. The bank accepted Mira’s signature in November.|Left chair|Bank rule|Mira signed
 13|letter|March letter|Board correspondence|I resign as chair of Meridian Foundation effective 31 March. Please send board agendas to my successor. I’ll return my meeting keys Friday.|Dated 22 March. Filed behind board minutes in a separate section from the financial mandate.|sign=Mira Vale
 14|interview|Mira Vale|Former chair|“I walked away in March. The courier has our name. Someone sees Vale on a form and thinks it has to be me.”|Mira declined to name her replacement at the bank. She said the foundation paid her travel expenses.|portrait=24~stamp=15 NOV • 08:50
 15|report|Mandate terms|Island Mutual • M-4|The bank keeps its existing signer until it accepts a replacement mandate. A board appointment or resignation alone has no effect on this account. All payment instructions require the current signer.|Specific terms for this fictional trust. The mandate does not give the bank a vote on the foundation board.|stamp=IN FORCE~sign=Trust banking
@@ -355,7 +366,8 @@ PICK|Final beneficiary|Relief depot|Maui co-op|Silas Vale|*Mira personally
 PROOF|25,32|28,34|30,36
 HINT|Two almost identical destination numbers lead to different owners.|Trace 25 into the final order in 28 and the credit in 30.|Mira Vale paid herself. Attach 25, 28 and 30.
 MISS|Prove one fund, an instruction and a settled destination.|Check which number cleared, and who owned it.
-OPEN|Mira moved the $82,400 balance from the fund behind all three cases into her own account.
+OPEN|Mira Vale moved the $82,400 balance of M-4 into her personal account.
+LINK|The final credit|The shuttle change, the co-op van and the pumps all trace to M-4. The final credit reached 715.|M-4 balance|Order • 715|Mira’s 715
 25|log|Treasury ledger|Mandate pouch 04|All three jobs drew on M-4. The remaining funds were reserved for pump replacements.|Ledger agreed to the trust bank opening balance after the ordinary grants were deducted.|rows=Oʻahu>6J • diversion / Maui>K27 • Wailea / Molokaʻi>Q52 • pumps / Fund>M-4 / Balance>$82,400
 26|interview|David Lane|Board chair|“I did sign a request for pumps. It went to account seven-five-one. I never saw a credit back from the depot.”|Lane was embarrassed that he announced deliveries before the request had cleared. He supplied his original draft.|portrait=27~stamp=16 NOV • 09:15
 27|letter|Unsent draft|Meridian Foundation|Please reserve the remaining funds for replacement pumps. Destination 751, relief depot. Board authorization enclosed. Please call before release.|Found unmailed in Lane’s desk. The financial signature line is blank. The office was closing when he left.|sign=David Lane
@@ -365,7 +377,7 @@ OPEN|Mira moved the $82,400 balance from the fund behind all three cases into he
 31|report|Archive release|Hilo Records|Pouch 04 opened jointly by the custodian and examiner. The seal matched the departure record. The original account schedule and payment instruction were intact.|The custodian retained the envelope and the examiner logged the working copies in receipt order.|stamp=LOGGED~sign=Emi Lau
 32|letter|Audit schedule|Outside accountant|I reconciled the 6J shuttle change on Oʻahu, the K27 van on Maui and the Q52 pump shipment on Molokaʻi. All came from M-4. That left $82,400.|Three vendor confirmations attached to the accountant’s original work papers. This schedule predates the final transfer.|sign=Harriet Lee
 33|receipt|Print order|Hilo Copy Room|Two visitor indexes only. No authority sheets or bank statements in this print run.|The old package at the public annex was a handout. A grant officer asked for extra pages that never arrived.|rows=Customer>S. Vale / Order>Index • 2 / Pages>14 / Charge>$4.20
-34|letter|Teller’s account|Audit interview|Mira Vale asked me to move all $82,400 from M-4. She wrote 715 while I watched. I read the number back. She confirmed it herself.|This employee completed the final release. She confirmed identity in person and was interviewed without the written instruction in view.|sign=C. Mendez
+34|letter|Teller’s account|Audit interview|On November 4 Mira Vale asked me to move all $82,400 from M-4. She wrote 715 while I watched. I read the number back. She confirmed it herself.|This employee completed the final release. She confirmed identity in person and was interviewed without the written instruction in view.|sign=C. Mendez
 35|map|Grant trail|Task force • island desk|Four places, one review. Map labels give offices only. A line here records travel of documents, not proof of a bank transfer.|Routing sketch copied into the task force report. No inference about who ordered violence follows from a funding line alone.|image=grantMap
 36|letter|Deposit advice|Personal mail • 05 NOV|Dear Mira Vale, your individual account ending 715 received $82,400 yesterday. This credit is final. It is separate from the Meridian business facilities.|Retrieved with the archived personal statement. Postmark reads Hilo, 5 November. The address has been withheld from this copy.|sign=Client services
 FINAL|Mira Vale was arrested over the diversion of trust funds. The audit supports a financial case. It does not establish who ordered Adrian’s death.
@@ -437,3 +449,15 @@ The four-box season remains the product. Keep Look → Pick → Attach, three ph
 - When records establish the same fact the partner flags duplication without giving the missing answer. An incorrect answer with supporting documents now leads to Edit answer. A failed filing and its feedback survive reload. An unchanged answer and set, even reordered, cannot incur a second penalty. Changing the theory or the evidence allows a new attempt. The first-try grade rules and valid proof sets are unchanged.
 - Verified returning from 14, reading 16, recovering it after refresh, attaching in the reader, removing distant 05, trying redundant 14 + 16 + 17, reloading, searching for 18 and submitting corrected proof on a 320 × 640 screen. A second, intentionally wrong conclusion at 568 × 320 kept the three papers and offered Edit answer. The final report counted exactly two mistakes. Tested 390 × 844 and desktop too. No console errors. scripts/check-filing.mjs exercises 15 season and daily objectives with partial, invalid, repeated, reordered and corrected sets. Full tests and build passed.
 - **Next** • M10. The report still asks the reader to remember what file numbers mean. Show the attached objects and why their facts work together.
+
+### M10 • Editorial plan, written before implementation
+- Each LINK row in the master sheets names a verified connection, the reasoning in one short sentence or two, and one physical tag for each proof group in order. Keep the submitted exhibit IDs untouched. Sort copies of the papers into reasoning order when presenting the chain, including a third corroborating paper. Players see their actual records and can pick them up from the recap or report. No unproved items or paid hints in the free view.
+- Narrowed several statements. Trade Winds A proves the exit and van. The later travel invoice supplies the destination. B proves the room. The follow-up safety check belongs to C. Red Tide B proves a shortage, and C introduces the private release. The release gives a delivery direction. Black Sand B aligns the driver’s entry with the terminal and identifies the sole operator. B9’s reverse no longer supplies an unverified clock correction. The rail camera can see clothing on the landing but cannot see the fall. Rechecked the dates on the final November payment. Kept all existing routes and active answer indices.
+- Daily follows the same pattern. After Hours links the printed time, the clock offset and the corrected shift. Lost Lei links one evening order, ribbon and pin. Short Stack links the departure count, gross weight and tare. Do not add any random draws to existing Daily generation.
+
+### M10 • Findings, visual recap and case report complete
+- [Verified finding](FirstFinding.jpg) · [Three sources](ConnectedProof.jpg) · [Recap](VisualCaseRecap.jpg) · [Report](CaseReportAfter.jpg). A short spread connects the exact papers filed with a red cord. A player can open each source in the free recap or report. The current assignment stays ahead of earlier findings. Returning keeps the scroll position, prior reader, face and filing. A citation cannot expose an unearned packet. The summary separates the original account, verified facts, reasoning and final disposition. The report now prints points beside the stamp and omits all zero deductions.
+- On a separate clean production origin I completed all 12 season objectives and the dated Daily. Used 04 + 03, 20 + 17 + 18 and 35 + 36 + 33 in Black Sand at 390 × 844. Confirmed all eight original records, opened 33, returned to finding C. Verified Trade Winds at 320 × 640, Red Tide at 568 × 320 and Kīlauea at 1280 × 830. Each had all nine correct sources and an S in a scripted, known-answer run. Checked visible action counts, heights and viewport bounds. No browser errors.
+- Solved the Dec 12 Hawaiʻi Daily from the printed pickup time, clock offset and roster. Its card omitted the answer. Reopening the dated page returned the report. A Black Sand replay used a hint and three supporting exhibits. The free recap retained all three and all four prior best grades stayed on the shelf. Verified a nested citation opened from a flipped sheet inside proof selection and returned to the original reverse.
+- npm test now checks 130 distinct evidence chains including the three original daily formats and all supported season sets in reverse attachment order. No current answer appears in the free recap before it is proved. Zero penalties disappear from the report. All tests and the build passed.
+- **Next** • Publish the tested bundle on the existing Pages address. Recheck live assets and preserve the development history.

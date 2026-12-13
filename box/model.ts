@@ -26,6 +26,7 @@ export type Stage = {
   hints: string[]
   misses: string[]
   reveal: string
+  link: {title:string, reason:string, tags:string[]}
   partner: number
   exhibits: Exhibit[]
 }

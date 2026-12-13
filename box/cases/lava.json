@@ -209,7 +209,7 @@
           "kind": "ticket",
           "title": "Receiving run",
           "source": "County courier",
-          "body": "Outbound and receiving signatures complete. No intermediate drops.",
+          "body": "Receiving signatures complete. Seals intact at each stop.",
           "back": "The relay captain collected these stubs from each receiver at 10:40. The pouch seals remained intact.",
           "rows": [
             [
@@ -253,7 +253,16 @@
         "Trace one seal from the archive through receipt.",
         "Check the pouch number and the delivery vehicle."
       ],
-      "reveal": "Pouch 04 reached Hilo Records unopened. Inside is the original M-4 mandate."
+      "reveal": "The original authority for M-4 reached Hilo Records in pouch 04.",
+      "link": {
+        "title": "The split leaf",
+        "reason": "The split seal marked the complete archive. The whole leaf marked only an index.",
+        "tags": [
+          "Split leaf",
+          "04 • Van R",
+          "Hilo Records"
+        ]
+      }
     },
     {
       "partner": 2,
@@ -500,7 +509,16 @@
         "Connect the resignation, bank rule and later use.",
         "Read which role actually ended in March."
       ],
-      "reveal": "Mira left the chair in March. The bank still accepted her signature on M-4 in November."
+      "reveal": "Mira Vale resigned as chair in March. She remained the sole bank signer.",
+      "link": {
+        "title": "Two different roles",
+        "reason": "A change of chair had no effect on the mandate. The bank accepted Mira’s signature in November.",
+        "tags": [
+          "Left chair",
+          "Bank rule",
+          "Mira signed"
+        ]
+      }
     },
     {
       "partner": 0,
@@ -715,7 +733,7 @@
           "kind": "letter",
           "title": "Teller’s account",
           "source": "Audit interview",
-          "body": "Mira Vale asked me to move all $82,400 from M-4. She wrote 715 while I watched. I read the number back. She confirmed it herself.",
+          "body": "On November 4 Mira Vale asked me to move all $82,400 from M-4. She wrote 715 while I watched. I read the number back. She confirmed it herself.",
           "back": "This employee completed the final release. She confirmed identity in person and was interviewed without the written instruction in view.",
           "sign": "C. Mendez"
         },
@@ -749,7 +767,16 @@
         "Prove one fund, an instruction and a settled destination.",
         "Check which number cleared, and who owned it."
       ],
-      "reveal": "Mira moved the $82,400 balance from the fund behind all three cases into her own account."
+      "reveal": "Mira Vale moved the $82,400 balance of M-4 into her personal account.",
+      "link": {
+        "title": "The final credit",
+        "reason": "The shuttle change, the co-op van and the pumps all trace to M-4. The final credit reached 715.",
+        "tags": [
+          "M-4 balance",
+          "Order • 715",
+          "Mira’s 715"
+        ]
+      }
     }
   ],
   "background": "The Meridian Foundation used account M-4 to pay for work across the islands. A precautionary closure near Kīlauea interrupted the audit at a Puna storage office. Staff moved two similar files. Only the complete archive contains the original bank authority.",

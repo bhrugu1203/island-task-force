@@ -44,6 +44,7 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
  const printed=day.split('-').join('').slice(2)
  const version=Math.floor(Date.parse(day)/86400000)%3
  let recap='',seek='',background=''
+ let link:CaseFile['stages'][number]['link']
  let name='',hunt='',brief='',why='',nudge='',label='',solution='',options=names,items:Copy[]=[]
  const lot=String.fromCharCode(65+roll(16))+(20+roll(70))
  if(version===0){
@@ -60,6 +61,8 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
    label='Volunteer';brief='Match the pickup, the clock error and the active shift.'
    solution=names[ix]
    why=`The display was ${Math.abs(delta)} minutes ${delta<0?'slow':'fast'}. At ${clock(actual)}, ${solution} alone held the counter.`
+   link={title:'The handover',reason:`Correct the shop time to ${clock(actual)} before looking at the shift list.`,
+     tags:[stamp+' shop',Math.abs(delta)+' min '+(delta<0?'slow':'fast'),solution]}
    nudge='Only one clock was wrong. Work out which way it drifted.'
    items=[
     doc('photo','Counter camera',town+' • returns',`Archive parcel ${lot} changes hands. Camera and till use the same shop clock. The volunteer is out of frame.`,'The public clock above the doorway runs separately.',{image:'dailyParcel',caption:stamp+'   RETURNS'}),
@@ -83,6 +86,8 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
    name='Lost Lei';hunt='Which performer should receive the missing lei?'
    label='Performer';brief='Match the evening order to both costume lists.'
    solution=names[ix];why=`Only ${solution} wears the ${order} in the evening show.`
+   link={title:'The evening cast',reason:'The ribbon fits two performers. Only one also wore the right pin at the evening show.',
+     tags:['Order '+lot,colors[ix]+' ribbon',marks[ix]+' pin']}
    nudge='The ribbon alone fits two people. Check their pins.'
    items=[
     doc('ticket','Evening order',town+' • flowers','Found unopened by the stage door. Deliver to the matching performer.','The florist copied each costume onto a paper tag.',{image:'event',rows:[['Show','Evening'],['Order',lot],['Ribbon',colors[ix]],['Pin',marks[ix]]]}),
@@ -106,6 +111,8 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
    const gross=(qty-missing)*unit+tare
    const weight=(v:number)=>v+' kg'
    options=shuffle(['1','2','3','4']);solution=String(missing)
+   link={title:'The empty crate',reason:`Only ${qty-missing} bundles arrived. Subtract that from the original ${qty} to find the shortage of ${missing}.`,
+     tags:[qty+' sent',gross+' kg gross',tare+' kg empty']}
    nudge='The scale includes the crate. Find what it weighs empty.'
    why=`(${gross} − ${tare}) ÷ ${unit} gives ${qty-missing} on arrival. The original count was ${qty}.`
    items=[
@@ -127,7 +134,7 @@ export function makeDaily(day=hawaiiDay()):CaseFile{
  const refs=sources.map(g=>num(g[0])).join(', ')
  const fields:Question[]=[{label,options,correct:options.indexOf(solution)}]
  return {name,background,id:'daily-'+day,number:'D-'+printed,island,date:`${date} ${months[+month-1]} ${year}`,
-   stages:[{partner:roll(4),hunt,brief,seek,recap,fields,exhibits,routes:[sources],reveal:why,
+   stages:[{partner:roll(4),hunt,brief,seek,recap,fields,link,exhibits,routes:[sources],reveal:why,
      misses:['Check that every part has its own record.','Read those three together once more.'],
      hints:[nudge,'Look at files '+refs+'.',solution+'. Attach '+refs+'.']}]}
 }

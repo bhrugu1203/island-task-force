@@ -21,6 +21,7 @@ Use the details of a working island community. Show the service court, dispatch 
 - The only required actions are looking, picking an answer and attaching proof. Never gate a solve behind an optional tool, tutorial or clock.
 - Use one warm primary action and at most three visible action controls on a phone. Secondary tools fit in one small menu. Use paper labels for choices and checkboxes for evidence. Aim for a 44-pixel tap area or larger.
 - Preserve a stable back path and a reason on every locked spine. State what a witness claims separately from what the player has established. Match the official time to the clock actually shown.
+- After verification, pin the submitted papers to a narrow strip of cork in reasoning order. Keep one short caption under each and connect the tacks in red. Show no recommended evidence before a finding. The recap places the current search target above prior findings.
 - Keep a clear margin for zoom and a visible clue when a sheet can scroll. Show the evidence number on the desk, the picked-up paper and the final report.
 
 ## Motion and sound

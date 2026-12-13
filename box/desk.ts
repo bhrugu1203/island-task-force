@@ -35,6 +35,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  const start=restore(file,p)
  let reverse=!!start.back
  let turnFrom=0
+ let citation:{from:Mode,id:number,reverse:boolean,scroll:number}|undefined
  let id=start.file??0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=start.offset??0
  let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
  let opened:ReturnType<typeof reader>[]=[]
@@ -86,7 +87,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
  }
  function menu(){
    let tools=''
-   if(page==='read')tools=`<optgroup label="Document">${fileTools('file0:',id)+opt('pair','Compare with…')}</optgroup>`
+   if(page==='read')tools=`<optgroup label="Document">${fileTools('file0:',id)+(citation?'':opt('pair','Compare with…'))}</optgroup>`
+   if(citation)return `<label class="tool-select">${icon('more')}<span>Tools</span>
+    <select aria-label="Tools"><option value="" selected disabled>Tools</option>${tools}
+    ${opt('audio',soundOn()?'Mute sound':'Enable sound')}</select></label>`
    if(page==='compare')tools=[0,1].map(j=>d.compare[j]?`<optgroup label="${esc(find(d.compare[j]).title)}">${opt('swap:'+j,'Change this file')+fileTools('file'+j+':',d.compare[j])}</optgroup>`:'').join('')
    if(page==='board')tools+=opt('undoLink','Remove last string')
    return `<label class="tool-select">${icon('more')}<span>Tools</span>
@@ -222,7 +226,8 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       break
     case 'read':
       body=inspect()
-      bottom=from==='attach'?inspectButtons(id,p):from==='report'?button('return','Back to report','back','gold'):button('return',from==='board'?'Board':'Desk','back')+go()
+      if(citation)bottom=button('return',from==='recap'?'Back to recap':'Back to report','back','gold')
+      else bottom=from==='attach'?inspectButtons(id,p):button('return',from==='board'?'Board':'Desk','back')+go()
       break
     case 'board':
       body=`<div class="boardstatus">${thread?(anchor?'Choose another pin to link or unlink.':'Choose the first pin.'):d.threads.length+' links'}</div><div class="surface">${spread()}</div>`
@@ -257,7 +262,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(mode!==page)feedback=''
    page=mode
    if(page!=='board'){thread=false;anchor=0}
-   if(!p.pending&&!done()){
+   if(!p.pending&&!done()&&!citation){
      // Tools are temporary. A reload returns to the actual investigation underneath.
      if(page==='read'){
        d.place={stage:phase(),view:page,file:id,back:reverse,proof:from==='attach',offset:attachScroll}
@@ -276,7 +281,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      const el=ui.querySelector<HTMLElement>('.reader')!
      opened.push(reader(el,file,find(id),d,save,browseList().length>1?turn:undefined,back=>{
        reverse=back
-       if(d.place?.view==='read')d.place.back=back
+       if(!citation&&d.place?.view==='read')d.place.back=back
      },reverse))
      if(turnFrom&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.querySelector('.piece')!.animate(
        [{translate:(turnFrom*85)+'px 0',opacity:.5},{translate:'0 0',opacity:1}],{duration:170,easing:'ease-out'})
@@ -406,7 +411,17 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       return
     }
     case 'desk':case 'board':case 'compare':show(cmd);return
-    case 'return':show(from);return
+    case 'return':{
+      if(!citation){show(from);return}
+      // A recap may itself have been opened while reading a different exhibit.
+      const target=from,ref=id,prior=citation
+      from=prior.from;id=prior.id;reverse=prior.reverse;citation=undefined
+      show(target)
+      const scroll=ui.querySelector<HTMLElement>('.envelope-scroll')!
+      scroll.scrollTop=prior.scroll
+      scroll.querySelector<HTMLElement>('[data-action="source:'+ref+'"]')?.focus({preventScroll:true})
+      return
+    }
     case 'filter':
       if(page==='attach'||page==='read'&&from==='attach'){
         proofSearch=page==='read'||!proofSearch
@@ -422,7 +437,10 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
     case 'audio':toggleSound();ui.querySelector('.tool-select')!.outerHTML=menu();toast(soundOn()?'Sound on':'Sound off');return
     case 'thread':thread=!thread;anchor=0;show();return
     case 'undoLink':d.threads.pop();save();show();return
-    case 'source':case 'card':if(page!=='read')from=page;id=k;reverse=false;readMark(k);show('read');return
+    case 'source':
+      citation={from,id,reverse,scroll:ui.querySelector<HTMLElement>('.envelope-scroll')!.scrollTop}
+      from=page;id=k;reverse=false;readMark(k);show('read');return
+    case 'card':if(page!=='read')from=page;id=k;reverse=false;readMark(k);show('read');return
     default: if(host.reportAction&&code.startsWith('result-')){dispose();host.reportAction(code)}
    }
  }
