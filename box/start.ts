@@ -1,14 +1,15 @@
 import {deskApp} from './desk'
-import {read,write,emptyDesk} from './model'
+import {read,write} from './model'
+import {beginCase} from './proof'
 import {materials} from './textures'
 import packet from './packet.json'
 
 const ui=document.querySelector('main')!
 materials()
-const key='itf.kit.training'
-const desk=read(key,emptyDesk())
+const key='itf.kit.drill.3'
+const progress=read(key,beginCase())
 function open(){
-  deskApp(ui,{file:packet,desk,unlocked:0,save:()=>write(key,desk),leave:home})
+  deskApp(ui,{file:packet,progress,save:()=>write(key,progress),leave:home})
 }
 function home(){
   ui.className='workspace'

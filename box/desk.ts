@@ -1,62 +1,103 @@
-import {type CaseFile,type Desk,type Exhibit,changePin,toggleThread,esc,num} from './model'
-import {button,icon,solo,seal} from './icons'
+import {type CaseFile,type Exhibit,changePin,toggleThread,esc,num} from './model'
+import {button,icon,seal} from './icons'
 import {paper} from './paper'
-import {reader,tools,viewport} from './reader'
+import {reader,viewport} from './reader'
 import './desk.css'
+import {type Progress,submit,letter} from './proof'
+import {partner,answerSheet,hintSheet,resultView,reveal} from './envelopes'
+import {fx,toggleSound,soundOn} from './sound'
 
-type Mode='desk'|'board'|'compare'|'notes'|'read'|'pick'
+type Mode='desk'|'board'|'compare'|'notes'|'read'|'answer'|'hint'|'attach'|'sealed'|'report'
 export interface DeskHost {
   file:CaseFile
-  desk:Desk
-  unlocked:number
+  progress:Progress
   save:()=>void
   leave:()=>void
+  ending?:(done:()=>void)=>void
+  reportButtons?:()=>string
+  reportAction?:(code:string)=>void
 }
+
 export function deskApp(ui:HTMLElement,host:DeskHost){
- const {file,desk:d,save}=host
- const all=()=>file.stages.slice(0,host.unlocked+1).flatMap(s=>s.exhibits)
+ const {file,progress:p,save}=host,d=p.desk
+ const phase=()=>Math.min(p.proved.length,file.stages.length-1)
+ const stage=()=>file.stages[phase()]
+ const done=()=>p.proved.length===file.stages.length
+ const batches=()=>file.stages.slice(0,phase()+1).reverse()
+ const all=()=>batches().flatMap(s=>s.exhibits)
  const find=(id:number)=>all().find(e=>e.id===id)!
  const title=(e:Exhibit)=>num(e.id)+' · '+e.title
- let page:Mode='desk',from:Mode='desk',id=0,swap=0,thread=false,anchor=0,filter='all',search='',choosing=false
- let clean:(()=>void)[]=[],boardScroll=0,disposing=false
- function tidy(){for(const f of clean)f();clean=[]}
- let timer=0
+ let feedback='',busy=false,transition=0,elapsedFrom=performance.now()
+ let page:Mode='desk',from:Mode='desk',hintFrom:Mode='desk',notesFrom:Mode='desk'
+ let id=0,thread=false,anchor=0,filter='all',search='',choosing=false,attachScroll=0
+ let clean:(()=>void)[]=[],boardScroll=0,disposing=false,timer=0
+ let opened:ReturnType<typeof reader>[]=[]
+ function tick(){
+   const now=performance.now()
+   if(!done()&&!p.pending&&!document.hidden)p.elapsed+=Math.min(30000,now-elapsedFrom)
+   elapsedFrom=now
+ }
+ const auto=window.setInterval(()=>{tick();save()},15000)
+ const pause=()=>{tick();save()}
+ document.addEventListener('visibilitychange',pause)
+ window.addEventListener('pagehide',pause)
+ function tidy(){for(const f of clean)f();clean=[];opened.forEach(r=>r.dispose());opened=[]}
  function toast(message:string){
    const box=ui.querySelector('.toast')!
    box.textContent=message
    clearTimeout(timer);timer=window.setTimeout(()=>box.textContent='',2500)
  }
+ const actionLabel=()=>done()?'Case report':p.answers.length?'My theory':'Pick answer'
+ function go(){
+   const docs=stage().exhibits
+   if(!done()&&!p.answers.length&&page==='desk'&&!choosing&&docs.every(e=>!d.seen.includes(e.id)))
+      return button('card:'+docs[0].id,'Read first file','search','gold')
+   return button('answer',actionLabel(),done()?'check':'envelope','gold')
+ }
+ const opt=(value:string,label:string)=>`<option value="${value}">${esc(label)}</option>`
+ function fileTools(prefix:string,pinId:number){
+   return opt(prefix+'flip','Flip over')+opt(prefix+'pin',d.pins.includes(pinId)?'Unpin':'Pin to board')+
+   opt(prefix+'lens','Magnifier on / off')+opt(prefix+'highlight','Highlighter on / off')+
+   opt(prefix+'undo','Undo highlight')+opt(prefix+'plus','Zoom in')+opt(prefix+'minus','Zoom out')+opt(prefix+'fit','Fit page')
+ }
+ function menu(){
+   let tools=''
+   if(page==='read')tools=`<optgroup label="Document">${fileTools('file0:',id)+opt('pair','Compare with…')}</optgroup>`
+   if(page==='compare')tools=[0,1].map(j=>d.compare[j]?`<optgroup label="${esc(find(d.compare[j]).title)}">${fileTools('file'+j+':',d.compare[j])}</optgroup>`:'').join('')
+   if(page==='board')tools+=opt('undoLink','Remove last string')
+   return `<label class="tool-select">${icon('more')}<span>Tools</span>
+   <select aria-label="Tools"><option value="" selected disabled>Tools</option>
+   ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):''}
+   ${tools}
+   <optgroup label="Workspace">${opt('filter','Find a file')+opt('board','Corkboard')+opt('compare','Compare')+opt('notes','Notebook')}</optgroup>
+   ${opt('audio',soundOn()?'Mute sound':'Enable sound')+opt('leave','Case shelf')}
+   </select></label>`
+ }
  function top(){
-   return `<header class="bar"><div class="identity">${solo('leave','Case shelf','back')}${seal}<div><small>ISLAND TASK FORCE</small><b>${esc(file.name)}</b></div></div>
-     <div class="case-id">${esc(file.island)}　 /　 ${file.number}</div>
-     ${button('filter','Index','index','index-btn','aria-pressed="'+choosing+'"')}</header>`
- }
- function mission(){
-   return `<div class="mission"><div class="envmark">${String.fromCharCode(65+host.unlocked)}</div><div class="hunt">${esc(file.stages[host.unlocked].hunt)}</div></div>`
- }
- function nav(){
-   return `<nav class="toolbelt" aria-label="Work area">${['desk','board','compare','notes'].map((k,i)=>
-    button(k,['Desk','Board','Compare','Notebook'][i],k,'','aria-pressed="'+(page===k)+'"')).join('')}</nav>`
+   return `<header class="hunt-bar">${seal}<div><small>${esc(file.name)}　/　${done()?'CLOSED':'ENVELOPE '+letter(phase())}</small>
+    <h1>${esc(done()?'Review your findings.':stage().hunt)}</h1></div>${menu()}</header>`
  }
  function tile(e:Exhibit){
    const k=e.id,tilt=[-3,2,-1,4,-3,2,3,-4,1,-2,3,-1][(k-1)%12]
-   const pin=d.pins.includes(k),read=d.seen.includes(k)
-   const picking=page==='pick'
-   return `<button class="paper-card ${e.kind} ${read?'seen':''} ${pin?'pinned':''}" data-card="${k}" data-action="card:${k}" aria-label="${esc(title(e))}" style="--angle:${tilt}deg;--delay:${Math.min(8,k%11)*38}ms" ${thread?'aria-pressed="'+(anchor===k)+'"':''}>
-    <div class="miniature">
-      <div class="artifact">${paper(file,e,'front',d.highlights[k+'-front'],true)}</div>
+   const pin=d.pins.includes(k),read=d.seen.includes(k),attaching=page==='attach'
+   const selecting=thread||attaching,checked=thread?anchor===k:p.attached.includes(k)
+   const tag=selecting?'label':'a'
+   const desc=esc(title(e))
+   return `<${tag} class="paper-card ${e.kind} ${read?'seen':''} ${pin?'pinned':''} ${selecting?'selecting':''}" data-card="${k}" style="--angle:${tilt}deg;--delay:${Math.min(8,k%11)*30}ms"
+    ${selecting?'':'href="#file-'+k+'" data-action="card:'+k+'" aria-label="'+desc+'"'}>
+     ${selecting?`<input type="checkbox" data-source="${k}" aria-label="${desc}" ${checked?'checked':''}>`:''}
+     <span class="miniature">
+      <span class="artifact">${paper(file,e,'front',d.highlights[k+'-front'],true)}</span>
       ${pin?'<i class="tack"></i>':k%3===1?'<i class="tape"></i>':k%3===2?'<i class="clip"></i>':''}
-    </div>
-    <span class="caption"><b>${num(k)}</b>${esc(e.title)}${read?icon('check'):''}</span>
-    ${picking&&d.compare.includes(k)?'<span class="flag">In view</span>':''}
-   </button>`
+     </span>
+     <span class="caption"><b>${num(k)}</b>${esc(e.title)}${read&&!selecting?icon('check'):''}</span>
+   </${tag}>`
  }
  function filters(){
    return `<div class="filters"><input type="search" placeholder="Title or number" aria-label="Find exhibit" value="${esc(search)}"><select aria-label="Filter exhibits">
-   ${[['all','All files'],['new','Unread'],['pins','Pinned'],['marked','Marked'],...file.stages.slice(0,host.unlocked+1).map((_,i)=>['group'+i,'Packet '+String.fromCharCode(65+i)])].map(([id,name])=>`<option value="${id}" ${filter===id?'selected':''}>${name}</option>`).join('')}</select>
-   ${solo('clear','Clear filters','close')}</div>`
+   ${[['all','All files'],['new','Unread'],['pins','Pinned'],['marked','Marked'],...file.stages.slice(0,phase()+1).map((_,i)=>['group'+i,'Packet '+letter(i)])].map(([value,name])=>`<option value="${value}" ${filter===value?'selected':''}>${name}</option>`).join('')}</select></div>`
  }
- const filterDocs=(e:Exhibit)=>{
+ function filterDocs(e:Exhibit){
    if(!title(e).toLowerCase().includes(search.toLowerCase()))return false
    switch(filter){
     case 'new':return !d.seen.includes(e.id)
@@ -67,21 +108,22 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    }
  }
  function spread(){
-   const list=page==='board'?d.pins.map(find):all().filter(filterDocs)
-   const empty=page==='board'?`<div class="empty">${icon('pin')}<h2>Pin two records</h2><p>Open a document and tap Pin.</p>${button('desk','To the desk','desk','gold')}</div>`:
-    `<div class="empty">No matches${button('clear','Show all','index')}</div>`
-   return `<div class="spread">${list.map(tile).join('')}${page==='board'?'<svg class="thread-lines" aria-hidden="true"></svg>':''}</div>${list.length?'':empty}`
+   const list=page==='board'?d.pins.map(find):page==='attach'?all():all().filter(filterDocs)
+   if(!list.length)return page==='board'?`<div class="empty">${icon('pin')}<h2>No pins yet</h2><p>Open any file. Choose Tools → Pin to board.</p></div>`:
+    '<div class="empty">No matches. Try another title.</div>'
+   return `<div class="spread ${list.length<=4?'compact':''}">${list.map(tile).join('')}${page==='board'?'<svg class="thread-lines" aria-hidden="true"></svg>':''}</div>`
  }
  function wires(){
+   if(!d.pins.length)return
    const grid=ui.querySelector<HTMLElement>('.spread')!,svg=grid.querySelector('svg.thread-lines')!
    const draw=()=>{
     const base=grid.getBoundingClientRect()
-    const p=(k:number)=>{
+    const point=(k:number)=>{
       const pin=grid.querySelector('[data-card="'+k+'"] .tack')!.getBoundingClientRect()
       return [pin.x+pin.width/2-base.x,pin.y+pin.height/2-base.y]
     }
     svg.innerHTML=d.threads.map(([a,b])=>{
-      const [x,y]=p(a),[u,v]=p(b)
+      const [x,y]=point(a),[u,v]=point(b)
       return `<path d="M${x} ${y} Q${(x+u)/2+3} ${(y+v)/2+17} ${u} ${v}"/>`
     }).join('')
    }
@@ -89,60 +131,78 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    ro.observe(grid);clean.push(()=>ro.disconnect())
    draw()
  }
- function board(){
-   return `<div class="connectbar">${button('thread','Red string','thread','',`aria-pressed="${thread}"`)}
-     <span>${thread?anchor?'Choose the second pin':'Choose the first pin':d.threads.length+' links'}</span>
-     ${solo('undoLink','Undo last link','undo',d.threads.length?'':'disabled')}</div>`
- }
  function notes(){
    return `<div class="workpad"><div class="notebook"><h2>${esc(file.name)}</h2><textarea aria-label="Case notes" maxlength="16000" placeholder="What doesn’t add up?"></textarea><div class="tiny">FIELD NOTES　/　${file.number}</div></div></div>`
  }
- function readHead(){
-   return `<header class="bar">${button('return','Back','back','back')}<b>${esc(title(find(id)))}</b>${solo('prev','Previous file','prev')+solo('next','Next file','right')}</header>`
- }
  function inspect(){
-   const pinned=d.pins.includes(id)
-   return `<div class="reader">${viewport()}${tools()}</div><div class="file-actions">
-     ${button('pin',pinned?'Unpin':'Pin','pin','',`aria-pressed="${pinned}"`)+button('pair','Compare','compare')+button('notes','Notes','notes')}
-   </div>`
+   return `<div class="reader"><div class="reader-name">${esc(title(find(id)))}<span class="side-indicator"></span></div>${viewport()}</div>`
  }
  function compare(){
    return `<div class="pairview">${[0,1].map(n=>{
     const doc=find(d.compare[n])
-    return `<div class="reader" data-pair="${n}">${doc?`<div class="swapbar"><b>${esc(title(doc))}</b>${button('pick:'+n,'Swap','index')}</div>${viewport()}${tools()}`:
-      `<button class="placeholder" data-action="pick:${n}">${icon('plus')}Choose file ${n+1}</button>`}</div>`
+    return `<div class="reader"><div class="swapbar"><select aria-label="Compare file ${n+1}" data-pair="${n}"><option value="0">Choose file ${n+1}</option>
+    ${all().map(e=>`<option value="${e.id}" ${doc===e?'selected':''} ${d.compare[1-n]===e.id?'disabled':''}>${esc(title(e))}</option>`).join('')}</select><span class="side-indicator"></span></div>
+    ${doc?viewport():'<div class="compare-blank">'+icon('compare')+'</div>'}</div>`
    }).join('')}</div>`
  }
  function readMark(k:number){if(!d.seen.includes(k)){d.seen.push(k);save()}}
+ const toDesk=()=>button('desk','Desk','back')
+ function proofCount(){
+   const min=Math.min(...stage().routes.map(r=>r.length))
+   const n=p.attached.length
+   return n<min?'Attach '+(min-n)+(min-n===1?' more':' files'):'Submit · '+n
+ }
+ function content(){
+   if(page==='report')return resultView(file,p,host.reportButtons?.()??button('desk','Review desk','desk','outline'))
+   if(page==='sealed')return reveal(file,p)
+   let body='',bottom=toDesk()+go()
+   switch(page){
+    case 'desk':
+      body=(choosing?filters():'')+'<div class="surface">'+spread()+'</div>'
+      bottom=(choosing?button('clear','Show all','back'):button('leave','Shelf','back'))+go()
+      break
+    case 'read':
+      body=inspect()
+      bottom=button('return',from==='board'?'Board':from==='report'?'Report':'Desk','back')+go()
+      break
+    case 'board':
+      body=`<div class="boardstatus">${thread?(anchor?'Choose another pin to link or unlink.':'Choose the first pin.'):d.threads.length+' links'}</div><div class="surface">${spread()}</div>`
+      bottom=toDesk()+button('thread',thread?'Done':'Red string','thread','gold',d.pins.length<2?'disabled':'')
+      break
+    case 'notes':body=notes();bottom=button('notesReturn','Return','back')+go();break
+    case 'compare':body=compare();break
+    case 'answer':
+      body=answerSheet(stage(),p)
+      bottom=toDesk()+button('attach','Attach proof','attach','gold');break
+    case 'hint':
+      body=hintSheet(stage(),p.hints[phase()]||0)
+      bottom=button('hintReturn','Back','back');break
+    case 'attach':
+      body=`<div class="proof-caption"><b>Choose ${Math.min(...stage().routes.map(r=>r.length))===3?3:"2–3"} files</b><span>${stage().fields.map((f,n)=>esc(f.options[p.answers[n]])).join('　·　')}</span></div><div class="surface">${spread()}</div>`
+      bottom=button('answer','Back','back')+button('submit',proofCount(),'envelope','gold');break
+   }
+   return top()+body+`<div class="dock"><div class="feedback">${feedback?partner(stage().partner,feedback):''}</div><div class="dock-buttons">${bottom}</div></div>`
+ }
  function show(mode:Mode=page,slide=false){
    tidy()
-   const prev=ui.querySelector('.surface')
-   if(prev&&page==='desk')d.scroll=prev.scrollTop
-   if(prev&&page==='board')boardScroll=prev.scrollTop
+   if(mode!==page)feedback=''
    page=mode
    if(page!=='board'){thread=false;anchor=0}
-   const picking=page==='pick',searching=choosing&&page==='desk'
-   const scene=page==='read'?readHead()+inspect():
-   (picking?`<header class="bar">${button('compare','Cancel','back')}<b>Choose file ${swap+1}</b></header>`:top())+
-   (page==='desk'?mission():page==='board'?board():'')+
-   (searching||picking?filters():'')+
-   (page==='notes'?notes():page==='compare'?compare():`<div class="surface ${slide?'deal':''}">${spread()}</div>`)+
-   (picking?'':nav())
    ui.className='workspace page-'+page
-   ui.innerHTML=scene+'<div class="toast" role="status"></div>'
+   ui.innerHTML=content()+'<div class="toast" role="status"></div>'
    if(page==='notes'){
      const text=ui.querySelector('textarea')!;text.value=d.notes
      text.oninput=()=>{d.notes=text.value;save()}
    }
-   if(page==='read')clean.push(reader(ui.querySelector('.reader')!,file,find(id),d,save))
+   if(page==='read')opened.push(reader(ui.querySelector('.reader')!,file,find(id),d,save))
    if(page==='compare'){
      ui.querySelectorAll<HTMLElement>('.reader').forEach((el,n)=>{
-       if(d.compare[n])clean.push(reader(el,file,find(d.compare[n]),d,save))
+       if(d.compare[n])opened[n]=reader(el,file,find(d.compare[n]),d,save)
      })
    }
    if(page==='board')wires()
-   if(picking||searching){
-     const searchBox=ui.querySelector('input')!,filterBox=ui.querySelector('select')!
+   if(choosing&&page==='desk'){
+     const searchBox=ui.querySelector('input')!,filterBox=ui.querySelector<HTMLSelectElement>('.filters select')!
      const redraw=()=>{
        const surface=ui.querySelector('.surface')!
        surface.innerHTML=spread();surface.scrollTop=0
@@ -150,66 +210,120 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      searchBox.oninput=()=>{search=searchBox.value;redraw()}
      filterBox.onchange=()=>{filter=filterBox.value;redraw()}
    }
-   const area=ui.querySelector('.surface')
+   const area=ui.querySelector<HTMLElement>('.surface')
    if(area){
-     area.scrollTop=page==='desk'?d.scroll:page==='board'?boardScroll:0
-     if(page==='desk')area.onscroll=()=>{d.scroll=area.scrollTop}
+     if(slide)area.classList.add('deal')
+     area.scrollTop=page==='desk'?d.scroll:page==='board'?boardScroll:attachScroll
+     area.onscroll=()=>{
+       if(!area.isConnected)return
+       if(page==='desk')d.scroll=area.scrollTop
+       if(page==='board')boardScroll=area.scrollTop
+       if(page==='attach')attachScroll=area.scrollTop
+     }
    }
  }
- function toggle(k:number){
-   if(!anchor||anchor===k){anchor=anchor?0:k;show();return}
-   const add=toggleThread(d,anchor,k);anchor=0;save();show()
-   toast(add?'Linked':'String removed')
+ function fileTool(n:number,which:string){
+   const k=page==='compare'?d.compare[n]:id
+   if(which==='pin'){
+     changePin(d,k);save()
+     ui.querySelector('.tool-select')!.outerHTML=menu()
+     toast(d.pins.includes(k)?'Pinned to board':'Pin removed')
+   }else opened[n].use(which)
+ }
+ function choose(el:HTMLInputElement){
+   const k=Number(el.dataset.source)
+   if(thread){
+     if(!anchor||anchor===k){anchor=anchor?0:k;show();return}
+     fx('thread');const add=toggleThread(d,anchor,k);anchor=0;save();show()
+     toast(add?'Linked':'String removed')
+   }else if(page==='attach'){
+     if(!el.checked)p.attached=p.attached.filter(n=>n!==k)
+     else if(p.attached.length<3)p.attached.push(k)
+     else {el.checked=false;toast('Three files attached. Uncheck one first.');return}
+     feedback='';ui.querySelector('.feedback')!.replaceChildren()
+     fx('pin');save()
+     const btn=ui.querySelector('[data-action="submit"]')!
+     btn.querySelector('span')!.textContent=proofCount()
+     btn.setAttribute('aria-label',proofCount())
+   }
  }
  function action(code:string){
+   if(busy)return
    const [cmd,val]=code.split(':'),k=+val
+   if(cmd==='card'||cmd==='source')fx('paper')
+   else if(cmd!=='submit'&&cmd!=='openSeal')fx('pin')
    switch(cmd){
-    case 'leave': dispose();host.leave();return
-    case 'desk':case 'board':case 'compare':case 'notes':show(cmd);return
+    case 'leave':dispose();host.leave();return
+    case 'report':show('report');return
+    case 'answer':feedback='';show(done()?'report':'answer');return
+    case 'hint':hintFrom=page;show('hint');return
+    case 'hintReturn':show(hintFrom);return
+    case 'takeHint':p.hints[phase()]=Math.min(3,(p.hints[phase()]||0)+1);save();show();return
+    case 'attach':
+      if(!stage().fields.every((f,i)=>f.options[p.answers[i]])){feedback='Choose one answer for each part.';show();return}
+      show('attach');return
+    case 'submit':
+      if(p.attached.length<Math.min(...stage().routes.map(r=>r.length))){toast('Check the files that support your answer.');return}
+      tick();feedback=submit(file,p);save()
+      if(feedback){fx('miss');show();return}
+      fx('stamp');show('sealed');return
+    case 'openSeal':{
+      busy=true;fx('tear');ui.querySelector('.verdict')!.classList.add('torn')
+      transition=window.setTimeout(()=>{
+        busy=false;tick();p.pending=false;choosing=false;filter='all';search='';d.scroll=0;attachScroll=0;save()
+        if(done()){
+          fx('chime')
+          if(host.ending){dispose();host.ending(()=>deskApp(ui,host));return}
+          show('report')
+        }else {fx('paper');show('desk',true)}
+      },matchMedia('(prefers-reduced-motion: reduce)').matches?15:490)
+      return
+    }
+    case 'desk':case 'board':case 'compare':show(cmd);return
+    case 'notes':if(page!=='notes')notesFrom=page;show('notes');return
+    case 'notesReturn':show(notesFrom);return
     case 'return':show(from);return
-    case 'filter':choosing=!choosing;if(!choosing){search='';filter='all'}show('desk');return
-    case 'clear':search='';filter='all';choosing=false;show();return
-    case 'pin':{
-      changePin(d,id);save()
-      const el=ui.querySelector<HTMLButtonElement>('[data-action="pin"]')!,pinned=d.pins.includes(id)
-      el.setAttribute('aria-pressed',String(pinned))
-      el.querySelector('span')!.textContent=pinned?'Unpin':'Pin'
-      el.setAttribute('aria-label',pinned?'Unpin':'Pin')
-      toast(pinned?'Pinned to board':'Pin removed');return
-    }
-    case 'pair':d.compare=[id];save();swap=1;search='';filter='all';show('pick');return
-    case 'pick':swap=k;search='';filter='all';show('pick');return
-    case 'next':case 'prev':{
-      const docs=from==='board'?d.pins:all().map(x=>x.id)
-      if(!docs.length)return show('desk')
-      id=docs[(docs.indexOf(id)+docs.length+(cmd==='next'?1:-1))%docs.length]
-      readMark(id);show();return
-    }
+    case 'filter':choosing=true;show('desk');return
+    case 'clear':search='';filter='all';choosing=false;show('desk');return
+    case 'file0':case 'file1':fileTool(+cmd.slice(-1),val);return
+    case 'pair':d.compare=[id];save();show('compare');return
+    case 'audio':toggleSound();ui.querySelector('.tool-select')!.outerHTML=menu();toast(soundOn()?'Sound on':'Sound off');return
     case 'thread':thread=!thread;anchor=0;show();return
     case 'undoLink':d.threads.pop();save();show();return
-    case 'card':
-      if(page==='pick'){
-        if(d.compare[1-swap]===k){toast('Pick a different file');return}
-        d.compare[swap]=k;readMark(k);filter='all';search='';save();show('compare');return
-      }
-      if(thread){toggle(k);return}
-      from=page;id=k;readMark(k);show('read');return
+    case 'source':case 'card':from=page;id=k;readMark(k);show('read');return
+    default: if(host.reportAction&&code.startsWith('result-')){dispose();host.reportAction(code)}
    }
  }
  ui.onclick=e=>{
    const code=(e.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action
-   if(code)action(code)
+   if(code){e.preventDefault();action(code)}
+ }
+ ui.onchange=e=>{
+   const el=e.target as HTMLInputElement|HTMLSelectElement
+   if(el instanceof HTMLSelectElement){
+     if(el.closest('.tool-select')){const value=el.value;el.value='';action(value)}
+     if(el.dataset.pair!==undefined){
+       const k=+el.value
+       d.compare[+el.dataset.pair]=k;if(k)readMark(k)
+       save();show()
+     }
+   }else if(el.dataset.field!==undefined){
+     p.answers[+el.dataset.field]=+el.value;feedback='';ui.querySelector('.feedback')!.replaceChildren();fx('pin');save()
+   }else if(el.dataset.source!==undefined)choose(el)
  }
  const keydown=(e:KeyboardEvent)=>{
-   if(e.key==='Escape')action(page==='read'?'return':page==='pick'?'compare':page!=='desk'?'desk':choosing?'clear':'leave')
+   if(e.key==='Escape'&&!p.pending)action(page==='read'?'return':page==='attach'?'answer':page==='hint'?'hintReturn':page==='report'?'leave':page!=='desk'?'desk':choosing?'clear':'leave')
  }
  window.addEventListener('keydown',keydown)
  function dispose(){
    if(disposing)return
    disposing=true
+   tick();clearInterval(auto);clearTimeout(transition)
+   document.removeEventListener('visibilitychange',pause)
+   window.removeEventListener('pagehide',pause)
    window.removeEventListener('keydown',keydown)
-   clearTimeout(timer);tidy();ui.onclick=null;save()
+   clearTimeout(timer);tidy();ui.onclick=null;ui.onchange=null;save()
  }
- show('desk',true)
+ show(p.pending?'sealed':done()?'report':'desk',true)
  return dispose
 }

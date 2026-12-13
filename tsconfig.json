@@ -1,1 +1,1 @@
-{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"skipLibCheck":true,"resolveJsonModule":true,"types":["vite/client"]},"include":["*.ts"]}
+{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","strict":true,"skipLibCheck":true,"resolveJsonModule":true,"types":["vite/client"]},"include":["*.ts","box/**/*.ts"]}

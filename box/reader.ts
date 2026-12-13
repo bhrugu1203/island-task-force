@@ -1,18 +1,9 @@
 import {paper,markSvg} from './paper'
-import {button,solo} from './icons'
+import {fx} from './sound'
 import {type CaseFile,type Exhibit,type Point,type Stroke,type Side, type Desk} from './model'
 
 type Mode='move'|'lens'|'highlight'
 const clamp=(v:number,min:number,max:number)=>Math.min(max,Math.max(min,v))
-export const tools=()=>`<div class="zoomrow">
-  ${solo('minus','Zoom out','minus')}
-  ${button('fit','100%','','percent','title="Fit document"')}
-  ${solo('plus','Zoom in','plus')}
-  ${button('flip','Flip','flip')}
-  ${button('lens','Lens','search','','aria-pressed="false"')}
-  ${button('highlight','Mark','highlight','','aria-pressed="false"')}
-  ${solo('undo','Undo highlight','undo')}
-</div>`
 export const viewport=()=>'<div class="viewport" tabindex="0" aria-label="Document. Pinch or use plus and minus to zoom. Drag to pan."><div class="piece"></div><div class="glass" hidden aria-hidden="true"><div></div></div></div>'
 export const mid=(a:Point,b:Point)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2})
 export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y)
@@ -25,7 +16,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
   const glass=view.querySelector<HTMLElement>('.glass')!
   const under=glass.firstElementChild as HTMLElement
   if(d.kind==='receipt')item.classList.add('receipt')
-  const action=(s:string)=>root.querySelector<HTMLButtonElement>('[data-action="'+s+'"]')!
+  const indicator=root.querySelector<HTMLElement>('.side-indicator')!
   let mode:Mode='move',side:Side='front',scale=1,x=0,y=0,w=0,h=0,sw=0
   let drawing:Stroke|null=null,lastTap=0,down:Point|null=null
   const pointers=new Map<number,Point>()
@@ -44,12 +35,8 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     x=clamp(x,w/2-ix,w/2+ix);y=clamp(y,h/2-iy,h/2+iy)
     item.style.width=under.style.width=sw+'px'
     item.style.transform=`translate3d(${x-sw/2}px,${y-sw*2/3}px,0) scale(${scale})`
-    action('fit').textContent=Math.round(scale*100)+'%'
-    action('fit').setAttribute('aria-label','Fit page, '+action('fit').textContent)
-    action('minus').disabled=scale<=1;action('plus').disabled=scale>=5
-    action('undo').disabled=!strokes().length
+    indicator.textContent=[side==='back'?'Reverse':'Front',Math.round(scale*100)+'%',mode==='move'?'':mode==='lens'?'Lens':'Marker'].filter(Boolean).join(' · ')
     view.dataset.mode=mode
-    for(const m of ['lens','highlight'])action(m).setAttribute('aria-pressed',String(m===mode))
   }
   function fit(){
     w=view.clientWidth;h=view.clientHeight
@@ -60,7 +47,7 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
     item.innerHTML=paper(file,d,side,strokes())
     under.innerHTML=item.innerHTML
     item.dataset.side=side
-    action('flip').setAttribute('aria-pressed',String(side==='back'))
+    fx('paper')
     fit()
   }
   function zoom(value:number,from={x:w/2,y:h/2},to=from){
@@ -102,9 +89,6 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
       strokes().pop();save();marks();under.innerHTML=item.innerHTML
     }
     update()
-  }
-  for(const id of ['minus','plus','fit','flip','lens','highlight','undo']){
-    action(id).onclick=e=>{e.stopPropagation();use(id)}
   }
   view.onpointerdown=e=>{
     if(e.button!==0)return
@@ -154,5 +138,5 @@ export function reader(root:HTMLElement,file:CaseFile,d:Exhibit,memo:Desk,save:(
   drawPage()
   const observer=new ResizeObserver(fit)
   observer.observe(view)
-  return ()=>observer.disconnect()
+  return {dispose:()=>observer.disconnect(), use, mode:()=>mode}
 }

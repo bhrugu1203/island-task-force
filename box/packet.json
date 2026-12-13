@@ -23,7 +23,7 @@
           "kind": "interview",
           "title": "Lani Park",
           "source": "Photo courier",
-          "body": "“I took the sunset run. You can’t miss my coral jersey. My pickup slip? It’ll be in the bag.”",
+          "body": "“I took the sunset run. You can’t miss my coral jersey. The only other courier here wears green.”",
           "back": "Statement taken by Mara Voss at the print counter. Lani covers the evening route.",
           "portrait": 8
         },
@@ -32,7 +32,7 @@
           "kind": "receipt",
           "title": "Pickup slip",
           "source": "Breakwater Photo",
-          "body": "After-hours box • Pier 6",
+          "body": "Counter box • Pier 6",
           "rows": [
             [
               "Ticket",
@@ -84,12 +84,12 @@
               "Tin dropped"
             ],
             [
-              "18:00",
-              "Shop locked"
+              "17:55",
+              "Keys issued"
             ],
             [
               "18:12",
-              "Park • out"
+              "Tin • Park"
             ]
           ],
           "back": "Drawer closed by I. Tan."
@@ -111,6 +111,102 @@
           "body": "“At six I pulled down the shutter and left. That yellow tin’s a return. We use red ones for stock.”",
           "back": "Transcribed by Koa Nakoa.",
           "portrait": 11
+        }
+      ],
+      "brief": "The closing time and the pickup need independent records.",
+      "fields": [
+        {
+          "label": "Collector",
+          "options": [
+            "Ivo Tan",
+            "Lani Park",
+            "Micah Lake"
+          ],
+          "correct": 1
+        }
+      ],
+      "routes": [
+        [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4,
+            7,
+            8
+          ]
+        ]
+      ],
+      "hints": [
+        "Check when trading stopped.",
+        "Compare the pickup slip with the clipping.",
+        "Lani Park collected it. Attach 03 and 04."
+      ],
+      "misses": [
+        "Prove who collected the tin and when the pier closed.",
+        "One of those records tells a different story."
+      ],
+      "reveal": "Lani signed at 18:12. Trading had ended twelve minutes earlier.",
+      "partner": 1
+    },
+    {
+      "hunt": "Which tin was actually returned?",
+      "brief": "Compare the shop’s color key with the courier copy.",
+      "fields": [
+        {
+          "label": "Color",
+          "options": [
+            "Yellow",
+            "Red",
+            "Green"
+          ],
+          "correct": 0
+        }
+      ],
+      "routes": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      ],
+      "hints": [
+        "Look for the inventory code.",
+        "Read the clerk’s statement alongside the slip.",
+        "Yellow. Attach 03 and 08."
+      ],
+      "misses": [
+        "Match the return policy to the physical tin."
+      ],
+      "reveal": "The shop marked returns in yellow. Lani carried the right roll.",
+      "partner": 2,
+      "exhibits": [
+        {
+          "id": 9,
+          "kind": "report",
+          "title": "Stock policy",
+          "source": "Breakwater Photo",
+          "body": "Red tins are unused stock. Yellow tins carry returns.",
+          "back": "Filed by M. Lake."
         }
       ]
     }

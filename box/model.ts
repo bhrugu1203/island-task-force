@@ -12,8 +12,17 @@ export type Exhibit = {
   stamp?: string
   caption?: string
 }
+export type Question = { label:string, options:string[], correct:number }
 export type Stage = {
   hunt: string
+  brief: string
+  fields: Question[]
+  // A route consists of two or three independent facts. Each fact can have multiple sources.
+  routes: number[][][]
+  hints: string[]
+  misses: string[]
+  reveal: string
+  partner: number
   exhibits: Exhibit[]
 }
 export type CaseFile = {
@@ -23,6 +32,9 @@ export type CaseFile = {
   date: string
   number: string
   stages: Stage[]
+  teaser?: string
+  finale?: string
+  accused?: number
 }
 export type Side = 'front' | 'back'
 export type Point = {x:number, y:number}
