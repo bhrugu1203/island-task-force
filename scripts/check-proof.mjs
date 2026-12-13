@@ -54,6 +54,7 @@ assert.equal(desk.threads.length,0)
 assert.deepEqual(desk.pins,[3,5])
 console.log('Passed proof, guesses, seal, rating, and pin invariants.')
 
+let sets=0,accepted=0
 for(const arg of process.argv.slice(2)){
  const data=JSON.parse(readFileSync(arg,'utf8')),p=beginCase(),seen=new Set()
  for(const s of data.stages){
@@ -69,11 +70,27 @@ for(const arg of process.argv.slice(2)){
           const wrong=solution.slice();wrong[j]=(f.correct+1)%f.options.length
           assert.ok(validate(s,wrong,ids))
         }
-        paths.push(ids)
+        paths.push({ids,allowed:new Set(groups.flat())})
      }
    }
    assert.ok(paths.length)
-   p.answers=solution;p.attached=paths[0]
+   // Check every pair and triple a player can attach, including papers from prior envelopes.
+   // Derive expectations from the enumerated minimum proofs, independently of the validator.
+   function verifySet(chosen){
+     const expected=paths.some(({ids,allowed})=>ids.every(k=>chosen.includes(k))&&chosen.every(k=>allowed.has(k)))
+     for(const order of [chosen,chosen.slice().reverse()]){
+       assert.equal(validSources(s,order),expected,s.hunt+' '+order)
+     }
+     sets++
+     if(expected)accepted++
+   }
+   const available=[...seen]
+   for(let a=0;a<available.length;a++)for(let b=a+1;b<available.length;b++){
+     const pair=[available[a],available[b]]
+     verifySet(pair)
+     for(let c=b+1;c<available.length;c++)verifySet([...pair,available[c]])
+   }
+   p.answers=solution;p.attached=paths[0].ids
    assert.equal(submit(data,p),'')
    assert.ok(p.pending);p.pending=false
    console.log(data.name,s.hunt,paths.length,'minimum proof combinations')
@@ -81,3 +98,4 @@ for(const arg of process.argv.slice(2)){
  assert.equal(p.proved.length,data.stages.length)
  assert.equal(grade(p).letter,'S')
 }
+if(sets)console.log('Checked',sets,'distinct attachment sets in both orders,',accepted,'supported including corroboration.')
