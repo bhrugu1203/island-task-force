@@ -1,6 +1,6 @@
 import {likeness} from '../ink'
 import {cover} from './cover'
-import {seal,icon,button,solo} from './icons'
+import {seal,icon,button} from './icons'
 import {shore} from './shore'
 import {wailea} from './wailea'
 import {wharf} from './wharf'
@@ -8,11 +8,10 @@ import {hilo} from './hilo'
 import {num,type CaseFile} from './model'
 import {boxes,available,cleared,defaultBox,type Season} from './library'
 import {grade,letter,type Progress} from './proof'
-import {fx,soundOn,toggleSound} from './sound'
+import {fx} from './sound'
 import './hq.css'
 
 const command=(e:MouseEvent)=>(e.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action
-const speaker=()=>solo('sound',soundOn()?'Mute sound':'Enable sound',soundOn()?'sound':'mute')
 type Continue={file:CaseFile,progress:Progress,open:()=>void}
 function bookmark({file,progress:p}:Continue){
   const number=letter(p.proved.length-Number(p.pending))
@@ -23,7 +22,7 @@ function bookmark({file,progress:p}:Continue){
    ${icon('play')}<span>Resume ${file.name}<small>Envelope ${number}　·　${detail}</small></span>
    <i aria-hidden="true">${number}</i></button>`
 }
-export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void,resume?:Continue){
+export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void,first:()=>void,resume?:Continue,started=false){
   ui.className='front-cover'
   ui.onchange=null
   ui.innerHTML=`<div class="poster-wrap">
@@ -32,13 +31,14 @@ export function title(ui:HTMLElement,shelf:()=>void,daily:()=>void,resume?:Conti
       <h1 class="masthead">ISLAND<span>TASK FORCE</span></h1>
       <div class="cast">${[0,1,2,3].map(n=>likeness(n)).join('')}</div>
     </div>
-    <div class="title-actions">${resume?bookmark(resume):button('shelf','Case shelf','desk','gold')}
-      <div>${resume?button('shelf','Case shelf','desk')+button('daily','Daily case','clock'):button('daily','Daily Mini-Case','clock')+speaker()}</div>
+    <div class="title-actions">${resume?bookmark(resume):started?button('shelf','Case shelf','desk','gold'):
+      `<button class="gold first-assignment" data-action="first" aria-label="Start Black Sand">${icon('play')}<span>Start Black Sand<small>Briefing &amp; tutorial</small></span></button>`}
+      <div>${started&&!resume?button('first','How to play','play'):button('shelf','Case shelf','desk')}${button('daily','Daily case','clock')}</div>
     </div>
   </div>`
   ui.onclick=e=>{
     const action=command(e)
-    if(action==='sound'){toggleSound();ui.querySelector('.solo')!.outerHTML=speaker()}
+    if(action==='first'){fx('paper');first()}
     if(action==='shelf'){fx('paper');shelf()}
     if(action==='daily')daily()
     if(action==='resume')resume?.open()

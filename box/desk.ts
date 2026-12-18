@@ -5,7 +5,8 @@ import {markSearch,matches} from './find'
 import {restore,nextInPacket} from './place'
 import {reader,viewport} from './reader'
 import './desk.css'
-import {type Progress,type SaveStatus,submit,letter,minimum,submittedFeedback,unchanged} from './proof'
+import {training,lessonStep,lessonLine} from './lesson'
+import {beginCase,type Progress,type SaveStatus,submit,letter,minimum,submittedFeedback,unchanged} from './proof'
 import {inspectButtons,proofBar,proofActions,proofSlips,instruction} from './tray'
 import {partner,caseSlip,caseSummary,answerSheet,hintSheet,resultView,reveal} from './envelopes'
 import {fx,toggleSound,soundOn} from './sound'
@@ -16,12 +17,18 @@ export interface DeskHost {
   progress:Progress
   save:()=>SaveStatus
   leave:()=>void
+  lessonExit?:string
   ending?:(done:()=>void)=>void
   reportButtons?:()=>string
   reportAction?:(code:string)=>void
 }
 
+export function practice(ui:HTMLElement,finish:()=>void,label='Return to case'){
+ return deskApp(ui,{file:training,progress:beginCase(),save:()=>true,leave:finish,lessonExit:label})
+}
+
 export function deskApp(ui:HTMLElement,host:DeskHost){
+ const teaching=!!host.lessonExit
  const {file,progress:p}=host,d=p.desk
  const phase=()=>Math.min(p.proved.length,file.stages.length-1)
  const stage=()=>file.stages[phase()]
@@ -69,7 +76,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
      const seen=docs.filter(e=>d.seen.includes(e.id))
      if(!seen.length&&page==='desk')return button('card:'+docs[0].id,'Read first file','search','gold')
      // The very first pair teaches comparison through the papers themselves.
-     if(file.id==='black'&&phase()===0&&seen.length&&['desk','read'].includes(page)&&
+     if((teaching||file.id==='black')&&phase()===0&&seen.length&&['desk','read'].includes(page)&&
         seen.every(e=>e.id%2===seen[0].id%2)){
        const first=seen[0].id,mate=first%2===1?first+1:first-1
        return button('card:'+mate,'Read next file','next','gold')
@@ -100,12 +107,14 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    ${page==='read'&&from==='desk'&&!done()&&stage().exhibits.length>4?opt('answer',actionLabel()):''}
    ${page!=='recap'?opt('recap','Case recap'):''}
    ${!done()&&page!=='hint'?opt('hint','Ask for a hint'):done()&&host.ending?opt('reel','Replay ending'):''}
-   ${tools}
+   ${opt('teach','How to play')+tools}
    <optgroup label="Workspace">${opt('filter',page==='attach'&&proofSearch?'Close search':'Find a file')+opt('board','Corkboard')+opt('compare','Compare')+opt('notes','Notebook')}</optgroup>
    ${opt('audio',soundOn()?'Mute sound':'Enable sound')+opt('leave','Case shelf')}
    </select></label>`
  }
  function top(){
+   if(teaching)return `<header class="hunt-bar">${seal}<div><small>Practice · ${lessonStep(page,page==='read'&&from==='attach')}</small>
+    <h1>${esc(stage().hunt)}</h1></div>${button('leave','Skip')}</header>`
    return `<header class="hunt-bar">${seal}<div><small>${esc(file.name)}　/　${done()?'CLOSED':'ENVELOPE '+letter(phase())}</small>
     <h1>${esc(done()?'Review your findings.':stage().hunt)}</h1></div>${menu()}</header>`
  }
@@ -217,14 +226,18 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(n<0||n>=list.length){toast(delta<0?'First file':'Last file');return}
    turnFrom=delta;action('card:'+list[n])
  }
+ function prompt(){
+   const line=feedback||(teaching?lessonLine(page,p,id,page==='read'&&from==='attach'):'')
+   return line?partner(stage().partner,line):''
+ }
  function content(){
    if(page==='report')return resultView(file,p,host.reportButtons?.()??button('desk','Review desk','desk','outline'))
-   if(page==='sealed')return reveal(file,p)
+   if(page==='sealed')return reveal(file,p,host.lessonExit)
    let body='',bottom=toDesk()+go()
    switch(page){
     case 'desk':
-      body=(choosing?filters():'')+'<div class="surface">'+(!choosing&&!done()?caseSlip(file,stage()):'')+spread()+'</div>'
-      bottom=choosing?button('clear','Back to desk','back','gold'):button('leave','Shelf','back')+go()
+      body=(choosing?filters():'')+'<div class="surface">'+(!teaching&&!choosing&&!done()?caseSlip(file,stage()):'')+spread()+'</div>'
+      bottom=teaching?go():choosing?button('clear','Back to desk','back','gold'):button('leave','Shelf','back')+go()
       break
     case 'read':
       body=inspect()
@@ -255,7 +268,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
         `<div class="surface">${spread()}</div>`
       bottom=proofActions(stage(),p);break
    }
-   return top()+body+`<div class="dock"><div class="feedback">${feedback?partner(stage().partner,feedback):''}</div><div class="dock-buttons">${bottom}</div></div>`
+   return top()+body+`<div class="dock"><div class="feedback">${prompt()}</div><div class="dock-buttons">${bottom}</div></div>`
  }
  function show(mode:Mode=page,slide=false){
    const keyboard=ui.contains(document.activeElement)&&document.activeElement?.matches(':focus-visible')
@@ -272,7 +285,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
        d.place={stage:phase(),view:page,offset:attachScroll}
      }
    }
-   ui.className='workspace page-'+page
+   ui.className='workspace page-'+page+(teaching?' practice':'')
    ui.innerHTML=content()+'<div class="toast" role="status"></div>'
    if(warning)toast(warning,5300)
    if(page==='notes'){
@@ -366,7 +379,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    if(input)input.checked=checked
    save()
    feedback=submittedFeedback(stage(),p)
-   ui.querySelector('.feedback')!.innerHTML=feedback?partner(stage().partner,feedback):''
+   ui.querySelector('.feedback')!.innerHTML=prompt()
    ui.querySelector('.dock-buttons')!.innerHTML=proofActions(stage(),p)
    ui.querySelector('.proof-caption b')!.textContent=instruction(stage(),p)
    ui.querySelector('.slips')!.innerHTML=proofSlips(stage(),p,find)
@@ -382,6 +395,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    else if(!['submit','openSeal','toggle','remove'].includes(cmd))fx('pin')
    switch(cmd){
     case 'leave':dispose();host.leave();return
+    case 'teach':dispose();practice(ui,()=>deskApp(ui,host));return
     case 'report':show('report');return
     case 'reel':if(host.ending){dispose();host.ending(()=>deskApp(ui,host))}return
     case 'answer':feedback='';show(done()?'report':'answer');return
@@ -410,6 +424,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
       transition=window.setTimeout(()=>{
         busy=false;tick();p.pending=false;choosing=false;filter='all';search='';d.scroll=0;attachScroll=0;proofQuery='';proofSearch=false;save()
         if(done()){
+          if(teaching){dispose();host.leave();return}
           if(host.ending){dispose();host.ending(()=>deskApp(ui,host));return}
           fx('chime');show('report')
         }else {fx('paper');show('desk',true)}
@@ -466,7 +481,7 @@ export function deskApp(ui:HTMLElement,host:DeskHost){
    }else if(el.dataset.field!==undefined){
      p.answers[+el.dataset.field]=+el.value
      ui.querySelector('[data-action="attach"]')!.toggleAttribute('disabled',!answered())
-     feedback='';ui.querySelector('.feedback')!.replaceChildren();fx('pin');save()
+     feedback='';ui.querySelector('.feedback')!.innerHTML=prompt();fx('pin');save()
    }else if(el.dataset.source!==undefined)choose(el)
  }
  const keydown=(e:KeyboardEvent)=>{

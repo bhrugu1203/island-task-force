@@ -66,11 +66,11 @@ export function resultView(file:CaseFile,p:Progress,actions:string){
  ${file.teaser?`<div class="teaser">${esc(file.teaser)}</div>`:''}
  </div></div><div class="report-actions">${actions}</div>`
 }
-export function reveal(file:CaseFile,p:Progress){
+export function reveal(file:CaseFile,p:Progress,lessonExit?:string){
  const i=p.proved.length-1,stage=file.stages[i],next=file.stages[i+1]
  return `<div class="envelope-scroll"><div class="verdict"><div class="envelope">
    <div class="insert"></div><div class="flap"></div><div class="tear-line"></div><div class="wax">${seal}</div><div class="mail-id">UNSEAL  /  ${letter(i)}</div><div class="approved">VERIFIED</div>
  </div><div class="reveal-note"><b>${letter(i)}　/　${esc(stage.link.title)}</b>${connections(file,p,i,false)}<p>${esc(stage.reveal)}</p></div>
- ${button('openSeal',next?'Open '+letter(i)+'　·　'+next.exhibits.length+' new file'+(next.exhibits.length===1?'':'s'):'Open '+letter(i)+'　·　Close case','envelope','gold')}
+ ${button('openSeal',lessonExit??(next?'Open '+letter(i)+'　·　'+next.exhibits.length+' new file'+(next.exhibits.length===1?'':'s'):'Open '+letter(i)+'　·　Close case'),'envelope','gold')}
  </div></div>`
 }

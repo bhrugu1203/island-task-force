@@ -16,8 +16,8 @@ Use the details of a working island community. Show the service court, dispatch 
 
 ## The desk
 
-- Open directly onto evidence. In one sentence, keep the current question above it.
-- A typed slip summarizes what happened and highlights what to look for. Keep the two lines of copy to 25 words together. The paper itself opens the full file. Use a clipped subject print, incident metadata, a short account, the current search target and only confirmed findings. No extra introduction screen.
+- Introduce Black Sand with a single illustrated dispatch and a skippable practice file. On the desk, keep the current question visible above the evidence in one sentence.
+- A typed slip summarizes what happened and highlights what to look for. Keep the two lines of copy to 25 words together. The paper itself opens the full file. Use a clipped subject print, incident metadata, a short account, the current search target and only confirmed findings. On return, open directly to the saved place.
 - The only required actions are looking, picking an answer and attaching proof. Never gate a solve behind an optional tool, tutorial or clock.
 - Use one warm primary action and at most three visible action controls on a phone. Secondary tools fit in one small menu. Use paper labels for choices and checkboxes for evidence. Aim for a 44-pixel tap area or larger.
 - Preserve a stable back path and a reason on every locked spine. State what a witness claims separately from what the player has established. Match the official time to the clock actually shown.

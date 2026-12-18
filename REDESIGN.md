@@ -1,5 +1,5 @@
 # Island Task Force • Cold Case Unit
-**Released • M1–M14 complete. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
+**Released • M1–M14 complete. Field trial in progress. Spoilers below.** [Play the game](https://bhrugu1203.github.io/island-task-force/). The final release log is at the end. At the start of a new context read this file first, then inspect only the relevant sources. This supersedes the development roadmap in NOTES.md. The public game never loads this file.
 
 ## Checkpoint and release
 - Original commit 4ac186f. Clean checkpoint c3c8eb3, tagged v1-task-force on main before editing. Work on casefiles. The previous release is c3b9c51 on gh-pages. Remote origin is the player's GitHub repository bhrugu1203/island-task-force.
@@ -540,3 +540,19 @@ In each new set the ten items below are in author order. Shuffle file numbers wi
 - On the exact production build, a new 360 × 740 browser profile opened Black Sand with one tap. The free briefing, first two records, answer, two attachments and seal led straight to the 16 new B records. The objective and three-action limit held. No optional tools or hints were required.
 - **Current scope** • Four cases with 137 exhibits, twelve objectives and seven rotating Daily formats. A single browser-local save for the season and a separate local result per Hawaiʻi date. No analytics or accounts. The historical game is preserved at v1-task-force.
 - **Next evidence to collect** • Fresh, uncoached human sessions on phones. Record the first hesitation over five seconds, first seal time, number reaching the last envelope and proportion who solve without the answer hint. Compare with the two-minute opening and 45–90 minute whole-case goals. Report sample size and completion count alongside the 70–80% target. Test multi-touch on real hardware. Keep these targets separate from developer walkthroughs and scripted proof validation.
+
+## Field trial • 18 December 2026
+The latest request adds a tutorial, basic story context and a link for friends to measure difficulty. This updates the earlier no-tutorial rule. Keep ordinary play offline-capable after load and free of tracking. The new playtest is a separate, explicit opt-in. A test run must never overwrite a season or Daily.
+
+### M15 • First shift, authored before implementation
+- Keep the original title. Give new players a direct route to an illustrated Black Sand briefing before the desk, with an optional practical exercise. Make the player the new cold-case detective, introduce Adrian, the deed, the reef steps and the drowning claim without giving away any times. Let people who already know the rules skip. Replay from Tools without affecting a case.
+- Practice file TR-07 at Honolulu Harbor. Question • Where did Unit 7’s radio turn up? #01 Dispatch log pairs Unit 7 with K-14, while Unit 6 carried K-41. #02 Return slip has K-41 at Pier 6 and K-14 at Pier 2. Pick Pier 2 and attach both. Pier 6 is the other unit. Workshop uses the actual desk, answer form, checkboxes, proof validation, string and stamp with a single short tip per step. No hints, scores, analytics, save or penalties on the exercise.
+- M16 • Opt-in Black Sand field trial. One opaque browser run, coarse stage summaries, no free text, no individual answers, no account. Record active time from the first real desk, outcomes, retries, hint tiers and optional friction signals. Separate unfinished from explicitly stuck. Handle offline retry and resume.
+- M17 • Shared, spoiler-free results and server storage. Count unique starts, completions, solves with no hints and active medians by stage. No public run-level report. Use a fresh mobile walkthrough against isolated data and verify public links before giving them out.
+- **Next** • Check first play, skip, wrong pick, reload and fresh return from practice.
+
+### M15 • First shift complete
+- [Title](FirstShift.jpg) · [Dispatch](Dispatch.jpg) · [Looking](PracticeLook.jpg) · [Verified](PracticeVerified.jpg). Both the title and opening the first box now introduce the case before any real evidence appears. Season saves still resume directly. Tools → How to play runs the exercise again, then restores the case. The latest request for a tutorial supersedes the pre-M2 direction.
+- At 390 × 844 a deliberate wrong answer kept both attachments for a correction. At 320 × 640 the seal and action fit together. Replaying the exercise from the medic’s log restored that record. On desktop, opened from the shelf in one click and skipped directly to the desk. Checked 568 × 320 landscape too. Reading the return slip first originally produced a stale instruction and its row text looked cramped. Shortened the tag labels, changed the instruction, then solved in reverse order on mobile and resumed after reload.
+- No local practice records are written. Normal app tests, production build, first-file and reverse-order practice checks passed. No console errors in the two browser sessions. These are simulated phone viewports, not an external player sample.
+- **Next** • Track opt-in friend runs independently from normal gameplay.

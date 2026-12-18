@@ -113,3 +113,9 @@
 @media(max-width:620px) and (orientation:landscape){
  .title-actions:has(.continue) .glyph{display:none}
 }
+
+.first-assignment>span{display:grid;text-align:left}
+.first-assignment small{font:700 14px var(--type);letter-spacing:.035em}
+.title-actions>div button{flex:1;padding-inline:7px;gap:6px}
+@media(max-width:370px){.title-actions>div button{font-size:15px;padding-inline:3px}}
+@media(orientation:landscape) and (max-height:560px){.title-actions>div button{font-size:15px;padding:4px}.title-actions>div button .glyph{display:none}}
